@@ -147,7 +147,13 @@ function onInit(r) {
   if (konv) { $('supLbl').textContent = 'Кому (поставщик)'; drawP(); }
   $('who').textContent = 'Вносит: ' + r.name + (r.test ? ' · ТЕСТ (копия «Учёта»)' : '');
   show($('photoBox'), !cash);
+  if (konv && !r.pre) $('photoBox').querySelector('label').textContent = 'Фото платёжки (можно без фото)';
   $('date').value = r.today; $('date').max = r.max; $('date').min = '2020-01-01';
+  if (r.cash0 && !r.cash0.used) {   // «Записать наличными» под суммой в группе — сумма и валюта уже подставлены
+    st.cashPre = r.cash0.id; st.cur = r.cash0.cur; setSeg('cur', r.cash0.cur);
+    var cp = String(r.cash0.sum).split('.'); cp[0] = cp[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    $('sum').value = cp.length > 1 ? cp[0] + ',' + cp[1].slice(0, 2) : cp[0];
+  }
   $('rate').value = r.rate; $('rateLbl').textContent = 'Курс' + (r.rateDay ? ' (из «Курсов» на ' + r.rateDay.split('-').reverse().join('.') + ')' : '');
   S.all = r.sups.map(function (x) { return { n: x.n, inn: x.inn, u: x.u, s: x.s, k: keys(x.n + ' ' + x.al) }; });
   show($('form'), true); show($('bar'), true);
@@ -279,7 +285,8 @@ $('sum').addEventListener('input', function () {
 
 function why() {
   if (!S) return 'открываю…';
-  if ((S.mode === 'pay' || S.mode === 'konv') && !st.file && !(st.pre && st.preReady)) return st.pre ? 'фото ещё читается' : 'прикрепите фото платёжки';
+  if (S.mode === 'pay' && !st.file && !(st.pre && st.preReady)) return st.pre ? 'фото ещё читается' : 'прикрепите фото платёжки';
+  if (S.mode === 'konv' && st.pre && !st.file && !st.preReady) return 'фото ещё читается';   // «Конвертация» — фото можно не прикладывать
   if (st.busy) return '';
   if (!(num($('sum').value) > 0)) return 'впишите сумму';
   if (!$('date').value) return 'дата';
@@ -332,7 +339,7 @@ function save(force) {
   var mag = st.dest === 'magazin';
   var kv = S.mode === 'konv';
   var d = { dest: st.dest, partner: st.partner || '', pfirm: $('pfrom').value || (st.f && st.f.pfirm) || '', sum: num($('sum').value), cur: st.cur, date: $('date').value, sup: mag ? '' : st.sup, rate: mag && !kv ? '' : num($('rate').value), order: st.order, cmt: $('cmt').value,
-    firm: $('firm').value, inn: $('inn').value, no: f.no || '', purp: f.purp || '', file: st.file, pre: st.file ? '' : st.pre };
+    firm: $('firm').value, inn: $('inn').value, no: f.no || '', purp: f.purp || '', file: st.file, pre: st.file ? '' : st.pre, cashPre: st.cashPre || '' };
   var t0 = Date.now();
   run('bankAppSave', INIT, d, !!force, function (r) {
     st.busy = false; check();
