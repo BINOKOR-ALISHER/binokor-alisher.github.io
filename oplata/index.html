@@ -171,8 +171,8 @@ function onPre(p) {
   if (!p || p.st === 'none') { note('⚠ Фото из группы не найдено — пришлите его ещё раз или нажмите кнопку внизу чата.', 'bad'); st.pre = ''; return; }
   if (p.st === 'used') { note('Это фото уже записано.', 'warn'); st.pre = ''; check(); return; }
   if (p.st === 'reading') {
-    note('<span class="spin"></span> Бот ещё читает фото…', '');
-    setTimeout(function () { run('bankAppPre', INIT, st.pre, function (r) { onPre(r && r.ok ? r.pre : { st: 'reading' }); }); }, 2500);
+    note('<span class="spin"></span> ⏳ Читаю платёжку… форма заполнится сама', '');
+    setTimeout(function () { run('bankAppPre', INIT, st.pre, function (r) { onPre(r && r.ok ? r.pre : { st: 'reading' }); }); }, 1500);
     return;
   }
   st.preReady = true;
