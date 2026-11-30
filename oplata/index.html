@@ -76,6 +76,13 @@ try { if (!NK_GO && location.hash.indexOf('tgWebAppData=') >= 0 && !(window.goog
       <div><label>Сумма</label><input id="sum" inputmode="decimal" autocomplete="off" placeholder="0"></div>
       <div class="narrow"><label>Валюта</label><div class="seg" id="cur"><button data-v="Сум" class="on">Сум</button><button data-v="USD">USD</button></div></div>
     </div>
+    <div id="sum2Box" class="hid">
+      <button class="btn btn2" id="add2" type="button">+ вторая валюта</button>
+      <div class="row hid" id="sum2Row">
+        <div><label id="sum2Lbl">Вторая сумма, USD</label><input id="sum2" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="narrow"><label>&nbsp;</label><button class="btn btn2" id="del2" type="button">Убрать</button></div>
+      </div>
+    </div>
     <label>Дата платежа</label><input id="date" type="date">
     <div id="partBox" class="hid">
     <label>Партнёр</label>
@@ -150,6 +157,7 @@ function onInit(r) {
   if (konv) { $('supLbl').textContent = 'Кому (поставщик)'; drawP(); }
   $('who').textContent = 'Вносит: ' + r.name + (r.test ? ' · ТЕСТ (копия «Учёта»)' : '');
   show($('photoBox'), !cash);
+  show($('sum2Box'), cash);                                  // наличные: можно двумя валютами одной оплатой
   if (konv && !r.pre) $('photoBox').querySelector('label').textContent = 'Фото платёжки (можно без фото)';
   $('date').value = r.today; $('date').max = r.max; $('date').min = '2020-01-01';
   if (r.cash0 && !r.cash0.used) {   // «Записать наличными» под суммой в группе — сумма и валюта уже подставлены
@@ -277,13 +285,19 @@ function seg(id, key) {
     st[key] = b.dataset.v; Array.prototype.forEach.call($(id).children, function (c) { c.classList.toggle('on', c === b); }); check(); hideDup(); });
 }
 seg('cur', 'cur'); seg('order', 'order');
+// вторая валюта (наличные) — всегда другая, чем первая
+function cur2() { return st.cur === 'USD' ? 'Сум' : 'USD'; }
+function draw2() { $('sum2Lbl').textContent = 'Вторая сумма, ' + (cur2() === 'USD' ? 'USD' : 'сум'); show($('sum2Row'), !!st.two); show($('add2'), !st.two); }
+$('cur').addEventListener('click', function () { draw2(); });
+$('add2').addEventListener('click', function (e) { e.preventDefault(); st.two = true; draw2(); $('sum2').focus(); check(); });
+$('del2').addEventListener('click', function (e) { e.preventDefault(); st.two = false; $('sum2').value = ''; draw2(); check(); hideDup(); });
 function setSeg(id, v) { Array.prototype.forEach.call($(id).children, function (c) { c.classList.toggle('on', c.dataset.v === v); }); }
-$('sum').addEventListener('input', function () {
+['sum', 'sum2'].forEach(function (id) { $(id).addEventListener('input', function () {
   var s = this.value.replace(/[^\d.,]/g, ''), p = s.split(/[.,]/);
   var i = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   this.value = p.length > 1 ? i + ',' + p.slice(1).join('').slice(0, 2) : i;
   check(); hideDup();
-});
+}); });
 ['date', 'rate', 'firm', 'cmt'].forEach(function (id) { $(id).addEventListener('input', function () { check(); hideDup(); }); });
 
 function why() {
@@ -292,6 +306,7 @@ function why() {
   if (S.mode === 'konv' && st.pre && !st.file && !st.preReady) return 'фото ещё читается';   // «Конвертация» — фото можно не прикладывать
   if (st.busy) return '';
   if (!(num($('sum').value) > 0)) return 'впишите сумму';
+  if (S.mode === 'cash' && st.two && !(num($('sum2').value) > 0)) return 'впишите вторую сумму';
   if (!$('date').value) return 'дата';
   if (S.mode === 'konv') {
     if (!st.partner) return 'выберите партнёра';
@@ -343,6 +358,7 @@ function save(force) {
   var kv = S.mode === 'konv';
   var d = { dest: st.dest, partner: st.partner || '', pfirm: $('pfrom').value || (st.f && st.f.pfirm) || '', sum: num($('sum').value), cur: st.cur, date: $('date').value, sup: mag ? '' : st.sup, rate: mag && !kv ? '' : num($('rate').value), order: st.order, cmt: $('cmt').value,
     firm: $('firm').value, inn: $('inn').value, no: f.no || '', purp: f.purp || '', file: st.file, pre: st.file ? '' : st.pre, cashPre: st.cashPre || '' };
+  if (S.mode === 'cash' && st.two) { d.sum2 = num($('sum2').value); d.cur2 = cur2(); }
   var t0 = Date.now();
   run('bankAppSave', INIT, d, !!force, function (r) {
     st.busy = false; check();
@@ -353,6 +369,7 @@ function save(force) {
     if (!r || !r.ok) { $('dupBox').innerHTML = '⚠ ' + esc(r && (r.error || r.text) || 'не записано'); $('dupBox').className = 'note bad'; show($('dupBox'), true); return; }
     $('doneTxt').innerHTML = r.wait ? '⚠ <b>Похоже на дубль</b> — отправлено в группу, решает Алишер.<br><small>' + esc(r.dup) + '</small>'
       : '✅ <b>Записано</b> · ' + (kv ? 'Конвертация · ' + esc(d.partner) + ' → ' + (mag ? 'Binokor magazin' : esc(st.sup)) : mag ? 'Binokor magazin: ' + esc(d.firm) : 'Binokor kafel: ' + esc(st.sup)) + '<br>' + money(d.sum, d.cur === 'USD' ? 2 : 0) + ' ' + (d.cur === 'USD' ? '$' : 'сум') +
+        (d.sum2 > 0 ? ' + ' + money(d.sum2, d.cur2 === 'USD' ? 2 : 0) + ' ' + (d.cur2 === 'USD' ? '$' : 'сум') : '') +
         (mag ? '' : ' · курс ' + money(d.rate)) + '<br><small>Итог — в группе. Записано за ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с</small>';
     show($('form'), false); show($('bar'), false); show($('done'), true);
     if (S.pre) show($('again'), false);
