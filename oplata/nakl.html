@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Накладная Бинокор</title>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<script>
+// Накладная из Телеграм-группы (30.11.2026). Публикуется как binokor-alisher.github.io/oplata/nakl.html (копия uchot/nkapp.html).
+// Открывается из мини-приложения oplata: start_param nk_<t|r>_<номер фото> → переход сюда с тем же адресом.
+var T00 = Date.now(), EARLY = null;
+try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch('https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec?api=1', { method: 'POST', body: JSON.stringify({ fn: 'naklInit', args: [location.hash.slice(1)] }) }).then(function (r) { return r.json(); }); } catch (e) { EARLY = null; }
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --bg: #ffffff; --tx: #1b1f23; --hint: #6b7378; --card: #f2f4f5; --line: #dde2e4; --acc: #0f7c8c; --acc-tx: #ffffff; --warn: #fff4d6; --bad: #fde2e2; --ok: #e3f4e1; --miss: #fff3b0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17212b; --tx: #e9eef2; --hint: #8a98a5; --card: #232e3c; --line: #31404f; --acc: #3aa0b0; --warn: #4a3f1c; --bad: #4d2626; --ok: #22402a; --miss: #5a4b12; } }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; font: 16px/1.35 -apple-system, system-ui, Roboto, "Segoe UI", sans-serif; background: var(--bg); color: var(--tx); }
+  .wrap { padding: 12px 12px 130px; width: 100%; max-width: 560px; margin: 0 auto; overflow-wrap: anywhere; }
+  h1 { font-size: 19px; margin: 4px 0 2px; }
+  .sub { color: var(--hint); font-size: 13px; margin-bottom: 10px; }
+  label, .lb { display: block; font-size: 13px; color: var(--hint); margin: 10px 0 4px; }
+  input, select { display: block; width: 100%; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 42px; font: inherit; color: var(--tx); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; outline: none; }
+  input:focus, select:focus { border-color: var(--acc); }
+  input.miss, select.miss { background: var(--miss); border-color: #d4a017; }
+  input.chosen { border: 2px solid #2e9e5b; background: var(--ok); font-weight: 600; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1 1 0; }
+  .row > .w2 { flex: 2 1 0; }
+  .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1 1 0; border: 0; background: transparent; color: var(--tx); font: inherit; padding: 10px 4px; }
+  .seg button.on { background: var(--acc); color: var(--acc-tx); font-weight: 600; }
+  .seg.miss { background: var(--miss); }
+  .list { margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; max-height: 240px; overflow-y: auto; }
+  .it { padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: rgba(15,124,140,.25); user-select: none; }
+  .it:last-child { border-bottom: 0; }
+  .it small { display: block; color: var(--hint); font-size: 12px; }
+  .note { border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+  .warn { background: var(--warn); } .bad { background: var(--bad); } .good { background: var(--ok); }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 10px; margin: 10px 0; }
+  .card.flag { border: 2px solid #d4a017; }
+  .card .hd { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--hint); }
+  .card .hd button { border: 0; background: transparent; color: #c0392b; font: inherit; font-size: 14px; padding: 4px 6px; }
+  .card label { margin: 6px 0 3px; font-size: 12px; }
+  .calc { font-size: 13px; margin-top: 6px; color: var(--hint); }
+  .calc b { color: var(--tx); }
+  .calc .w { color: #b9770e; font-weight: 600; }
+  .sum { min-height: 42px; display: flex; align-items: center; padding: 0 10px; border-radius: 10px; background: var(--card); border: 1px dashed var(--line); font-weight: 600; }
+  .add { width: 100%; border: 1px dashed var(--acc); color: var(--acc); background: transparent; border-radius: 12px; padding: 12px; font: inherit; font-weight: 600; }
+  .tot { margin: 14px 0 4px; padding: 10px 12px; border-radius: 10px; background: var(--card); }
+  .tot div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .bar button, .btn { width: 100%; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-weight: 600; background: var(--acc); color: var(--acc-tx); }
+  .bar button:disabled { opacity: .45; }
+  .btn2 { background: var(--card) !important; color: var(--tx) !important; border: 1px solid var(--line) !important; margin-top: 8px; }
+  .hid { display: none !important; }
+  ul { margin: 4px 0 0 18px; padding: 0; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--hint); border-top-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Накладная</h1>
+  <div class="sub" id="who"><span class="spin"></span> открываю…</div>
+  <div id="err" class="note bad hid"></div>
+  <div id="info" class="note hid"></div>
+
+  <div id="form" class="hid">
+    <label>Поставщик</label>
+    <input id="q" placeholder="Начните вводить, например «Су»" autocomplete="off">
+    <div class="list" id="list"></div>
+    <div class="row">
+      <div><label>Дата</label><input id="date" type="date"></div>
+      <div><label>№ накладной</label><input id="no" autocomplete="off" maxlength="30" placeholder="пусто — номер поставится сам"></div>
+    </div>
+    <div class="lb">Валюта</div>
+    <div class="seg" id="cur"><button data-v="Сум">Сум</button><button data-v="USD">USD</button></div>
+    <div id="items"></div>
+    <button class="add" id="add">+ Добавить строку</button>
+    <div class="tot">
+      <div><span>Итого по строкам</span><b id="tsum">0</b></div>
+      <div><span>Итог на бумаге</span><span style="flex:0 0 46%"><input id="total" inputmode="decimal" autocomplete="off" placeholder="если есть"></span></div>
+      <div id="tdiff" class="hid" style="color:#b9770e;font-weight:600"></div>
+    </div>
+    <div id="ask" class="note warn hid"></div>
+  </div>
+
+  <div id="done" class="hid">
+    <div class="note good" id="doneTxt" style="white-space:pre-line"></div>
+    <button class="btn" id="close">Закрыть</button>
+  </div>
+</div>
+<div class="bar hid" id="bar"><button id="save">Записать</button><button id="force" class="btn2 hid">Всё равно записать</button></div>
+
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec';
+var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+var INIT = '', S = null, st = { sup: '', cur: '', items: [], busy: false, tried: false };
+function $(id) { return document.getElementById(id); }
+function show(el, on) { el.classList.toggle('hid', !on); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function num(s) { if (typeof s === 'number') return s; s = String(s == null ? '' : s).replace(/[\s ']/g, '').replace(',', '.'); if (!/^\d+(\.\d+)?$/.test(s)) return 0; return Number(s); }
+function fmt(n, dec) { n = Math.round((Number(n) || 0) * Math.pow(10, dec)) / Math.pow(10, dec); var p = Math.abs(n).toFixed(dec).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); var t = p.length > 1 ? p[0] + ',' + p[1] : p[0]; return (n < 0 ? '−' : '') + t; }
+function fq(n) { n = Math.round((Number(n) || 0) * 10000) / 10000; return String(n).replace('.', ','); }
+function money(n) { return st.cur === 'USD' ? fmt(n, 2) + ' $' : fmt(n, 0) + ' сум'; }
+function fail(t) { $('err').innerHTML = t; show($('err'), true); }
+function info(t, cls) { var e = $('info'); e.className = 'note ' + (cls || ''); e.innerHTML = t; show(e, !!t); }
+function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop();
+  fetch(EXEC + '?api=1', { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (r) { return r.json(); }).then(cb)
+    .catch(function (e) { cb({ ok: false, error: 'нет связи с сервером: ' + (e && e.message || e) }); });
+}
+
+// поиск поставщика: без регистра, ё=е, латиница = кириллица (как в форме «Оплаты»)
+var L2C = [['sh', 'ш'], ['ch', 'ч'], ['ya', 'я'], ['yu', 'ю'], ['yo', 'ё'], ['ts', 'ц'], ['a', 'а'], ['b', 'б'], ['v', 'в'], ['g', 'г'], ['d', 'д'], ['e', 'е'], ['j', 'ж'], ['z', 'з'], ['i', 'и'], ['y', 'й'], ['k', 'к'], ['l', 'л'], ['m', 'м'], ['n', 'н'], ['o', 'о'], ['p', 'п'], ['r', 'р'], ['s', 'с'], ['t', 'т'], ['u', 'у'], ['f', 'ф'], ['h', 'х'], ['x', 'х'], ['q', 'к'], ['c', 'с'], ['w', 'в']];
+function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[«»"'`ʻʼ‘’]/g, '').replace(/\s+/g, ' ').trim(); }
+function toCyr(s) { L2C.forEach(function (p) { s = s.split(p[0]).join(p[1]); }); return s; }
+function toLat(s) { for (var i = L2C.length - 1; i >= 0; i--) s = s.split(L2C[i][1]).join(L2C[i][0]); return s.replace(/[ьъ]/g, '').replace(/ы/g, 'i').replace(/э/g, 'e').replace(/щ/g, 'sh'); }
+function keys(s) { var n = norm(s); return [n, toCyr(n), toLat(n)]; }
+function drawList() {
+  var q = norm($('q').value), qs = q ? keys(q) : [], out = [];
+  if (st.sup && $('q').value === st.sup.trim()) { $('list').innerHTML = ''; show($('list'), false); return; }
+  S.all.forEach(function (x) { if (out.length >= 30) return; if (!q || qs.some(function (k) { return x.k.some(function (h) { return h.indexOf(k) >= 0; }); })) out.push(x); });
+  $('list').innerHTML = out.length ? out.map(function (x) { return '<div class="it" data-n="' + esc(x.n) + '">' + esc(x.n.trim()) + (x.al ? '<small>' + esc(x.al) + '</small>' : '') + '</div>'; }).join('')
+    : '<div class="it" style="cursor:default">Не нашёл. Новый поставщик — сначала его добавляет Алишер.</div>';
+  show($('list'), true);
+}
+function pickSup(n) { st.sup = n; $('q').value = n.trim(); $('q').classList.add('chosen'); $('q').classList.remove('miss'); drawList(); }
+$('q').addEventListener('input', function () { st.sup = ''; $('q').classList.remove('chosen'); drawList(); });
+$('q').addEventListener('focus', function () { if (!st.sup) drawList(); });
+$('list').addEventListener('click', function (e) { var t = e.target.closest('.it'); if (t && t.dataset.n) pickSup(t.dataset.n); });
+function setCur(v) { st.cur = v; Array.prototype.forEach.call($('cur').children, function (b) { b.classList.toggle('on', b.dataset.v === v); }); $('cur').classList.remove('miss'); refresh(); }
+$('cur').addEventListener('click', function (e) { if (e.target.dataset.v) setCur(e.target.dataset.v); });
+
+// строки
+var UNITS = ['м²', 'шт', 'кг', 'уп.', 'пог. м', 'компл.'];
+function calc(it) { var pk = num(it.pk), pp = num(it.pp), p = num(it.p), q = pp > 0 ? pk * pp : pk; return { pk: pk, pp: pp, p: p, q: q, s: Math.round(q * p * 100) / 100, rs: num(it.rs) }; }
+function rowMiss(it) {
+  var c = calc(it), m = {};
+  if (!String(it.m || '').trim()) m.m = 1;
+  if (!(c.pk > 0)) m.pk = 1;
+  if (it.u === 'м²' && !(c.pp > 0)) m.pp = 1;
+  if (UNITS.indexOf(it.u) < 0) m.u = 1;
+  if (!(c.p > 0)) m.p = 1;
+  return m;
+}
+function isEmpty(it) { return !String(it.m || '').trim() && !num(it.pk) && !num(it.pp) && !num(it.p); }
+function drawItems() {
+  $('items').innerHTML = st.items.map(function (it, i) {
+    return '<div class="card" id="c' + i + '"><div class="hd"><span>Строка ' + (i + 1) + '</span><button data-del="' + i + '">✕ удалить</button></div>' +
+      '<label>Модель / товар</label><input data-i="' + i + '" data-k="m" value="' + esc(it.m) + '" autocomplete="off">' +
+      '<div class="row"><div><label>Пачек' + (it.u === 'м²' ? '' : ' / кол-во') + '</label><input data-i="' + i + '" data-k="pk" inputmode="decimal" value="' + esc(it.pk === '' ? '' : fq(it.pk)) + '"></div>' +
+      '<div><label>В пачке (' + (it.u === 'м²' ? 'м²' : 'шт') + ')</label><input data-i="' + i + '" data-k="pp" inputmode="decimal" value="' + esc(it.pp === '' ? '' : fq(it.pp)) + '" placeholder="' + (it.u === 'м²' ? '' : 'необяз.') + '"></div>' +
+      '<div><label>Ед.</label><select data-i="' + i + '" data-k="u">' + UNITS.map(function (u) { return '<option' + (u === it.u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="row"><div><label>Цена за ед.</label><input data-i="' + i + '" data-k="p" inputmode="decimal" value="' + esc(it.p === '' ? '' : fq(it.p)) + '"></div>' +
+      '<div><label>Сумма</label><div class="sum" id="s' + i + '"></div></div></div>' +
+      '<div class="calc" id="k' + i + '"></div></div>';
+  }).join('');
+  st.items.forEach(function (it, i) { drawRow(i); });
+  refresh();
+}
+function drawRow(i) {
+  var it = st.items[i], c = calc(it), m = st.tried ? rowMiss(it) : rowMissSoft(it), card = $('c' + i);
+  if (!card) return;
+  ['m', 'pk', 'pp', 'u', 'p'].forEach(function (k) { var el = card.querySelector('[data-k="' + k + '"]'); if (el) el.classList.toggle('miss', !!m[k]); });
+  $('s' + i).textContent = c.p > 0 && c.pk > 0 ? money(c.s) : '—';
+  var t = [];
+  if (c.pk > 0) t.push('Кол-во: <b>' + fq(c.q) + ' ' + esc(it.u) + '</b>');
+  if (it.rq && !(c.pk > 0)) t.push('на бумаге: ' + fq(it.rq) + ' ' + esc(it.u));
+  var bad = c.rs > 0 && c.p > 0 && c.pk > 0 && Math.abs(c.s - c.rs) > Math.max(st.cur === 'USD' ? 0.05 : 1, c.rs * 0.001);
+  if (bad) t.push('<span class="w">⚠ на бумаге сумма ' + money(c.rs) + '</span>');
+  if (it.u === 'м²' && !(c.pp > 0)) t.push('<span class="w">впишите, сколько м² в пачке</span>');
+  if (!(c.p > 0)) t.push('<span class="w">нет цены</span>');
+  $('k' + i).innerHTML = t.join(' · ');
+  card.classList.toggle('flag', bad || Object.keys(m).length > 0);
+}
+// до первого «Записать» подсвечиваем только сомнительное у прочитанных строк (не пустую новую строку целиком)
+function rowMissSoft(it) { if (isEmpty(it)) return {}; var m = rowMiss(it); return m; }
+function refresh() {
+  if (!S) return;
+  var tot = 0; st.items.forEach(function (it) { tot += calc(it).s; });
+  tot = Math.round(tot * 100) / 100;
+  $('tsum').textContent = money(tot);
+  var paper = num($('total').value), d = $('tdiff');
+  var off = paper > 0 && Math.abs(tot - paper) > (st.cur === 'USD' ? 0.5 : 1);
+  d.textContent = off ? '⚠ не сходится: разница ' + money(Math.abs(tot - paper)) : '';
+  show(d, off);
+  st.items.forEach(function (it, i) { if ($('c' + i)) { $('s' + i).textContent = calc(it).p > 0 && calc(it).pk > 0 ? money(calc(it).s) : '—'; } });
+  show($('ask'), false); show($('force'), false);
+}
+$('items').addEventListener('input', function (e) {
+  var el = e.target, i = Number(el.dataset.i), k = el.dataset.k;
+  if (isNaN(i) || !k) return;
+  st.items[i][k] = k === 'm' || k === 'u' ? el.value : el.value;
+  if (k === 'u') { drawItems(); return; }
+  drawRow(i); refresh();
+});
+$('items').addEventListener('change', function (e) { if (e.target.dataset.k === 'u') { st.items[Number(e.target.dataset.i)].u = e.target.value; drawItems(); } });
+$('items').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-del]'); if (!b) return;
+  var i = Number(b.dataset.del), it = st.items[i];
+  if (!isEmpty(it) && !confirm('Удалить строку ' + (i + 1) + (it.m ? ' «' + it.m + '»' : '') + '?')) return;
+  st.items.splice(i, 1); drawItems();
+});
+$('add').addEventListener('click', function () {
+  var u = st.items.length ? st.items[st.items.length - 1].u : 'м²';
+  st.items.push({ m: '', pk: '', pp: '', u: u, p: '', rs: '', rq: '' }); drawItems();
+  var c = $('c' + (st.items.length - 1)); if (c) { c.scrollIntoView({ block: 'center' }); c.querySelector('input').focus(); }
+});
+$('total').addEventListener('input', refresh);
+
+function missList() {
+  var need = [];
+  if (!st.sup) { need.push('Поставщик — выберите из списка'); $('q').classList.add('miss'); }
+  if (!$('date').value) { need.push('Дата накладной'); $('date').classList.add('miss'); } else $('date').classList.remove('miss');
+  if (!st.cur) { need.push('Валюта'); $('cur').classList.add('miss'); }
+  var n = 0;
+  st.items.forEach(function (it, i) {
+    if (isEmpty(it)) return; n++;
+    var m = rowMiss(it), names = { m: 'модель', pk: 'пачек', pp: 'м² в пачке', u: 'ед.', p: 'цена' }, l = Object.keys(m).map(function (k) { return names[k]; });
+    if (l.length) need.push('Строка ' + (i + 1) + (it.m ? ' («' + String(it.m).slice(0, 30) + '»)' : '') + ': ' + l.join(', '));
+  });
+  if (!n) need.push('Хотя бы одна строка товара');
+  return need;
+}
+function payload() {
+  return { supp: st.sup, date: $('date').value, no: $('no').value.trim(), cur: st.cur, total: num($('total').value),
+    items: st.items.filter(function (it) { return !isEmpty(it); }).map(function (it) { return { m: String(it.m || '').trim(), pk: num(it.pk), pp: num(it.pp) || '', u: it.u, p: num(it.p), rs: num(it.rs) }; }) };
+}
+function save(force) {
+  if (st.busy) return;
+  st.tried = true; st.items.forEach(function (it, i) { drawRow(i); });
+  show($('err'), false);
+  var need = missList();
+  if (need.length) { fail('<b>Не записано — допишите:</b><ul><li>' + need.map(esc).join('</li><li>') + '</li></ul>'); window.scrollTo(0, 0); return; }
+  st.busy = true; $('save').disabled = true; $('save').innerHTML = '<span class="spin"></span> Записываю…'; $('force').disabled = true;
+  run('naklSave', INIT, payload(), !!force, function (r) {
+    st.busy = false; $('save').disabled = false; $('save').textContent = 'Записать'; $('force').disabled = false;
+    if (r && r.ok) return doneScreen(r.text + (r.moveErr ? '\n\n⚠ Перенос в «Учёт» не прошёл сразу (' + r.moveErr + ') — пройдёт сам в течение 15 минут.' : ''));
+    if (r && r.done) return doneScreen(r.done);
+    if (r && r.need) { fail('<b>Не записано — допишите:</b><ul><li>' + r.need.map(esc).join('</li><li>') + '</li></ul>'); window.scrollTo(0, 0); return; }
+    if (r && r.ask) { $('ask').innerHTML = '<b>Проверьте:</b><ul><li>' + r.ask.map(esc).join('</li><li>') + '</li></ul>Если всё верно — «Всё равно записать».'; show($('ask'), true); show($('force'), true); $('ask').scrollIntoView({ block: 'center' }); return; }
+    fail(esc(r && r.error || 'Не получилось записать'));
+  });
+}
+function doneScreen(t) { show($('form'), false); show($('bar'), false); show($('info'), false); show($('err'), false); $('doneTxt').textContent = t; show($('done'), true); window.scrollTo(0, 0); }
+$('save').addEventListener('click', function () { save(false); });
+$('force').addEventListener('click', function () { save(true); });
+$('close').addEventListener('click', function () { if (TG) TG.close(); });
+
+function onInit(r) {
+  if (!r || !r.ok) { $('who').textContent = ''; return fail(esc(r && r.error || 'Не открылось')); }
+  S = r; S.all = r.sups.map(function (x) { return { n: x.n, al: x.al, k: keys(x.n + ' ' + (x.al || '')) }; });
+  $('who').textContent = 'Записывает: ' + r.name + (r.test ? ' · ТЕСТ (копии таблиц)' : '') + (r.pages > 1 ? ' · фото: ' + r.pages : '');
+  if (r.st === 'done') return doneScreen(r.done);
+  var d = r.d || {};
+  if (r.st === 'reading') info('<span class="spin"></span> Бот ещё читает фото. Закройте и откройте накладную через минуту — или впишите строки сами.', 'warn');
+  else if (r.st === 'err') info('⚠ Бот не прочитал фото' + (r.err ? ': ' + esc(r.err) : '') + '. Впишите строки сами или нажмите «Прочитать заново» под фото.', 'warn');
+  else if (r.st === 'new') info('Фото ещё не прочитано — нажмите «Накладная» под фото или впишите строки сами.', 'warn');
+  else info('✅ Прочитано' + (r.ai ? ' (' + esc(r.ai) + ')' : '') + ' — проверьте всё. Жёлтым — чего не хватает или что не сходится.' + (d.note ? '<br><small>📝 ' + esc(d.note) + '</small>' : ''), 'good');
+  $('date').max = r.max; $('date').min = '2020-01-01'; $('date').value = d.date || '';
+  $('no').value = d.no || '';
+  st.cur = d.cur || ''; if (st.cur) setCur(st.cur); else $('cur').classList.add('miss');
+  $('total').value = d.total ? fq(d.total) : '';
+  st.items = (d.items || []).map(function (it) { return { m: it.m || '', pk: it.pk === '' ? '' : it.pk, pp: it.pp === '' ? '' : it.pp, u: UNITS.indexOf(it.u) >= 0 ? it.u : 'шт', p: it.p === '' ? '' : it.p, rs: it.rs || '', rq: it.rq || '' }; });
+  if (!st.items.length) st.items.push({ m: '', pk: '', pp: '', u: 'м²', p: '', rs: '', rq: '' });
+  show($('form'), true); show($('bar'), true);
+  if (d.supp) pickSup(d.supp); else { if (d.read) { $('q').value = d.read; $('q').classList.add('miss'); } drawList(); }
+  if (!d.supp && d.read) info($('info').innerHTML + '<br>Поставщик на накладной: «' + esc(d.read) + '» — выберите из списка.', 'warn');
+  if (!d.date) $('date').classList.add('miss');
+  drawItems();
+}
+
+function theme(th) {
+  try { var rs = document.documentElement.style;
+    if (th && th.bg_color) { rs.setProperty('--bg', th.bg_color); rs.setProperty('--tx', th.text_color || ''); rs.setProperty('--hint', th.hint_color || ''); rs.setProperty('--card', th.secondary_bg_color || ''); if (th.button_color) rs.setProperty('--acc', th.button_color); if (th.button_text_color) rs.setProperty('--acc-tx', th.button_text_color); }
+  } catch (e) {}
+}
+if (TG) {
+  try { TG.ready(); TG.expand(); } catch (e) {}
+  INIT = TG.initData; theme(TG.themeParams);
+  if (EARLY) EARLY.then(function (r) { if (r && r.ok) onInit(r); else run('naklInit', INIT, onInit); }, function () { run('naklInit', INIT, onInit); });
+  else run('naklInit', INIT, onInit);
+} else if (window.NK_DEMO) { INIT = 'demo'; window.NK_DEMO(onInit); }
+else { $('who').textContent = ''; fail('Откройте накладную кнопкой «Открыть накладную» под фото в группе Телеграма.'); }
+</script>
+</body>
+</html>
