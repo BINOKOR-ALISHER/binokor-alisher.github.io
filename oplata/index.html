@@ -196,7 +196,7 @@ function fillRead(f, r, how) {
   if (f.cur) { st.cur = f.cur; setSeg('cur', f.cur); }
   if (f.date) $('date').value = f.date;
   $('firm').value = f.firm || ''; $('inn').value = f.inn || '';
-  note('✅ Прочитано' + (r.ai ? ' (' + esc(r.ai) + ')' : '') + (how ? ' ' + how : '') + ' — проверьте поля.' + (f.purp ? '<br><small>📝 ' + esc(f.purp) + '</small>' : '') + (f.date ? '' : '<br>⚠ Дату с платёжки не прочитал — поставил ' + (r.date0 ? 'день фото' : 'сегодня') + ', проверьте.'), 'good');
+  note('✅ Прочитано' + (r.ai ? ' (' + esc(r.ai) + ')' : '') + (how ? ' ' + how : '') + ' — проверьте поля.' + (f.purp ? '<br><small>📝 ' + esc(f.purp) + '</small>' : '') + (f.date ? '' : '<br>⚠ Дату с платёжки не прочитал — поставил ' + (r.date0 ? 'день фото' : 'сегодня') + ', проверьте.') + (f.sumWarn ? '<br>⚠ <b>Проверьте сумму:</b> ' + esc(f.sumWarn) : ''), f.sumWarn ? 'warn' : 'good');
   if (st.pick && st.dest === 'kafel') pickSup(st.pick);
 }
 function setDest(v) {
@@ -360,9 +360,15 @@ function save(force) {
     firm: $('firm').value, inn: $('inn').value, no: f.no || '', purp: f.purp || '', file: st.file, pre: st.file ? '' : st.pre, cashPre: st.cashPre || '' };
   if (S.mode === 'cash' && st.two) { d.sum2 = num($('sum2').value); d.cur2 = cur2(); }
   var t0 = Date.now();
-  run('bankAppSave', INIT, d, !!force, function (r) {
+  run('bankAppSave', INIT, d, force === 'sum' ? 'sum' : !!force, function (r) {
     st.busy = false; check();
+    if (r && r.sumWarn && !r.ok) {                       // сумма мала или не та, что на фото (01.12.2026)
+      st.forceKind = 'sum';
+      $('dupBox').innerHTML = '⚠ <b>Проверьте сумму:</b> ' + esc(r.sumWarn) + '<br>Если сумма верная — нажмите «Всё равно записать».';
+      $('dupBox').className = 'note warn'; show($('dupBox'), true); show($('force'), true); return;
+    }
     if (r && r.dup && !r.ok) {
+      st.forceKind = true; $('dupBox').className = 'note warn';
       $('dupBox').innerHTML = '⚠ <b>Похоже на дубль:</b> ' + esc(r.dup) + '<br>Если это другая оплата — нажмите «Всё равно записать».';
       show($('dupBox'), true); show($('force'), true); return;
     }
@@ -378,7 +384,7 @@ function save(force) {
   });
 }
 $('save').addEventListener('click', function () { save(false); });
-$('force').addEventListener('click', function () { save(true); });
+$('force').addEventListener('click', function () { save(st.forceKind || true); });
 $('again').addEventListener('click', function () { location.reload(); });
 $('close').addEventListener('click', function () { if (TG) TG.close(); });
 
