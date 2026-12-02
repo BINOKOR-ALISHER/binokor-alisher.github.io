@@ -149,13 +149,24 @@ function drawList() {
       '<div class="v' + (over ? ' neg' : '') + '">' + pair(x.usd, x.sum) + (over ? '<small>переплата</small>' : '') + '</div></div>';
   }).join('') || '<div class="hint">' + (LIST.length ? 'Никого не нашёл.' : MODE === 'my' ? 'Записей пока нет — нажмите «Добавить».' : 'Долгов нет.') + '</div>';
 }
-function loadList(then) {
-  run('dlList', MODE, function (r) {
-    if (!r || !r.ok) { $('who').textContent = ''; return fail(r && r.error || 'Нет ответа от сервера.'); }
+// прошлый список — сразу из памяти телефона (Google запускает скрипт ~2 с), свежий — следом
+var CK = 'dl_' + MODE + '_' + ST;
+function drawData(r) {
     LIST = r.list; TODAY = r.today || TODAY;
     $('who').textContent = (MODE === 'my' ? 'Только вам' : (r.st === 'magazin' ? '🟩 Бинокор магазин' : '🟦 Бинокор кафель')) + ' · ' + LIST.length + ' ' + (MODE === 'sup' ? 'поставщ.' : 'чел.');
     $('tot').innerHTML = '<div class="tot"><div><span>' + (MODE === 'sup' ? 'Всего должны поставщикам' : MODE === 'cli' ? 'Всего должны нам' : 'Всего должен я') + '</span><b>' + pair(r.tot.usd, r.tot.sum) + '</b></div></div>';
-    show($('vList'), VIEW === 'list'); drawList(); if (then) then();
+    show($('vList'), VIEW === 'list'); drawList();
+}
+function loadList(then) {
+  var old = null; try { old = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+  if (old && old.ok && !LIST.length) { drawData(old); $('who').innerHTML += ' · <span class="spin"></span> обновляю'; }
+  run('dlList', MODE, function (r) {
+    if (!r || !r.ok) {
+      if (old && old.ok) { $('who').textContent = 'Показан прошлый список — ' + (r && r.error || 'нет связи'); return; }
+      $('who').textContent = ''; return fail(r && r.error || 'Нет ответа от сервера.');
+    }
+    try { localStorage.setItem(CK, JSON.stringify(r)); } catch (e) {}
+    drawData(r); if (then) then();
   });
 }
 
