@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Конвертация Бинокор</title>
 <!-- Мини-приложение Гулдана (02.12.2026). Источник — baza-kafel/kvapp.html; на сайте — binokor-alisher.github.io/konv/index.html.
-     На странице только форма. Данные — POST …/exec?api=kv с подписью Телеграма (initData); без подписи сервер отказывает. -->
+     На странице только форма. Данные — POST …/exec?api=kv с подписью Телеграма (initData) или, с нижней кнопки Гулдана,
+     с ключом владельца из адреса (#k=…, 03.12.2026); без них сервер отказывает. -->
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<script>
+// ключ владельца из адреса (после «#», на сайт не уходит) — читаем до скрипта Телеграма; на случай перезагрузки — в sessionStorage
+var KEY = (function () {
+  var m = /[#&]k=(\d{8}\.[0-9a-f]{32})/.exec(location.hash || '');
+  if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
+  try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
+})();
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root { --bg: #ffffff; --tx: #1b1f23; --hint: #6b7378; --card: #f2f4f5; --line: #dde2e4; --acc: #0f7c8c; --acc-tx: #ffffff; --warn: #fff4d6; --bad: #fde2e2; --ok: #e3f4e1; --in: #2e7d4f; --out: #b5542a; }
@@ -111,8 +120,8 @@
 
 <script>
 var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
-var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
-var INIT = TG ? TG.initData : '';
+var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
+var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
 var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
 var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'all', RID = '';
 function $(id) { return document.getElementById(id); }
@@ -283,8 +292,8 @@ function start(r) {
   newRid(); loadList();
 }
 
-if (TG) {
-  try { TG.ready(); TG.expand(); } catch (e) {}
+if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
+if (INIT) {
   run('kvAppInit', start);
 } else {
   $('who').textContent = '';
