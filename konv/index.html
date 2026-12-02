@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Конвертация Бинокор</title>
+<!-- Мини-приложение Гулдана (02.12.2026). Источник — baza-kafel/kvapp.html; на сайте — binokor-alisher.github.io/konv/index.html.
+     На странице только форма. Данные — POST …/exec?api=kv с подписью Телеграма (initData); без подписи сервер отказывает. -->
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --bg: #ffffff; --tx: #1b1f23; --hint: #6b7378; --card: #f2f4f5; --line: #dde2e4; --acc: #0f7c8c; --acc-tx: #ffffff; --warn: #fff4d6; --bad: #fde2e2; --ok: #e3f4e1; --in: #2e7d4f; --out: #b5542a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17212b; --tx: #e9eef2; --hint: #8a98a5; --card: #232e3c; --line: #31404f; --acc: #3aa0b0; --warn: #4a3f1c; --bad: #4d2626; --ok: #22402a; --in: #6fcf97; --out: #f2a37b; } }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; font: 16px/1.35 -apple-system, system-ui, Roboto, "Segoe UI", sans-serif; background: var(--bg); color: var(--tx); }
+  .wrap { padding: 12px 16px 110px; width: 100%; max-width: 560px; margin: 0 auto; overflow-wrap: anywhere; }
+  h1 { font-size: 19px; margin: 4px 0 2px; }
+  .sub { color: var(--hint); font-size: 13px; margin-bottom: 12px; }
+  label { display: block; font-size: 13px; color: var(--hint); margin: 12px 0 4px; }
+  input, textarea { display: block; width: 100%; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 44px; font: inherit; color: var(--tx); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--acc); }
+  input.chosen { border: 2px solid #2e9e5b; background: var(--ok); font-weight: 600; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1 1 0; }
+  .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1 1 0; border: 0; background: transparent; color: var(--tx); font: inherit; padding: 10px 4px; white-space: normal; }
+  .seg button.on { background: var(--acc); color: var(--acc-tx); font-weight: 600; }
+  .tabs { margin-bottom: 4px; }
+  .list { margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; max-height: 260px; overflow-y: auto; }
+  .it { padding: 11px 12px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .it:last-child { border-bottom: 0; }
+  .it.on { background: var(--ok); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 16px; padding: 6px 10px; font: inherit; font-size: 14px; }
+  .tot { background: var(--card); border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .tot div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .tot b { white-space: nowrap; }
+  .op { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .op .h { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .op .in { color: var(--in); } .op .out { color: var(--out); }
+  .op small { display: block; color: var(--hint); font-size: 13px; margin-top: 2px; }
+  .tag { font-size: 11px; background: var(--acc); color: var(--acc-tx); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; font-weight: 400; }
+  .note { border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+  .warn { background: var(--warn); } .bad { background: var(--bad); } .good { background: var(--ok); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-weight: 600; background: var(--acc); color: var(--acc-tx); }
+  .btn:disabled { opacity: .45; }
+  .btn2 { background: var(--card); color: var(--tx); border: 1px solid var(--line); margin-top: 8px; }
+  .hid { display: none !important; }
+  .hint { color: var(--hint); font-size: 13px; margin-top: 4px; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--hint); border-top-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Конвертация</h1>
+  <div class="sub" id="who"><span class="spin"></span> Загружаю…</div>
+  <div id="err" class="note bad hid"></div>
+
+  <div id="app" class="hid">
+    <div class="seg tabs" id="tabs"><button data-v="view" class="on">Операции</button><button data-v="add">Добавить</button></div>
+
+    <!-- ── просмотр ── -->
+    <div id="view">
+      <label>Партнёр</label>
+      <input id="vP" placeholder="Все партнёры — или начните писать имя" autocomplete="off">
+      <div id="vPl" class="list hid"></div>
+      <label>Период</label>
+      <div class="seg" id="vPer"><button data-v="t">Сегодня</button><button data-v="y">Вчера</button><button data-v="m" class="on">Месяц</button><button data-v="all">Всё</button><button data-v="c">Свой</button></div>
+      <div class="row hid" id="vCust" style="margin-top:8px"><input type="date" id="vA"><input type="date" id="vB"></div>
+      <div id="vRes"></div>
+    </div>
+
+    <!-- ── добавить ── -->
+    <div id="add" class="hid">
+      <label>Что</label>
+      <div class="seg" id="aType"><button data-v="Поступление" class="on">Поступление</button><button data-v="Возврат">Возврат</button></div>
+      <label>Партнёр</label>
+      <input id="aP" placeholder="Выберите или напишите имя" autocomplete="off">
+      <div id="aPl" class="list hid"></div>
+      <label>Дата</label>
+      <div class="row"><input type="date" id="aD"></div>
+      <div class="chips"><button class="chip" data-d="t">Сегодня</button><button class="chip" data-d="y">Вчера</button></div>
+      <label>Валюта</label>
+      <div class="seg" id="aCur"><button data-v="Сум" class="on">Сум</button><button data-v="USD">Доллар</button></div>
+      <label id="aSumL">Сумма в сумах</label>
+      <input id="aSum" inputmode="decimal" placeholder="например 75 000 000" autocomplete="off">
+      <div id="aRateBox" class="hid">
+        <label>Курс (сум за 1 $)</label>
+        <input id="aRate" inputmode="decimal" placeholder="например 12 030" autocomplete="off">
+        <div class="chips" id="aRateK"></div>
+      </div>
+      <div class="hint" id="aCalc"></div>
+      <div id="aInBox">
+        <label>Откуда (с какой фирмы пришли деньги)</label>
+        <input id="aFrom" autocomplete="off"><div class="chips" id="aFromK"></div>
+        <label>Куда (на какую фирму)</label>
+        <input id="aTo" autocomplete="off"><div class="chips" id="aToK"></div>
+        <label>Кому (какому поставщику пошли деньги)</label>
+        <input id="aW" placeholder="Начните писать — или оставьте пустым" autocomplete="off">
+        <div id="aWl" class="list hid"></div>
+      </div>
+      <label>Комментарий</label>
+      <input id="aNote" autocomplete="off">
+      <div id="aMsg"></div>
+    </div>
+  </div>
+</div>
+<div class="bar hid" id="bar"><button class="btn" id="save">Записать</button></div>
+
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+var INIT = TG ? TG.initData : '';
+var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
+var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'm', RID = '';
+function $(id) { return document.getElementById(id); }
+function show(el, on) { el.classList.toggle('hid', !on); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function money(n, dec) { n = Number(n) || 0; var p = Math.abs(n).toFixed(dec || 0).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (n < 0 ? '−' : '') + p.join(','); }
+function num(s) { s = String(s || '').replace(/[\s ]/g, '').replace(',', '.'); return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : 0; }
+function ru(k) { return String(k || '').split('-').reverse().join('.'); }
+function ymd(dt) { var z = function (n) { return ('0' + n).slice(-2); }; return dt.getFullYear() + '-' + z(dt.getMonth() + 1) + '-' + z(dt.getDate()); }
+function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+function fail(t) { $('err').textContent = t; show($('err'), true); }
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1), cb = args.pop();
+  fetch(EXEC + '?api=kv', { method: 'POST', body: JSON.stringify({ fn: fn, args: [INIT, ST].concat(args) }) })
+    .then(function (r) { return r.json(); }).then(cb)
+    .catch(function (e) { cb({ ok: false, error: 'нет связи с сервером: ' + (e && e.message || e) }); });
+}
+function newRid() { RID = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function today() { return D && D.today || ymd(new Date()); }
+function yest() { var p = today().split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2] - 1); return ymd(d); }
+
+// ── выбор из списка с поиском (партнёр, поставщик)
+function picker(inp, box, getList, onPick, allowEmpty) {
+  function draw() {
+    var q = norm(inp.value), L = getList().filter(function (n) { return !q || norm(n).indexOf(q) >= 0; }).slice(0, 40);
+    box.innerHTML = (allowEmpty ? '<div class="it" data-n="">' + esc(allowEmpty) + '</div>' : '') +
+      L.map(function (n) { return '<div class="it" data-n="' + esc(n) + '">' + esc(n) + '</div>'; }).join('');
+    show(box, true);
+  }
+  inp.addEventListener('focus', draw);
+  inp.addEventListener('input', function () { inp.classList.remove('chosen'); inp.dataset.v = ''; draw(); });
+  box.addEventListener('click', function (e) {
+    var it = e.target.closest('.it'); if (!it) return;
+    inp.value = it.dataset.n; inp.dataset.v = it.dataset.n; inp.classList.toggle('chosen', !!it.dataset.n);
+    show(box, false); inp.blur(); onPick && onPick(it.dataset.n);
+  });
+  document.addEventListener('click', function (e) { if (e.target !== inp && !box.contains(e.target)) show(box, false); });
+}
+function seg(id, onPick) {
+  $(id).addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    Array.prototype.forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); });
+    onPick(b.dataset.v);
+  });
+}
+
+// ── просмотр
+function period() {
+  if (PER === 't') return [today(), today()];
+  if (PER === 'y') return [yest(), yest()];
+  if (PER === 'm') return [today().slice(0, 8) + '01', today()];
+  if (PER === 'all') return ['', ''];
+  var a = $('vA').value, b = $('vB').value; if (a && b && a > b) { var t = a; a = b; b = t; }
+  return [a, b];
+}
+function loadList() {
+  var pr = period(), p = $('vP').dataset.v || '';
+  if (PER === 'c' && !(pr[0] && pr[1])) { $('vRes').innerHTML = '<div class="hint">Выберите обе даты.</div>'; return; }
+  $('vRes').innerHTML = '<div class="hint"><span class="spin"></span> Читаю журнал…</div>';
+  run('kvAppList', p, pr[0], pr[1], function (r) {
+    if (!r || !r.ok) { $('vRes').innerHTML = '<div class="note bad">' + esc(r && r.error || 'нет ответа') + '</div>'; return; }
+    var name = (p || 'все партнёры') + ', ' + (pr[0] ? (pr[0] === pr[1] ? ru(pr[0]) : ru(pr[0]) + ' – ' + ru(pr[1])) : 'за всё время');
+    var h = '<div class="tot"><div><span>' + esc(name) + '</span></div>' +
+      '<div><span>Поступило</span><b class="in">' + money(r.got) + ' сум</b></div>' +
+      '<div><span>Вернули</span><b>' + money(r.ret) + ' сум</b></div>' +
+      '<div><span>Разница за период</span><b>' + money(r.got - r.ret) + ' сум</b></div>' +
+      (r.saldo ? '<div style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px"><span>Остаток по «Своду» (должны вернуть)</span><b>' + money(r.saldo.rest) + ' сум</b></div>' : '') +
+      '<div><span>Операций</span><b>' + r.ops.length + '</b></div></div>';
+    h += r.ops.slice().reverse().map(function (o) {
+      var inn = o.type !== 'Возврат';
+      var amt = o.sum ? money(o.sum) + ' сум' : money(o.usd, 2) + ' $' + (o.rate ? ' × ' + money(o.rate) + ' = ' + money(o.tot) + ' сум' : '');
+      return '<div class="op"><div class="h"><span>' + ru(o.d) + ' · ' + esc(o.p) + (o.st ? '<span class="tag">' + (o.st === 'magazin' ? 'магазин' : 'кафель') + '</span>' : '') + '</span>' +
+        '<span class="' + (inn ? 'in' : 'out') + '">' + (inn ? '+' : '−') + '</span></div>' +
+        '<div>' + (inn ? 'Поступило ' : 'Вернули ') + amt + '</div>' +
+        (o.from || o.to ? '<small>' + esc(o.from || '?') + ' → ' + esc(o.to || '?') + '</small>' : '') +
+        (o.whom ? '<small>Кому: ' + esc(o.whom) + '</small>' : '') + (o.note ? '<small>' + esc(o.note) + '</small>' : '') + '</div>';
+    }).join('') || '<div class="hint">Операций нет.</div>';
+    $('vRes').innerHTML = h;
+  });
+}
+
+// ── добавить
+function setType(t) { TYPE = t; show($('aInBox'), t === 'Поступление'); chipsRecent(); }
+function setCur(c) {
+  CUR = c; show($('aRateBox'), c === 'USD');
+  $('aSumL').textContent = c === 'USD' ? 'Сумма в долларах' : 'Сумма в сумах';
+  $('aSum').placeholder = c === 'USD' ? 'например 5 000' : 'например 75 000 000';
+  if (c === 'USD') loadRate(); calc();
+}
+function calc() {
+  var s = num($('aSum').value), r = num($('aRate').value);
+  $('aCalc').textContent = !s ? '' : CUR === 'USD' ? (r ? money(s, 2) + ' $ × ' + money(r) + ' = ' + money(Math.round(s * r)) + ' сум' : money(s, 2) + ' $') : money(s) + ' сум';
+}
+function loadRate() {
+  var d = $('aD').value; $('aRateK').innerHTML = '';
+  if (CUR !== 'USD' || !d) return;
+  run('kvAppRate', d, function (r) {
+    if (r && r.ok && r.rate) $('aRateK').innerHTML = '<button class="chip" data-r="' + r.rate + '">Курс кассы на ' + ru(d) + ': ' + money(r.rate) + '</button>';
+  });
+}
+function chipsRecent() {
+  var p = $('aP').dataset.v || $('aP').value.trim(), rc = D && D.recent && D.recent[p] || { from: [], to: [] };
+  $('aFromK').innerHTML = rc.from.map(function (v) { return '<button class="chip" data-f="' + esc(v) + '">' + esc(v) + '</button>'; }).join('');
+  $('aToK').innerHTML = rc.to.map(function (v) { return '<button class="chip" data-t="' + esc(v) + '">' + esc(v) + '</button>'; }).join('');
+}
+function addData() {
+  return { p: ($('aP').dataset.v || $('aP').value).trim(), date: $('aD').value, cur: CUR, sum: $('aSum').value, rate: $('aRate').value,
+    from: $('aFrom').value, to: $('aTo').value, whom: ($('aW').dataset.v || $('aW').value).trim(), note: $('aNote').value };
+}
+function addCheck(d) {
+  if (!d.p) return 'Выберите партнёра.';
+  if (!d.date) return 'Выберите дату.';
+  if (d.date > today()) return 'Дата в будущем.';
+  if (!(num(d.sum) > 0)) return 'Сумма — число больше нуля.';
+  if (d.cur === 'USD' && !(num(d.rate) > 1000 && num(d.rate) < 100000)) return 'Курс — число от 1 000 до 100 000.';
+  return '';
+}
+function summary(d) {
+  var s = num(d.sum), r = num(d.rate);
+  return TYPE + '\nПартнёр: ' + d.p + '\nДата: ' + ru(d.date) + '\nСумма: ' + (d.cur === 'USD' ? money(s, 2) + ' $ × ' + money(r) + ' = ' + money(Math.round(s * r)) + ' сум' : money(s) + ' сум') +
+    (TYPE === 'Поступление' ? '\nОткуда: ' + (d.from || '—') + '\nКуда: ' + (d.to || '—') + '\nКому: ' + (d.whom || '—') : '') + '\nКомментарий: ' + (d.note || '—');
+}
+function save(force) {
+  var d = addData(), e = addCheck(d);
+  if (e) { $('aMsg').innerHTML = '<div class="note bad">' + esc(e) + '</div>'; return; }
+  var go = function () {
+    $('save').disabled = true; $('save').innerHTML = '<span class="spin"></span> Записываю…'; $('aMsg').innerHTML = '';
+    run('kvAppSave', TYPE, d, !!force, RID, function (r) {
+      $('save').disabled = false; $('save').textContent = 'Записать';
+      if (r && r.ok) {
+        $('aMsg').innerHTML = '<div class="note good">✅ ' + esc(r.msg || ('Записано, строка ' + r.row)).replace(/\n/g, '<br>') + '</div>';
+        try { TG.HapticFeedback.notificationOccurred('success'); } catch (x) {}
+        ['aSum', 'aRate', 'aNote', 'aW'].forEach(function (id) { $(id).value = ''; $(id).dataset.v = ''; $(id).classList.remove('chosen'); });
+        calc(); newRid(); return;
+      }
+      if (r && r.dup) {
+        $('aMsg').innerHTML = '<div class="note warn">⚠ ' + esc(r.dup) + '<button class="btn btn2" id="force">Всё равно записать</button></div>';
+        $('force').onclick = function () { save(true); }; return;
+      }
+      $('aMsg').innerHTML = '<div class="note bad">' + esc(r && r.error || 'нет ответа') + ' Ничего не записано.</div>';
+    });
+  };
+  if (force) return go();
+  var q = summary(d) + '\n\nЗаписать в «Журнал Операции»?';
+  if (TG && TG.showConfirm) { try { TG.showConfirm(q, function (yes) { if (yes) go(); }); return; } catch (x) {} }
+  if (confirm(q)) go();
+}
+
+function start(r) {
+  if (!r || !r.ok) { $('who').textContent = ''; return fail(r && r.error || 'Нет ответа от сервера.'); }
+  D = r;
+  $('who').textContent = (r.st === 'magazin' ? '🟩 Бинокор магазин' : '🟦 Бинокор кафель') + ' · партнёров: ' + r.partners.length;
+  show($('app'), true);
+  picker($('vP'), $('vPl'), function () { return D.partners; }, loadList, 'Все партнёры');
+  picker($('aP'), $('aPl'), function () { return D.partners; }, chipsRecent);
+  picker($('aW'), $('aWl'), function () { return D.sups; }, null, 'Пусто (не поставщику)');
+  $('aP').addEventListener('change', chipsRecent);
+  seg('tabs', function (v) { show($('view'), v === 'view'); show($('add'), v === 'add'); show($('bar'), v === 'add'); });
+  seg('vPer', function (v) { PER = v; show($('vCust'), v === 'c'); loadList(); });
+  ['vA', 'vB'].forEach(function (id) { $(id).addEventListener('change', loadList); });
+  seg('aType', setType); seg('aCur', setCur);
+  $('aD').value = today(); $('aD').max = today(); $('vA').value = today().slice(0, 8) + '01'; $('vB').value = today();
+  $('aD').addEventListener('change', loadRate);
+  ['aSum', 'aRate'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  document.body.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    if (b.dataset.d) { $('aD').value = b.dataset.d === 'y' ? yest() : today(); loadRate(); }
+    if (b.dataset.r) { $('aRate').value = b.dataset.r; calc(); }
+    if (b.dataset.f !== undefined) $('aFrom').value = b.dataset.f;
+    if (b.dataset.t !== undefined) $('aTo').value = b.dataset.t;
+  });
+  $('save').onclick = function () { save(false); };
+  newRid(); loadList();
+}
+
+if (TG) {
+  try { TG.ready(); TG.expand(); } catch (e) {}
+  run('kvAppInit', start);
+} else {
+  $('who').textContent = '';
+  fail('Откройте Конвертацию кнопкой в Гулдане (Телеграм).');
+}
+</script>
+</body>
+</html>
