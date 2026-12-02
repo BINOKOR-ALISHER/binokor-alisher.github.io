@@ -68,8 +68,8 @@
       <input id="vP" placeholder="Все партнёры — или начните писать имя" autocomplete="off">
       <div id="vPl" class="list hid"></div>
       <label>Период</label>
-      <div class="seg" id="vPer"><button data-v="t">Сегодня</button><button data-v="y">Вчера</button><button data-v="m" class="on">Месяц</button><button data-v="all">Всё</button><button data-v="c">Свой</button></div>
-      <div class="row hid" id="vCust" style="margin-top:8px"><input type="date" id="vA"><input type="date" id="vB"></div>
+      <div class="seg" id="vPer"><button data-v="all" class="on">Все</button><button data-v="c">Период</button></div>
+      <div class="hid" id="vCust"><div class="row"><div><label>от</label><input type="date" id="vA"></div><div><label>до</label><input type="date" id="vB"></div></div></div>
       <div id="vRes"></div>
     </div>
 
@@ -82,7 +82,6 @@
       <div id="aPl" class="list hid"></div>
       <label>Дата</label>
       <div class="row"><input type="date" id="aD"></div>
-      <div class="chips"><button class="chip" data-d="t">Сегодня</button><button class="chip" data-d="y">Вчера</button></div>
       <label>Валюта</label>
       <div class="seg" id="aCur"><button data-v="Сум" class="on">Сум</button><button data-v="USD">Доллар</button></div>
       <label id="aSumL">Сумма в сумах</label>
@@ -115,7 +114,7 @@ var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6F
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
 var INIT = TG ? TG.initData : '';
 var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
-var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'm', RID = '';
+var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'all', RID = '';
 function $(id) { return document.getElementById(id); }
 function show(el, on) { el.classList.toggle('hid', !on); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -133,7 +132,6 @@ function run(fn) {
 }
 function newRid() { RID = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function today() { return D && D.today || ymd(new Date()); }
-function yest() { var p = today().split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2] - 1); return ymd(d); }
 
 // ── выбор из списка с поиском (партнёр, поставщик)
 function picker(inp, box, getList, onPick, allowEmpty) {
@@ -162,9 +160,6 @@ function seg(id, onPick) {
 
 // ── просмотр
 function period() {
-  if (PER === 't') return [today(), today()];
-  if (PER === 'y') return [yest(), yest()];
-  if (PER === 'm') return [today().slice(0, 8) + '01', today()];
   if (PER === 'all') return ['', ''];
   var a = $('vA').value, b = $('vB').value; if (a && b && a > b) { var t = a; a = b; b = t; }
   return [a, b];
@@ -280,7 +275,6 @@ function start(r) {
   ['aSum', 'aRate'].forEach(function (id) { $(id).addEventListener('input', calc); });
   document.body.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    if (b.dataset.d) { $('aD').value = b.dataset.d === 'y' ? yest() : today(); loadRate(); }
     if (b.dataset.r) { $('aRate').value = b.dataset.r; calc(); }
     if (b.dataset.f !== undefined) $('aFrom').value = b.dataset.f;
     if (b.dataset.t !== undefined) $('aTo').value = b.dataset.t;
