@@ -98,10 +98,18 @@ function period() {
 function load() {
   var pr = period(), my = ++SEQ;
   if (PER === 'c' && !(pr[0] && pr[1])) { $('list').innerHTML = '<div class="hint">Выберите обе даты.</div>'; return; }
-  $('list').innerHTML = '<div class="hint"><span class="spin"></span> Читаю…</div>'; $('tot').innerHTML = '';
+  // прошлый ответ на тот же период — сразу из памяти телефона (Google иногда думает 5–8 с), свежий — следом
+  var ck = 'op_' + MODE + '_' + ST + '_' + pr.join('_'), old = null;
+  try { old = JSON.parse(localStorage.getItem(ck) || 'null'); } catch (e) {}
+  if (old && old.ok) { R = old; OPEN = {}; draw(); $('who').innerHTML = '<span class="spin"></span> обновляю…'; }
+  else { $('list').innerHTML = '<div class="hint"><span class="spin"></span> Читаю…</div>'; $('tot').innerHTML = ''; }
   var cb = function (r) {
     if (my !== SEQ) return;                       // пришёл ответ на старый период
-    if (!r || !r.ok) { $('who').textContent = ''; $('list').innerHTML = '<div class="note bad">' + esc(r && r.error || 'нет ответа') + '</div>'; return; }
+    if (!r || !r.ok) {
+      if (old && old.ok) { $('who').textContent = 'Показано прошлое — ' + (r && r.error || 'нет связи'); return; }
+      $('who').textContent = ''; $('list').innerHTML = '<div class="note bad">' + esc(r && r.error || 'нет ответа') + '</div>'; return;
+    }
+    try { localStorage.setItem(ck, JSON.stringify(r)); } catch (e) {}
     R = r; OPEN = {};
     $('who').textContent = (r.st === 'magazin' ? '🟩 BINOKOR M' : '🟦 B KAFEL') + (r.month ? ' · в «Кассе» месяц ' + r.month : '');
     draw();
