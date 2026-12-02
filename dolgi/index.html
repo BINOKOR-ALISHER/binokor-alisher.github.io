@@ -153,7 +153,7 @@ function drawList() {
 var CK = 'dl_' + MODE + '_' + ST;
 function drawData(r) {
     LIST = r.list; TODAY = r.today || TODAY;
-    $('who').textContent = (MODE === 'my' ? 'Только вам' : (r.st === 'magazin' ? '🟩 Бинокор магазин' : '🟦 Бинокор кафель')) + ' · ' + LIST.length + ' ' + (MODE === 'sup' ? 'поставщ.' : 'чел.');
+    $('who').textContent = (MODE === 'my' ? 'Только вам' : (r.st === 'magazin' ? '🟩 BINOKOR M' : '🟦 B KAFEL')) + ' · ' + LIST.length + ' ' + (MODE === 'sup' ? 'поставщ.' : 'чел.');
     $('tot').innerHTML = '<div class="tot"><div><span>' + (MODE === 'sup' ? 'Всего должны поставщикам' : MODE === 'cli' ? 'Всего должны нам' : 'Всего должен я') + '</span><b>' + pair(r.tot.usd, r.tot.sum) + '</b></div></div>';
     show($('vList'), VIEW === 'list'); drawList();
 }

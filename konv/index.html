@@ -269,7 +269,7 @@ function save(force) {
 function start(r) {
   if (!r || !r.ok) { $('who').textContent = ''; return fail(r && r.error || 'Нет ответа от сервера.'); }
   D = r;
-  $('who').textContent = (r.st === 'magazin' ? '🟩 Бинокор магазин' : '🟦 Бинокор кафель') + ' · партнёров: ' + r.partners.length;
+  $('who').textContent = (r.st === 'magazin' ? '🟩 BINOKOR M' : '🟦 B KAFEL') + ' · партнёров: ' + r.partners.length;
   show($('app'), true);
   picker($('vP'), $('vPl'), function () { return D.partners; }, loadList, 'Все партнёры');
   picker($('aP'), $('aPl'), function () { return D.partners; }, chipsRecent);
