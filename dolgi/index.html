@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <script>
 // ключ владельца из адреса (после «#», на сайт не уходит) — читаем до скрипта Телеграма; на случай перезагрузки — в sessionStorage
+// b=1 — открыто из BOBJOHN (03.12.2026): свой адрес сервера и свой ключ (день.ID.подпись)
+var B = /[?&]b=1(&|$)/.test(location.search), BOT = B ? 'BOBJOHN' : 'Гулдане';
 var KEY = (function () {
-  var m = /[#&]k=(\d{8}\.[0-9a-f]{32})/.exec(location.hash || '');
-  if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
-  try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
+  var m = /[#&]k=(\d{8}(?:\.\d{5,15})?\.[0-9a-f]{32})/.exec(location.hash || ''), sk = B ? 'gkb' : 'gk';
+  if (m) { try { sessionStorage.setItem(sk, m[1]); } catch (e) {} return m[1]; }
+  try { return sessionStorage.getItem(sk) || ''; } catch (e) { return ''; }
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -100,11 +102,12 @@ var KEY = (function () {
 <div class="bar hid" id="bar"><button class="btn" id="barBtn">Добавить</button></div>
 
 <script>
-var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var EXEC = B ? 'https://script.google.com/macros/s/AKfycbxhf8sVYqU5_T5ustgyhp7tGu8ZxAf9rLdZGVBpt0JsnABqhZwLMgX6iJ-wvVZIdcE/exec'
+               : 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
 var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
 var MODE = (/[?&]v=(sup|cli|my)\b/.exec(location.search) || [])[1] || 'sup';
-var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
+var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : /[?&]st=kafel\b/.test(location.search) ? 'kafel' : B ? 'magazin' : 'kafel';
 var LIST = [], VIEW = 'list', WHAT = 'Взял', CUR = '$', RID = '', TODAY = '';
 var TITLE = { sup: 'Поставщики — мы должны', cli: 'Должники — нам должны', my: 'Мои долги' }[MODE];
 function $(id) { return document.getElementById(id); }
@@ -150,10 +153,10 @@ function drawList() {
   }).join('') || '<div class="hint">' + (LIST.length ? 'Никого не нашёл.' : MODE === 'my' ? 'Записей пока нет — нажмите «Добавить».' : 'Долгов нет.') + '</div>';
 }
 // прошлый список — сразу из памяти телефона (Google запускает скрипт ~2 с), свежий — следом
-var CK = 'dl_' + MODE + '_' + ST;
+var CK = (B ? 'b' : '') + 'dl_' + MODE + '_' + ST;
 function drawData(r) {
     LIST = r.list; TODAY = r.today || TODAY;
-    $('who').textContent = (MODE === 'my' ? 'Только вам' : (r.st === 'magazin' ? '🟩 BINOKOR M' : '🟦 B KAFEL')) + ' · ' + LIST.length + ' ' + (MODE === 'sup' ? 'поставщ.' : 'чел.');
+    $('who').textContent = (MODE === 'my' ? (B ? 'Таблица владельца' : 'Только вам') : (r.st === 'magazin' ? '🟩 BINOKOR M' : '🟦 B KAFEL')) + ' · ' + LIST.length + ' ' + (MODE === 'sup' ? 'поставщ.' : 'чел.');
     $('tot').innerHTML = '<div class="tot"><div><span>' + (MODE === 'sup' ? 'Всего должны поставщикам' : MODE === 'cli' ? 'Всего должны нам' : 'Всего должен я') + '</span><b>' + pair(r.tot.usd, r.tot.sum) + '</b></div></div>';
     show($('vList'), VIEW === 'list'); drawList();
 }
@@ -244,7 +247,7 @@ seg('aC', function (v) { CUR = v; $('aSL').textContent = v === '$' ? 'Сумма
 
 if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
 if (INIT) { go('list'); show($('vList'), false); loadList(); }
-else { $('who').textContent = ''; fail('Откройте кнопкой внизу в Гулдане (Телеграм).'); }
+else { $('who').textContent = ''; fail('Откройте кнопкой внизу в ' + BOT + ' (Телеграм).'); }
 </script>
 </body>
 </html>

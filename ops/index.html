@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <script>
 // ключ владельца из адреса (после «#», на сайт не уходит) — читаем до скрипта Телеграма; на случай перезагрузки — в sessionStorage
+// b=1 — открыто из BOBJOHN (03.12.2026): свой адрес сервера и свой ключ (день.ID.подпись)
+var B = /[?&]b=1(&|$)/.test(location.search), BOT = B ? 'BOBJOHN' : 'Гулдане';
 var KEY = (function () {
-  var m = /[#&]k=(\d{8}\.[0-9a-f]{32})/.exec(location.hash || '');
-  if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
-  try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
+  var m = /[#&]k=(\d{8}(?:\.\d{5,15})?\.[0-9a-f]{32})/.exec(location.hash || ''), sk = B ? 'gkb' : 'gk';
+  if (m) { try { sessionStorage.setItem(sk, m[1]); } catch (e) {} return m[1]; }
+  try { return sessionStorage.getItem(sk) || ''; } catch (e) { return ''; }
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -68,11 +70,12 @@ var KEY = (function () {
 </div>
 
 <script>
-var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var EXEC = B ? 'https://script.google.com/macros/s/AKfycbxhf8sVYqU5_T5ustgyhp7tGu8ZxAf9rLdZGVBpt0JsnABqhZwLMgX6iJ-wvVZIdcE/exec'
+               : 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
 var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
 var MODE = (/[?&]v=(inv|pay|kassa)\b/.exec(location.search) || [])[1] || 'inv';
-var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
+var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : /[?&]st=kafel\b/.test(location.search) ? 'kafel' : B ? 'magazin' : 'kafel';
 var PER = 'c', R = null, OPEN = {}, SEQ = 0;
 var TITLE = { inv: 'Приходы', pay: 'Оплаты', kassa: 'Касса' }[MODE];
 function $(id) { return document.getElementById(id); }
@@ -99,7 +102,7 @@ function load() {
   var pr = period(), my = ++SEQ;
   if (PER === 'c' && !(pr[0] && pr[1])) { $('list').innerHTML = '<div class="hint">Выберите обе даты.</div>'; return; }
   // прошлый ответ на тот же период — сразу из памяти телефона (Google иногда думает 5–8 с), свежий — следом
-  var ck = 'op_' + MODE + '_' + ST + '_' + pr.join('_'), old = null;
+  var ck = (B ? 'b' : '') + 'op_' + MODE + '_' + ST + '_' + pr.join('_'), old = null;
   try { old = JSON.parse(localStorage.getItem(ck) || 'null'); } catch (e) {}
   if (old && old.ok) { R = old; OPEN = {}; draw(); $('who').innerHTML = '<span class="spin"></span> обновляю…'; }
   else { $('list').innerHTML = '<div class="hint"><span class="spin"></span> Читаю…</div>'; $('tot').innerHTML = ''; }
@@ -184,7 +187,7 @@ $('list').addEventListener('click', function (e) {
 
 if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
 if (INIT) { var t = ymd(new Date()); $('dA').value = t; $('dB').value = t; show($('app'), true); load(); }
-else { $('who').textContent = ''; fail('Откройте кнопкой внизу в Гулдане (Телеграм).'); }
+else { $('who').textContent = ''; fail('Откройте кнопкой внизу в ' + BOT + ' (Телеграм).'); }
 </script>
 </body>
 </html>

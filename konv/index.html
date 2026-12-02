@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <script>
 // ключ владельца из адреса (после «#», на сайт не уходит) — читаем до скрипта Телеграма; на случай перезагрузки — в sessionStorage
+// b=1 — открыто из BOBJOHN (03.12.2026): свой адрес сервера и свой ключ (день.ID.подпись)
+var B = /[?&]b=1(&|$)/.test(location.search), BOT = B ? 'BOBJOHN' : 'Гулдане';
 var KEY = (function () {
-  var m = /[#&]k=(\d{8}\.[0-9a-f]{32})/.exec(location.hash || '');
-  if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
-  try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
+  var m = /[#&]k=(\d{8}(?:\.\d{5,15})?\.[0-9a-f]{32})/.exec(location.hash || ''), sk = B ? 'gkb' : 'gk';
+  if (m) { try { sessionStorage.setItem(sk, m[1]); } catch (e) {} return m[1]; }
+  try { return sessionStorage.getItem(sk) || ''; } catch (e) { return ''; }
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -119,10 +121,11 @@ var KEY = (function () {
 <div class="bar hid" id="bar"><button class="btn" id="save">Записать</button></div>
 
 <script>
-var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var EXEC = B ? 'https://script.google.com/macros/s/AKfycbxhf8sVYqU5_T5ustgyhp7tGu8ZxAf9rLdZGVBpt0JsnABqhZwLMgX6iJ-wvVZIdcE/exec'
+               : 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
 var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
-var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : 'kafel';
+var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : /[?&]st=kafel\b/.test(location.search) ? 'kafel' : B ? 'magazin' : 'kafel';
 var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'all', RID = '';
 function $(id) { return document.getElementById(id); }
 function show(el, on) { el.classList.toggle('hid', !on); }
@@ -297,7 +300,7 @@ if (INIT) {
   run('kvAppInit', start);
 } else {
   $('who').textContent = '';
-  fail('Откройте Конвертацию кнопкой в Гулдане (Телеграм).');
+  fail('Откройте Конвертацию кнопкой в ' + BOT + ' (Телеграм).');
 }
 </script>
 </body>
