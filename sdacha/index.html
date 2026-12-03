@@ -111,7 +111,7 @@ var RU = {
   ali: 'Акимал выдал мне', bank: 'Сдал в банк', rx: 'Расход', sum: 'Сумма (сум)', date: 'Дата', note: 'Комментарий', noteRx: 'Комментарий (обязательно)',
   art: 'Статья', save: 'Записать', back: 'Назад', tWait: 'Ожидают', tAll: 'История', tMon: 'Итоги', cancel: 'Отменить', saved: 'Записано (подтверждено).',
   st: { ok: 'подтверждено', wait: 'ожидает', no: 'отклонено', cancel: 'отменено' }, empty: 'Записей нет.', som: 'сум', why: 'Причина', yes: '✅ Подтвердить', no: '❌ Отклонить',
-  whyAsk: 'Причина отказа (Акимал её увидит):', akReq: 'просит доступ как Акимал', akOk: 'Это Акимал — разрешить', off: 'Учёт выключен: Акимал не видит, Topshirildi не пишется. Включает Claude по вашей команде.', load: 'Загружаю…'
+  whyAsk: 'Причина отказа (Акимал её увидит):', akReq: 'просит доступ как Акимал', akOk: 'Это Акимал — разрешить', off: 'Учёт выключен: остаток 0, записей нет, Акималу «Hozircha o‘chirilgan», Topshirildi не пишется. Включение — скажите Claude «включи сдачу кассы, у Акимала N сум».', load: 'Загружаю…'
 };
 var T = UZ;
 function $(id) { return document.getElementById(id); }
@@ -148,7 +148,7 @@ function render() {
   if (OWN && !D.on) rq += '<div class="note warn">' + esc(T.off) + '</div>';
   if (OWN && D.req) rq += '<div class="note warn">«' + esc(D.req.name || D.req.uid) + '» ' + esc(T.akReq) + '<br><button class="btn sm" data-ak="' + esc(D.req.uid) + '">' + esc(T.akOk) + '</button></div>';
   $('req').innerHTML = rq;
-  $('acts').innerHTML = ['ali', 'bank', 'rx'].map(function (k) { return '<button class="btn btn2" data-add="' + k + '">' + esc(T[k]) + '</button>'; }).join('');
+  $('acts').innerHTML = !D.on ? '' : ['ali', 'bank', 'rx'].map(function (k) { return '<button class="btn btn2" data-add="' + k + '">' + esc(T[k]) + '</button>'; }).join('');
   var tabs = [['wait', T.tWait + (b.nWait ? ' · ' + b.nWait : '')], ['all', T.tAll]]; if (OWN) tabs.push(['mon', T.tMon]);
   $('tabs').innerHTML = tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + esc(t[1]) + '</button>'; }).join('');
   $('list').innerHTML = TAB === 'mon' ? months() : items(TAB === 'wait' ? D.wait : D.list);
