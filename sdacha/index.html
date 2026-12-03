@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kassa topshirish — Бинокор</title>
+<!-- Мини-приложение Гулдана «Сдача кассы» (04.12.2026). Источник — baza-kafel/sdapp.html; на сайте — binokor-alisher.github.io/sdacha/index.html.
+     Акимал — из группы по ссылке t.me/GULDAN_jon_BOT/oplata?startapp=sd (страница oplata переходит сюда), тексты по-узбекски.
+     Владелец — Гулдан → Assistant → «Сдача кассы» (ключ #k=…), тексты по-русски. Данные — POST …/exec?api=sd; доступ проверяет сервер. -->
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<script>
+var KEY = (function () {
+  var m = /[#&]k=(\d{8}\.[0-9a-f]{32})/.exec(location.hash || '');
+  if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
+  try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
+})();
+var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var RAW = (/[#&]tgWebAppData=([^&]*)/.exec(location.hash || '') || [])[1];
+var EARLY = null;
+try {   // запрос уходит сразу, вместе с загрузкой библиотеки Телеграма
+  var a0 = RAW ? decodeURIComponent(RAW) : KEY ? 'k:' + KEY : '';
+  if (a0) EARLY = fetch(EXEC + '?api=sd', { method: 'POST', body: JSON.stringify({ fn: 'sdInit', args: [a0] }) }).then(function (r) { return r.json(); });
+} catch (e) { EARLY = null; }
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --bg: #ffffff; --tx: #1b1f23; --hint: #6b7378; --card: #f2f4f5; --line: #dde2e4; --acc: #0f7c8c; --acc-tx: #ffffff; --warn: #fff4d6; --bad: #fde2e2; --ok: #e3f4e1; --in: #2e7d4f; --out: #b5542a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17212b; --tx: #e9eef2; --hint: #8a98a5; --card: #232e3c; --line: #31404f; --acc: #3aa0b0; --warn: #4a3f1c; --bad: #4d2626; --ok: #22402a; --in: #6fcf97; --out: #f2a37b; } }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; font: 16px/1.35 -apple-system, system-ui, Roboto, "Segoe UI", sans-serif; background: var(--bg); color: var(--tx); }
+  .wrap { padding: 12px 16px 40px; width: 100%; max-width: 560px; margin: 0 auto; overflow-wrap: anywhere; }
+  h1 { font-size: 19px; margin: 4px 0 2px; }
+  .sub { color: var(--hint); font-size: 13px; margin-bottom: 10px; }
+  label { display: block; font-size: 13px; color: var(--hint); margin: 12px 0 4px; }
+  input { display: block; width: 100%; -webkit-appearance: none; appearance: none; min-height: 44px; font: inherit; color: var(--tx); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: none; }
+  input:focus { border-color: var(--acc); }
+  .bal { display: flex; gap: 8px; margin: 8px 0; } .bal > div { flex: 1 1 0; background: var(--card); border-radius: 12px; padding: 10px 12px; }
+  .bal b { display: block; font-size: 20px; white-space: nowrap; } .bal small { color: var(--hint); font-size: 12px; }
+  .acts { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font: inherit; font-weight: 600; background: var(--acc); color: var(--acc-tx); }
+  .btn:disabled { opacity: .45; }
+  .btn2 { background: var(--card); color: var(--tx); border: 1px solid var(--line); }
+  .sm { display: inline-block; width: auto; padding: 8px 12px; font-size: 14px; border-radius: 10px; margin: 6px 6px 0 0; }
+  .back { border: 0; background: none; color: var(--acc); font: inherit; padding: 6px 0; }
+  .seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0 4px; }
+  .seg button { flex: 1 1 0; border: 0; background: transparent; color: var(--tx); font: inherit; padding: 10px 4px; }
+  .seg button.on { background: var(--acc); color: var(--acc-tx); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 16px; padding: 8px 12px; font: inherit; font-size: 15px; }
+  .chip.on { background: var(--acc); color: var(--acc-tx); border-color: var(--acc); }
+  .h { border-bottom: 1px solid var(--line); padding: 10px 2px; }
+  .h .a { display: flex; justify-content: space-between; gap: 8px; }
+  .h small { display: block; color: var(--hint); font-size: 13px; }
+  .plus { color: var(--in); } .minus { color: var(--out); } .v { white-space: nowrap; font-weight: 600; text-align: right; }
+  .st { font-size: 12px; border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+  .st.wait { background: var(--warn); } .st.no, .st.cancel { background: var(--bad); } .st.ok { background: var(--ok); }
+  .gone { opacity: .55; }
+  .note { border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+  .warn { background: var(--warn); } .bad { background: var(--bad); } .good { background: var(--ok); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } td { padding: 5px 2px; border-bottom: 1px solid var(--line); } td:last-child { text-align: right; white-space: nowrap; }
+  .mh { font-weight: 600; margin: 14px 0 4px; }
+  .hid { display: none !important; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--hint); border-top-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Kassa topshirish</h1>
+  <div class="sub" id="who"><span class="spin"></span> Yuklanmoqda…</div>
+  <div id="err" class="note bad hid"></div>
+  <div id="msg" class="note good hid"></div>
+
+  <div id="vMain" class="hid">
+    <div class="bal"><div><small id="lOk"></small><b id="bOk"></b></div><div><small id="lAll"></small><b id="bAll"></b></div></div>
+    <div class="sub" id="info"></div>
+    <div id="req"></div>
+    <div class="acts" id="acts"></div>
+    <div class="seg" id="tabs"></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="vAdd" class="hid">
+    <button class="back" id="back">‹ </button>
+    <h1 id="aTitle"></h1>
+    <div id="aArtBox" class="hid"><label id="lArt"></label><div class="chips" id="aArt"></div></div>
+    <label id="lSum"></label>
+    <input id="aSum" inputmode="numeric" autocomplete="off">
+    <label id="lDate"></label>
+    <input type="date" id="aDate">
+    <label id="lNote"></label>
+    <input id="aNote" autocomplete="off">
+    <div id="aErr" class="note bad hid"></div>
+    <button class="btn" id="aSave" style="margin-top:14px"></button>
+  </div>
+</div>
+<script>
+var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
+if (TG) { try { TG.ready(); TG.expand(); } catch (e) {} }
+var AUTH = TG && TG.initData ? TG.initData : RAW ? decodeURIComponent(RAW) : KEY ? 'k:' + KEY : '';
+var D = null, OWN = false, TAB = 'wait', ADD = null, ART = '', RID = '', BUSY = false;
+var UZ = {
+  ok: 'Tasdiqlangan qoldiq', all: 'Tasdiqlanmaganlar bilan', today: 'Bugun qabul qildingiz', last: 'Oxirgi marta Alisherga', none: "hali yo'q",
+  ali: 'Alisherga berdim', bank: 'Bankka topshirdim', rx: 'Rasxod', sum: "Summa (so'm)", date: 'Sana', note: 'Izoh', noteRx: 'Izoh (majburiy, masalan: fura Samarqanddan)',
+  art: 'Modda', save: 'Saqlash', back: 'Orqaga', tWait: 'Kutilmoqda', tAll: 'Hammasi', cancel: 'Bekor qilish', saved: "Yozildi — Alisher tasdiqlashi kutilmoqda.",
+  st: { ok: 'tasdiqlandi', wait: 'kutilmoqda', no: 'rad etildi', cancel: 'bekor qilindi' }, empty: "Hozircha yozuv yo'q.", som: "so'm", why: 'Sabab', sure: 'Bekor qilinsinmi?', load: 'Yuklanmoqda…'
+};
+var RU = {
+  ok: 'Подтверждённый остаток', all: 'С ожидающими', today: 'Сегодня Акимал получил', last: 'Последний раз забирали', none: 'ещё нет',
+  ali: 'Акимал выдал мне', bank: 'Сдал в банк', rx: 'Расход', sum: 'Сумма (сум)', date: 'Дата', note: 'Комментарий', noteRx: 'Комментарий (обязательно)',
+  art: 'Статья', save: 'Записать', back: 'Назад', tWait: 'Ожидают', tAll: 'История', tMon: 'Итоги', cancel: 'Отменить', saved: 'Записано (подтверждено).',
+  st: { ok: 'подтверждено', wait: 'ожидает', no: 'отклонено', cancel: 'отменено' }, empty: 'Записей нет.', som: 'сум', why: 'Причина', yes: '✅ Подтвердить', no: '❌ Отклонить',
+  whyAsk: 'Причина отказа (Акимал её увидит):', akReq: 'просит доступ как Акимал', akOk: 'Это Акимал — разрешить', off: 'Учёт выключен: Акимал не видит, Topshirildi не пишется. Включает Claude по вашей команде.', load: 'Загружаю…'
+};
+var T = UZ;
+function $(id) { return document.getElementById(id); }
+function show(el, on) { el.classList.toggle('hid', !on); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function money(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function ru(k) { return k ? String(k).split('-').reverse().join('.') : ''; }
+function fail(t) { $('err').textContent = t; show($('err'), !!t); }
+function note(t) { $('msg').textContent = t; show($('msg'), !!t); if (t) setTimeout(function () { show($('msg'), false); }, 4000); }
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1), cb = args.pop();
+  fetch(EXEC + '?api=sd', { method: 'POST', body: JSON.stringify({ fn: fn, args: [AUTH].concat(args) }) })
+    .then(function (r) { return r.json(); }).then(cb)
+    .catch(function (e) { cb({ ok: false, error: (OWN ? 'нет связи: ' : "aloqa yo'q: ") + (e && e.message || e) }); });
+}
+function load() { run('sdInit', onInit); }
+function onInit(r) {
+  if (!r || !r.ok) { $('who').textContent = ''; fail(r && r.error || 'xato'); return; }
+  D = r; OWN = r.role === 'own'; T = OWN ? RU : UZ;
+  document.documentElement.lang = OWN ? 'ru' : 'uz';
+  $('title').textContent = OWN ? 'Сдача кассы' : 'Kassa topshirish';
+  $('who').textContent = OWN ? 'Алишер · Акимал: ' + (r.akimal || 'ещё не подтверждён') : r.name;
+  fail(''); render(); show($('vMain'), true); show($('vAdd'), false);
+}
+function render() {
+  var b = D.bal;
+  $('lOk').textContent = T.ok; $('bOk').textContent = money(b.ok);
+  $('lAll').textContent = T.all + (b.nWait ? ' (' + b.nWait + ')' : ''); $('bAll').textContent = money(b.all);
+  var inf = [];
+  if (D.todayTop != null) inf.push(T.today + ': ' + money(D.todayTop) + ' ' + T.som);
+  inf.push(T.last + ': ' + (D.last ? ru(D.last.d) + ' — ' + money(D.last.sum) + ' ' + T.som : T.none));
+  $('info').innerHTML = inf.map(esc).join('<br>');
+  var rq = '';
+  if (OWN && !D.on) rq += '<div class="note warn">' + esc(T.off) + '</div>';
+  if (OWN && D.req) rq += '<div class="note warn">«' + esc(D.req.name || D.req.uid) + '» ' + esc(T.akReq) + '<br><button class="btn sm" data-ak="' + esc(D.req.uid) + '">' + esc(T.akOk) + '</button></div>';
+  $('req').innerHTML = rq;
+  $('acts').innerHTML = ['ali', 'bank', 'rx'].map(function (k) { return '<button class="btn btn2" data-add="' + k + '">' + esc(T[k]) + '</button>'; }).join('');
+  var tabs = [['wait', T.tWait + (b.nWait ? ' · ' + b.nWait : '')], ['all', T.tAll]]; if (OWN) tabs.push(['mon', T.tMon]);
+  $('tabs').innerHTML = tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (TAB === t[0] ? 'on' : '') + '">' + esc(t[1]) + '</button>'; }).join('');
+  $('list').innerHTML = TAB === 'mon' ? months() : items(TAB === 'wait' ? D.wait : D.list);
+}
+function items(arr) {
+  if (!arr.length) return '<div class="sub" style="margin-top:12px">' + esc(T.empty) + '</div>';
+  return arr.map(function (x) {
+    var name = (OWN ? x.ru : x.uz) + (x.art ? ' — ' + x.art : ''), sgn = x.sign > 0 ? '+' : '−';
+    var h = '<div class="h' + (x.st === 'no' || x.st === 'cancel' ? ' gone' : '') + '"><div class="a"><div>' + esc(name) +
+      '<small>' + esc(ru(x.d)) + (x.note ? ' · ' + esc(x.note) : '') + (x.by && OWN ? ' · ' + esc(x.by) : '') + '</small>' +
+      (x.why ? '<small>' + esc(T.why) + ': ' + esc(x.why) + '</small>' : '') + '</div><div class="v ' + (x.sign > 0 ? 'plus' : 'minus') + '">' + sgn + money(x.sum) +
+      '<br><span class="st ' + x.st + '">' + esc(T.st[x.st]) + '</span></div></div>';
+    if (x.st === 'wait') {
+      if (OWN) h += '<button class="btn sm" data-yes="' + esc(x.id) + '">' + esc(T.yes) + '</button><button class="btn btn2 sm" data-no="' + esc(x.id) + '">' + esc(T.no) + '</button>';
+      else h += '<button class="btn btn2 sm" data-cancel="' + esc(x.id) + '">' + esc(T.cancel) + '</button>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+function months() {
+  if (!D.months.length) return '<div class="sub" style="margin-top:12px">' + esc(T.empty) + '</div>';
+  return D.months.map(function (m) {
+    var rows = [['Начальный остаток', m.start], ['Получил (Topshirildi)', m.top], ['Выдал Алишеру', m.ali], ['Сдал в банк', m.bank], ['Расход всего', m.rx]]
+      .filter(function (r) { return r[1]; });
+    Object.keys(m.art).forEach(function (a) { rows.push(['  · ' + a, m.art[a]]); });
+    return '<div class="mh">' + esc(m.m.split('-').reverse().join('.')) + '</div><table>' + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + money(r[1]) + '</td></tr>'; }).join('') + '</table>';
+  }).join('');
+}
+function openAdd(k) {
+  ADD = k; ART = ''; RID = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  $('back').textContent = '‹ ' + T.back; $('aTitle').textContent = T[k];
+  $('lSum').textContent = T.sum; $('lDate').textContent = T.date; $('lNote').textContent = k === 'rx' ? T.noteRx : T.note; $('lArt').textContent = T.art;
+  $('aSave').textContent = T.save; $('aSum').value = ''; $('aNote').value = ''; $('aDate').value = D.today; $('aDate').max = D.today;
+  show($('aArtBox'), k === 'rx');
+  $('aArt').innerHTML = D.arts.map(function (a) { return '<button class="chip" data-art="' + esc(a) + '">' + esc(a) + '</button>'; }).join('');
+  show($('aErr'), false); show($('vMain'), false); show($('vAdd'), true); $('aSum').focus();
+}
+function save() {
+  if (BUSY) return;
+  var sum = Number(String($('aSum').value).replace(/[\s ]/g, ''));
+  var e = !(sum > 0) ? (OWN ? 'Впишите сумму.' : 'Summani yozing.') : ADD === 'rx' && !ART ? (OWN ? 'Выберите статью.' : 'Moddani tanlang.') :
+    ADD === 'rx' && !$('aNote').value.trim() ? (OWN ? 'Впишите комментарий.' : 'Izoh yozing.') : '';
+  if (e) { $('aErr').textContent = e; show($('aErr'), true); return; }
+  BUSY = true; $('aSave').disabled = true; $('aSave').innerHTML = '<span class="spin"></span>';
+  run('sdSave', { k: ADD, sum: sum, art: ART, note: $('aNote').value.trim(), d: $('aDate').value, rid: RID }, function (r) {
+    BUSY = false; $('aSave').disabled = false; $('aSave').textContent = T.save;
+    if (!r || !r.ok) { $('aErr').textContent = r && r.error || 'xato'; show($('aErr'), true); return; }
+    TAB = OWN ? 'all' : 'wait'; note(T.saved); load();
+  });
+}
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button'); if (!t || BUSY) return;
+  if (t.dataset.add) return openAdd(t.dataset.add);
+  if (t.dataset.tab) { TAB = t.dataset.tab; return render(); }
+  if (t.dataset.art) { ART = t.dataset.art; Array.prototype.forEach.call($('aArt').children, function (c) { c.classList.toggle('on', c === t); }); return; }
+  if (t.id === 'back') { show($('vAdd'), false); show($('vMain'), true); return; }
+  if (t.id === 'aSave') return save();
+  var busy = function () { BUSY = true; t.disabled = true; t.innerHTML = '<span class="spin"></span>'; };
+  var done = function (r) { BUSY = false; if (!r || !r.ok) { fail(r && r.error || 'xato'); load(); return; } fail(''); load(); };
+  if (t.dataset.yes) { busy(); return run('sdDecide', t.dataset.yes, true, '', done); }
+  if (t.dataset.no) { var w = prompt(T.whyAsk); if (!w || !w.trim()) return; busy(); return run('sdDecide', t.dataset.no, false, w.trim(), done); }
+  if (t.dataset.cancel) { if (!confirm(T.sure)) return; busy(); return run('sdCancel', t.dataset.cancel, done); }
+  if (t.dataset.ak) { busy(); return run('sdAkimal', t.dataset.ak, done); }
+});
+$('aSum').addEventListener('input', function () {
+  var d = this.value.replace(/\D/g, '').slice(0, 12); this.value = d.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+});
+if (!AUTH) { $('who').textContent = ''; fail("Guruhdagi «Ochish» tugmasi orqali oching. / Откройте кнопкой в Гулдане."); }
+else if (EARLY) EARLY.then(function (r) { if (r && r.ok) onInit(r); else load(); }, load);
+else load();
+</script>
+</body>
+</html>
