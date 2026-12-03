@@ -6,10 +6,12 @@
 <title>Накладная Бинокор</title>
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <script>
+// 03.12.2026: форма накладной для двух магазинов — ?m=1 в адресе (мини-приложение BOBJOHN) → «Учёт» магазина, иначе «Учёт» кафеля
+var NK_EXEC = /[?&]m=1(&|$)/.test(location.search) ? 'https://script.google.com/macros/s/AKfycbwxa1Ou19p5Umxs6by5slIY_4FniEOj5UF6SdImqlVJaSvR3CYEOr-Fd5tAqGslEp0/exec' : 'https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec';
 // Накладная из Телеграм-группы (30.11.2026). Публикуется как binokor-alisher.github.io/oplata/nakl.html (копия uchot/nkapp.html).
 // Открывается из мини-приложения oplata: start_param nk_<t|r>_<номер фото> → переход сюда с тем же адресом.
 var T00 = Date.now(), EARLY = null;
-try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch('https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec?api=1', { method: 'POST', body: JSON.stringify({ fn: 'naklInit', args: [location.hash.slice(1)] }) }).then(function (r) { return r.json(); }); } catch (e) { EARLY = null; }
+try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch(NK_EXEC + '?api=1', { method: 'POST', body: JSON.stringify({ fn: 'naklInit', args: [location.hash.slice(1)] }) }).then(function (r) { return r.json(); }); } catch (e) { EARLY = null; }
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -96,7 +98,7 @@ try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch('https://sc
 <div class="bar hid" id="bar"><button id="save">Записать</button><button id="force" class="btn2 hid">Всё равно записать</button></div>
 
 <script>
-var EXEC = 'https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec';
+var EXEC = NK_EXEC;
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
 var INIT = '', S = null, st = { sup: '', cur: '', items: [], busy: false, tried: false };
 function $(id) { return document.getElementById(id); }
