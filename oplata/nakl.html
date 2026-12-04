@@ -35,6 +35,8 @@ try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch(NK_EXEC + '
   .seg button { flex: 1 1 0; border: 0; background: transparent; color: var(--tx); font: inherit; padding: 10px 4px; }
   .seg button.on { background: var(--acc); color: var(--acc-tx); font-weight: 600; }
   .seg.miss { background: var(--miss); }
+  .seg.rc button { padding: 7px 4px; }
+  .q { display: inline-block; background: #d4a017; color: #fff; border-radius: 8px; padding: 0 6px; font-weight: 700; margin-left: 6px; }
   .list { margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; max-height: 240px; overflow-y: auto; }
   .it { padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: rgba(15,124,140,.25); user-select: none; }
   .it:last-child { border-bottom: 0; }
@@ -78,12 +80,13 @@ try { if (location.hash.indexOf('tgWebAppData=') >= 0) EARLY = fetch(NK_EXEC + '
       <div><label>Дата</label><input id="date" type="date"></div>
       <div><label>№ накладной</label><input id="no" autocomplete="off" maxlength="30" placeholder="пусто — номер поставится сам"></div>
     </div>
-    <div class="lb">Валюта</div>
+    <div class="lb">Валюта всем строкам (у каждой строки можно поправить ниже)</div>
     <div class="seg" id="cur"><button data-v="Сум">Сум</button><button data-v="USD">USD</button></div>
     <div id="items"></div>
     <button class="add" id="add">+ Добавить строку</button>
     <div class="tot">
       <div><span>Итого по строкам</span><b id="tsum">0</b></div>
+      <div id="tsum2" class="hid"><span></span><b></b></div>
       <div><span>Итог на бумаге</span><span style="flex:0 0 46%"><input id="total" inputmode="decimal" autocomplete="off" placeholder="если есть"></span></div>
       <div id="tdiff" class="hid" style="color:#b9770e;font-weight:600"></div>
     </div>
@@ -107,7 +110,11 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function 
 function num(s) { if (typeof s === 'number') return s; s = String(s == null ? '' : s).replace(/[\s ']/g, '').replace(',', '.'); if (!/^\d+(\.\d+)?$/.test(s)) return 0; return Number(s); }
 function fmt(n, dec) { n = Math.round((Number(n) || 0) * Math.pow(10, dec)) / Math.pow(10, dec); var p = Math.abs(n).toFixed(dec).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); var t = p.length > 1 ? p[0] + ',' + p[1] : p[0]; return (n < 0 ? '−' : '') + t; }
 function fq(n) { n = Math.round((Number(n) || 0) * 10000) / 10000; return String(n).replace('.', ','); }
-function money(n) { return st.cur === 'USD' ? fmt(n, 2) + ' $' : fmt(n, 0) + ' сум'; }
+function money(n, c) { return (c || st.cur) === 'USD' ? fmt(n, 2) + ' $' : fmt(n, 0) + ' сум'; }
+// 04.12.2026: валюта — у каждой строки (it.c), «?» — ИИ не уверен (it.cq); st.cur — общая, если у всех строк одна
+function curs() { var o = {}; st.items.forEach(function (it) { if (!isEmpty(it) && it.c) o[it.c] = 1; }); return Object.keys(o); }
+function curSeg() { var k = curs(), one = k.length === 1 && !st.items.some(function (it) { return !isEmpty(it) && !it.c; }) ? k[0] : '';
+  st.cur = one; Array.prototype.forEach.call($('cur').children, function (b) { b.classList.toggle('on', b.dataset.v === one); }); }
 function fail(t) { $('err').innerHTML = t; show($('err'), true); }
 function info(t, cls) { var e = $('info'); e.className = 'note ' + (cls || ''); e.innerHTML = t; show(e, !!t); }
 function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop();
@@ -134,7 +141,11 @@ function pickSup(n) { st.sup = n; $('q').value = n.trim(); $('q').classList.add(
 $('q').addEventListener('input', function () { st.sup = ''; $('q').classList.remove('chosen'); drawList(); });
 $('q').addEventListener('focus', function () { if (!st.sup) drawList(); });
 $('list').addEventListener('click', function (e) { var t = e.target.closest('.it'); if (t && t.dataset.n) pickSup(t.dataset.n); });
-function setCur(v) { st.cur = v; Array.prototype.forEach.call($('cur').children, function (b) { b.classList.toggle('on', b.dataset.v === v); }); $('cur').classList.remove('miss'); refresh(); }
+function setCur(v) {
+  var q = st.items.filter(function (it) { return !isEmpty(it) && it.c && it.c !== v; }).length;
+  if (q && !confirm('Поставить «' + v + '» всем строкам? У ' + q + ' строк сейчас другая валюта.')) return;
+  st.items.forEach(function (it) { it.c = v; it.cq = false; }); $('cur').classList.remove('miss'); drawItems();
+}
 $('cur').addEventListener('click', function (e) { if (e.target.dataset.v) setCur(e.target.dataset.v); });
 
 // строки
@@ -147,18 +158,20 @@ function rowMiss(it) {
   if (it.u === 'м²' && !(c.pp > 0)) m.pp = 1;
   if (UNITS.indexOf(it.u) < 0) m.u = 1;
   if (!(c.p > 0)) m.p = 1;
+  if (it.c !== 'USD' && it.c !== 'Сум') m.c = 1;
   return m;
 }
 function isEmpty(it) { return !String(it.m || '').trim() && !num(it.pk) && !num(it.pp) && !num(it.p); }
 function drawItems() {
   $('items').innerHTML = st.items.map(function (it, i) {
-    return '<div class="card" id="c' + i + '"><div class="hd"><span>Строка ' + (i + 1) + '</span><button data-del="' + i + '">✕ удалить</button></div>' +
+    return '<div class="card" id="c' + i + '"><div class="hd"><span>Строка ' + (i + 1) + (it.cq ? '<span class="q" title="Валюта не ясна — проверьте">валюта ?</span>' : '') + '</span><button data-del="' + i + '">✕ удалить</button></div>' +
       '<label>Модель / товар</label><input data-i="' + i + '" data-k="m" value="' + esc(it.m) + '" autocomplete="off">' +
       '<div class="row"><div><label>Пачек' + (it.u === 'м²' ? '' : ' / кол-во') + '</label><input data-i="' + i + '" data-k="pk" inputmode="decimal" value="' + esc(it.pk === '' ? '' : fq(it.pk)) + '"></div>' +
       '<div><label>В пачке (' + (it.u === 'м²' ? 'м²' : 'шт') + ')</label><input data-i="' + i + '" data-k="pp" inputmode="decimal" value="' + esc(it.pp === '' ? '' : fq(it.pp)) + '" placeholder="' + (it.u === 'м²' ? '' : 'необяз.') + '"></div>' +
       '<div><label>Ед.</label><select data-i="' + i + '" data-k="u">' + UNITS.map(function (u) { return '<option' + (u === it.u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div></div>' +
       '<div class="row"><div><label>Цена за ед.</label><input data-i="' + i + '" data-k="p" inputmode="decimal" value="' + esc(it.p === '' ? '' : fq(it.p)) + '"></div>' +
       '<div><label>Сумма</label><div class="sum" id="s' + i + '"></div></div></div>' +
+      '<label>Валюта строки</label><div class="seg rc" data-k="c" data-cur="' + i + '"><button data-c="USD"' + (it.c === 'USD' ? ' class="on"' : '') + '>USD</button><button data-c="Сум"' + (it.c === 'Сум' ? ' class="on"' : '') + '>Сум</button></div>' +
       '<div class="calc" id="k' + i + '"></div></div>';
   }).join('');
   st.items.forEach(function (it, i) { drawRow(i); });
@@ -167,30 +180,38 @@ function drawItems() {
 function drawRow(i) {
   var it = st.items[i], c = calc(it), m = st.tried ? rowMiss(it) : rowMissSoft(it), card = $('c' + i);
   if (!card) return;
-  ['m', 'pk', 'pp', 'u', 'p'].forEach(function (k) { var el = card.querySelector('[data-k="' + k + '"]'); if (el) el.classList.toggle('miss', !!m[k]); });
-  $('s' + i).textContent = c.p > 0 && c.pk > 0 ? money(c.s) : '—';
+  ['m', 'pk', 'pp', 'u', 'p', 'c'].forEach(function (k) { var el = card.querySelector('[data-k="' + k + '"]'); if (el) el.classList.toggle('miss', !!m[k]); });
+  $('s' + i).textContent = c.p > 0 && c.pk > 0 && it.c ? money(c.s, it.c) : '—';
   var t = [];
+  if (it.cq) t.push('<span class="w">❓ валюта не ясна — выберите USD или Сум</span>');
+  else if (!it.c && !isEmpty(it)) t.push('<span class="w">выберите валюту</span>');
   if (c.pk > 0) t.push('Кол-во: <b>' + fq(c.q) + ' ' + esc(it.u) + '</b>');
   if (it.rq && !(c.pk > 0)) t.push('на бумаге: ' + fq(it.rq) + ' ' + esc(it.u));
-  var bad = c.rs > 0 && c.p > 0 && c.pk > 0 && Math.abs(c.s - c.rs) > Math.max(st.cur === 'USD' ? 0.05 : 1, c.rs * 0.001);
-  if (bad) t.push('<span class="w">⚠ на бумаге сумма ' + money(c.rs) + '</span>');
+  var bad = c.rs > 0 && c.p > 0 && c.pk > 0 && Math.abs(c.s - c.rs) > Math.max(it.c === 'USD' ? 0.05 : 1, c.rs * 0.001);
+  if (bad) t.push('<span class="w">⚠ на бумаге сумма ' + money(c.rs, it.c) + '</span>');
   if (it.u === 'м²' && !(c.pp > 0)) t.push('<span class="w">впишите, сколько м² в пачке</span>');
   if (!(c.p > 0)) t.push('<span class="w">нет цены</span>');
   $('k' + i).innerHTML = t.join(' · ');
-  card.classList.toggle('flag', bad || Object.keys(m).length > 0);
+  card.classList.toggle('flag', bad || !!it.cq || Object.keys(m).length > 0);
 }
 // до первого «Записать» подсвечиваем только сомнительное у прочитанных строк (не пустую новую строку целиком)
 function rowMissSoft(it) { if (isEmpty(it)) return {}; var m = rowMiss(it); return m; }
 function refresh() {
   if (!S) return;
-  var tot = 0; st.items.forEach(function (it) { tot += calc(it).s; });
-  tot = Math.round(tot * 100) / 100;
-  $('tsum').textContent = money(tot);
+  curSeg();
+  var by = {}; st.items.forEach(function (it) { if (it.c) by[it.c] = Math.round(((by[it.c] || 0) + calc(it).s) * 100) / 100; });
+  var ks = Object.keys(by).sort(function (a, b) { return a === 'USD' ? -1 : 1; }), two = ks.length > 1;
+  // итоги — раздельно USD и сумы (как «Приход»)
+  $('tsum').textContent = ks.length ? money(by[ks[0]], ks[0]) : '—';
+  $('tsum').previousElementSibling.textContent = two ? 'Итого USD' : 'Итого по строкам';
+  show($('tsum2'), two);
+  if (two) { $('tsum2').firstChild.textContent = 'Итого сум'; $('tsum2').lastChild.textContent = money(by[ks[1]], ks[1]); }
+  var tot = ks.length === 1 ? by[ks[0]] : 0;
   var paper = num($('total').value), d = $('tdiff');
-  var off = paper > 0 && Math.abs(tot - paper) > (st.cur === 'USD' ? 0.5 : 1);
-  d.textContent = off ? '⚠ не сходится: разница ' + money(Math.abs(tot - paper)) : '';
-  show(d, off);
-  st.items.forEach(function (it, i) { if ($('c' + i)) { $('s' + i).textContent = calc(it).p > 0 && calc(it).pk > 0 ? money(calc(it).s) : '—'; } });
+  var off = !two && paper > 0 && Math.abs(tot - paper) > (st.cur === 'USD' ? 0.5 : 1);
+  d.textContent = off ? '⚠ не сходится: разница ' + money(Math.abs(tot - paper)) : two && paper > 0 ? 'Валют две — итог на бумаге сверьте сами.' : '';
+  show(d, off || (two && paper > 0));
+  st.items.forEach(function (it, i) { if ($('c' + i)) { $('s' + i).textContent = calc(it).p > 0 && calc(it).pk > 0 && it.c ? money(calc(it).s, it.c) : '—'; } });
   show($('ask'), false); show($('force'), false);
 }
 $('items').addEventListener('input', function (e) {
@@ -202,6 +223,8 @@ $('items').addEventListener('input', function (e) {
 });
 $('items').addEventListener('change', function (e) { if (e.target.dataset.k === 'u') { st.items[Number(e.target.dataset.i)].u = e.target.value; drawItems(); } });
 $('items').addEventListener('click', function (e) {
+  var cb = e.target.closest('[data-c]'), sg = e.target.closest('[data-cur]');
+  if (cb && sg) { var j = Number(sg.dataset.cur); st.items[j].c = cb.dataset.c; st.items[j].cq = false; drawItems(); return; }
   var b = e.target.closest('[data-del]'); if (!b) return;
   var i = Number(b.dataset.del), it = st.items[i];
   if (!isEmpty(it) && !confirm('Удалить строку ' + (i + 1) + (it.m ? ' «' + it.m + '»' : '') + '?')) return;
@@ -209,7 +232,8 @@ $('items').addEventListener('click', function (e) {
 });
 $('add').addEventListener('click', function () {
   var u = st.items.length ? st.items[st.items.length - 1].u : 'м²';
-  st.items.push({ m: '', pk: '', pp: '', u: u, p: '', rs: '', rq: '' }); drawItems();
+  var c0 = st.items.length ? st.items[st.items.length - 1].c : st.cur;
+  st.items.push({ m: '', pk: '', pp: '', u: u, p: '', rs: '', rq: '', c: c0 || '', cq: false }); drawItems();
   var c = $('c' + (st.items.length - 1)); if (c) { c.scrollIntoView({ block: 'center' }); c.querySelector('input').focus(); }
 });
 $('total').addEventListener('input', refresh);
@@ -218,11 +242,10 @@ function missList() {
   var need = [];
   if (!st.sup) { need.push('Поставщик — выберите из списка'); $('q').classList.add('miss'); }
   if (!$('date').value) { need.push('Дата накладной'); $('date').classList.add('miss'); } else $('date').classList.remove('miss');
-  if (!st.cur) { need.push('Валюта'); $('cur').classList.add('miss'); }
   var n = 0;
   st.items.forEach(function (it, i) {
     if (isEmpty(it)) return; n++;
-    var m = rowMiss(it), names = { m: 'модель', pk: 'пачек', pp: 'м² в пачке', u: 'ед.', p: 'цена' }, l = Object.keys(m).map(function (k) { return names[k]; });
+    var m = rowMiss(it), names = { m: 'модель', pk: 'пачек', pp: 'м² в пачке', u: 'ед.', p: 'цена', c: 'валюта (USD / Сум)' }, l = Object.keys(m).map(function (k) { return names[k]; });
     if (l.length) need.push('Строка ' + (i + 1) + (it.m ? ' («' + String(it.m).slice(0, 30) + '»)' : '') + ': ' + l.join(', '));
   });
   if (!n) need.push('Хотя бы одна строка товара');
@@ -230,7 +253,7 @@ function missList() {
 }
 function payload() {
   return { supp: st.sup, date: $('date').value, no: $('no').value.trim(), cur: st.cur, total: num($('total').value),
-    items: st.items.filter(function (it) { return !isEmpty(it); }).map(function (it) { return { m: String(it.m || '').trim(), pk: num(it.pk), pp: num(it.pp) || '', u: it.u, p: num(it.p), rs: num(it.rs) }; }) };
+    items: st.items.filter(function (it) { return !isEmpty(it); }).map(function (it) { return { m: String(it.m || '').trim(), pk: num(it.pk), pp: num(it.pp) || '', u: it.u, p: num(it.p), rs: num(it.rs), c: it.c || '' }; }) };
 }
 function save(force) {
   if (st.busy) return;
@@ -265,10 +288,12 @@ function onInit(r) {
   else info('✅ Прочитано' + (r.ai ? ' (' + esc(r.ai) + ')' : '') + ' — проверьте всё. Жёлтым — чего не хватает или что не сходится.' + (d.note ? '<br><small>📝 ' + esc(d.note) + '</small>' : ''), 'good');
   $('date').max = r.max; $('date').min = '2020-01-01'; $('date').value = d.date || '';
   $('no').value = d.no || '';
-  st.cur = d.cur || ''; if (st.cur) setCur(st.cur); else $('cur').classList.add('miss');
   $('total').value = d.total ? fq(d.total) : '';
-  st.items = (d.items || []).map(function (it) { return { m: it.m || '', pk: it.pk === '' ? '' : it.pk, pp: it.pp === '' ? '' : it.pp, u: UNITS.indexOf(it.u) >= 0 ? it.u : 'шт', p: it.p === '' ? '' : it.p, rs: it.rs || '', rq: it.rq || '' }; });
-  if (!st.items.length) st.items.push({ m: '', pk: '', pp: '', u: 'м²', p: '', rs: '', rq: '' });
+  var dc = d.cur === 'USD' || d.cur === 'Сум' ? d.cur : '';   // старые прочтения — одна валюта на накладную
+  st.items = (d.items || []).map(function (it) { var c = it.c === 'USD' || it.c === 'Сум' ? it.c : dc;
+    return { m: it.m || '', pk: it.pk === '' ? '' : it.pk, pp: it.pp === '' ? '' : it.pp, u: UNITS.indexOf(it.u) >= 0 ? it.u : 'шт', p: it.p === '' ? '' : it.p, rs: it.rs || '', rq: it.rq || '', c: c, cq: !!it.cq || !c }; });
+  if (!st.items.length) st.items.push({ m: '', pk: '', pp: '', u: 'м²', p: '', rs: '', rq: '', c: dc, cq: false });
+  if (st.items.some(function (it) { return it.cq; })) info($('info').innerHTML + '<br>❓ У строк с пометкой «валюта ?» проверьте USD / Сум.', 'warn');
   show($('form'), true); show($('bar'), true);
   if (d.supp) pickSup(d.supp); else { if (d.read) { $('q').value = d.read; $('q').classList.add('miss'); } drawList(); }
   if (!d.supp && d.read) info($('info').innerHTML + '<br>Поставщик на накладной: «' + esc(d.read) + '» — выберите из списка.', 'warn');
