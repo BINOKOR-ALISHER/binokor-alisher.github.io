@@ -88,6 +88,10 @@ var KEY = (function () {
     <div id="add" class="hid">
       <label>Что</label>
       <div class="seg" id="aType"><button data-v="Поступление" class="on">Поступление</button><button data-v="Возврат">Возврат</button></div>
+      <div id="aShopBox" class="hid">
+        <label>Магазин (чьему поставщику)</label>
+        <div class="seg" id="aShop"><button data-v="kafel">B KAFEL</button><button data-v="magazin">BINOKOR M</button></div>
+      </div>
       <label>Партнёр</label>
       <input id="aP" placeholder="Выберите или напишите имя" autocomplete="off">
       <div id="aPl" class="list hid"></div>
@@ -126,7 +130,7 @@ var EXEC = B ? 'https://script.google.com/macros/s/AKfycbxhf8sVYqU5_T5ustgyhp7tG
 var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
 var ST = /[?&]st=magazin\b/.test(location.search) ? 'magazin' : /[?&]st=kafel\b/.test(location.search) ? 'kafel' : B ? 'magazin' : 'kafel';
-var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'all', RID = '';
+var D = null, TYPE = 'Поступление', CUR = 'Сум', PER = 'all', RID = '', SHOP = '';
 function $(id) { return document.getElementById(id); }
 function show(el, on) { el.classList.toggle('hid', !on); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -203,7 +207,15 @@ function loadList() {
 }
 
 // ── добавить
-function setType(t) { TYPE = t; show($('aInBox'), t === 'Поступление'); chipsRecent(); }
+function setType(t) { TYPE = t; show($('aInBox'), t === 'Поступление'); show($('aShopBox'), t === 'Поступление' && !!(D && D.supsBy)); chipsRecent(); }
+// 04.12.2026: «Поступление» — сначала магазин; «Кому» — поставщики «Учёта» этого магазина
+function supsNow() { return D && D.supsBy ? (SHOP && D.supsBy[SHOP]) || [] : (D && D.sups) || []; }
+function setShop(v) {
+  if (v === 'kafel' && D.supsBy && !D.supsBy.kafel) { $('aMsg').innerHTML = '<div class="note bad">Доступ к B KAFEL закрыт.</div>'; return; }
+  if (v !== SHOP) { $('aW').value = ''; $('aW').dataset.v = ''; $('aW').classList.remove('chosen'); }
+  SHOP = v; $('aW').disabled = false; $('aW').placeholder = 'Поставщик ' + (v === 'magazin' ? 'BINOKOR M' : 'B KAFEL') + ' — начните писать или оставьте пустым';
+  $('aMsg').innerHTML = '';
+}
 function setCur(c) {
   CUR = c; show($('aRateBox'), c === 'USD');
   $('aSumL').textContent = c === 'USD' ? 'Сумма в долларах' : 'Сумма в сумах';
@@ -228,9 +240,10 @@ function chipsRecent() {
 }
 function addData() {
   return { p: ($('aP').dataset.v || $('aP').value).trim(), date: $('aD').value, cur: CUR, sum: $('aSum').value, rate: $('aRate').value,
-    from: $('aFrom').value, to: $('aTo').value, whom: ($('aW').dataset.v || $('aW').value).trim(), note: $('aNote').value };
+    from: $('aFrom').value, to: $('aTo').value, whom: ($('aW').dataset.v || $('aW').value).trim(), note: $('aNote').value, shop: TYPE === 'Поступление' ? SHOP : '' };
 }
 function addCheck(d) {
+  if (TYPE === 'Поступление' && D.supsBy && !d.shop) return 'Выберите магазин: B KAFEL или BINOKOR M.';
   if (!d.p) return 'Выберите партнёра.';
   if (!d.date) return 'Выберите дату.';
   if (d.date > today()) return 'Дата в будущем.';
@@ -241,6 +254,7 @@ function addCheck(d) {
 function summary(d) {
   var s = num(d.sum), r = num(d.rate);
   return TYPE + '\nПартнёр: ' + d.p + '\nДата: ' + ru(d.date) + '\nСумма: ' + (d.cur === 'USD' ? money(s, 2) + ' $ × ' + money(r) + ' = ' + money(Math.round(s * r)) + ' сум' : money(s) + ' сум') +
+    (TYPE === 'Поступление' && d.shop ? '\nМагазин: ' + (d.shop === 'magazin' ? 'BINOKOR M' : 'B KAFEL') : '') +
     (TYPE === 'Поступление' ? '\nОткуда: ' + (d.from || '—') + '\nКуда: ' + (d.to || '—') + '\nКому: ' + (d.whom || '—') : '') + '\nКомментарий: ' + (d.note || '—');
 }
 function save(force) {
@@ -276,7 +290,8 @@ function start(r) {
   show($('app'), true);
   picker($('vP'), $('vPl'), function () { return D.partners; }, loadList, 'Все партнёры');
   picker($('aP'), $('aPl'), function () { return D.partners; }, chipsRecent);
-  picker($('aW'), $('aWl'), function () { return D.sups; }, null, 'Пусто (не поставщику)');
+  picker($('aW'), $('aWl'), supsNow, null, 'Пусто (не поставщику)');
+  if (D.supsBy) { seg('aShop', setShop); $('aW').disabled = true; $('aW').placeholder = 'Сначала выберите магазин'; show($('aShopBox'), TYPE === 'Поступление'); }
   $('aP').addEventListener('change', chipsRecent);
   seg('tabs', function (v) { show($('view'), v === 'view'); show($('add'), v === 'add'); show($('bar'), v === 'add'); });
   seg('vPer', function (v) { PER = v; show($('vCust'), v === 'c'); loadList(); });
