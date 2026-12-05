@@ -346,6 +346,52 @@ I18N.uz.re = [
   [/^Телефон не может точно определить место \(±(\d+) м\)\. Включите точное местоположение и попробуйте снова\.$/, "Telefon joyni aniq aniqlay olmayapti (±$1 m). Aniq joylashuvni yoqing va qayta urinib ko'ring."],
   [/^Не получилось отправить код в Telegram: (.*)$/, "Kodni Telegramga yuborib bo'lmadi: $1"], [/^Бот Vaqtida не отвечает: (.*)$/, 'Vaqtida boti javob bermayapti: $1']
 ].concat(I18N.uz.re);
+// команда 2 (05.12.2026): удобный ввод, аватар, вход по коду фирмы, подписка, тарифы, панель разработчика
+Object.assign(I18N.uz.exact, {
+  'Начало графика': 'Grafik boshlanishi', 'Для смен по кругу (2/2, 1/1…): с этой даты идёт первый день круга. Пусто — как в «Настройках».': "Navbatli smenalar uchun (2/2, 1/1…): shu sanadan aylanmaning birinchi kuni boshlanadi. Bo'sh — «Sozlamalar»dagidek.",
+  'Фото (аватар)': 'Rasm (avatar)', 'Фото (аватар) — заменить': 'Rasm (avatar) — almashtirish',
+  'Время — ЧЧ:ММ, например 08:30.': 'Vaqt — SS:DD, masalan 08:30.', 'Телефон — 9 цифр после +998.': "Telefon — +998 dan keyin 9 ta raqam.",
+  'Код фирмы': 'Firma kodi', 'Дальше': 'Davom etish', 'Ищу фирму…': 'Firma qidirilmoqda…', 'Введите пароль магазина.': "Do'kon parolini kiriting.",
+  'Введите код фирмы и пароль. Код даёт владелец программы.': 'Firma kodi va parolni kiriting. Kodni dastur egasi beradi.',
+  'Первый вход. Введите разовый код от владельца программы и придумайте пароль — не короче 8 знаков.': "Birinchi kirish. Dastur egasidan olingan bir martalik kodni kiriting va parol o'ylab toping — kamida 8 belgi.",
+  'Разовый код': 'Bir martalik kod', 'Разовый код — 6 цифр. Его даёт владелец программы.': 'Bir martalik kod — 6 ta raqam. Uni dastur egasi beradi.',
+  'Разовый код не подходит.': 'Bir martalik kod mos kelmadi.', 'Нужен разовый код от владельца программы — попросите его.': "Dastur egasidan bir martalik kod kerak — so'rang.",
+  'Разовый код устарел — попросите новый у владельца программы.': "Bir martalik kod eskirgan — dastur egasidan yangisini so'rang.",
+  'Нет фирмы с таким кодом. Проверьте код (его даёт владелец программы).': "Bunday kodli firma yo'q. Kodni tekshiring (uni dastur egasi beradi).",
+  'Код фирмы — латинские буквы и цифры, его даёт владелец программы.': 'Firma kodi — lotin harflari va raqamlar, uni dastur egasi beradi.', 'Сначала код фирмы.': 'Avval firma kodi.',
+  'Подписка закончилась': 'Obuna tugadi', 'Доступ закрыт': 'Kirish yopilgan', 'Обратитесь к владельцу программы. Данные, отметки и сотрудники сохранены.': "Dastur egasiga murojaat qiling. Ma'lumotlar, belgilar va xodimlar saqlangan.",
+  'Проверить снова': 'Qayta tekshirish', 'Войти в другую фирму': 'Boshqa firmaga kirish',
+  'Подписка': 'Obuna', 'Авансы и споры': 'Avanslar va nizolar', 'Панель разработчика': 'Dasturchi paneli', 'фирмы-клиенты, тарифы, продление': 'mijoz firmalar, tariflar, uzaytirish',
+  'Старт': 'Start', 'Бизнес': 'Biznes', 'Про': 'Pro', 'ваш тариф': 'sizning tarifingiz', 'цена — у владельца': 'narx — egasida', 'Хочу сменить тариф': 'Tarifni almashtirmoqchiman',
+  'Заявка уйдёт владельцу программы — он свяжется с вами.': "Ariza dastur egasiga yuboriladi — u siz bilan bog'lanadi.", 'Комментарий (необязательно)': 'Izoh (ixtiyoriy)', 'Отправить заявку': 'Ariza yuborish',
+  'Заявка отправлена владельцу программы. Он свяжется с вами.': "Ariza dastur egasiga yuborildi. U siz bilan bog'lanadi.",
+  'Табель': 'Tabel', 'Отметка по QR': "QR orqali belgilash", 'Терминал': 'Terminal', 'Опоздания и штрафы': 'Kechikishlar va jarimalar', 'Экран сотрудника': 'Xodim ekrani',
+  'Авансы': 'Avanslar', 'Споры': 'Nizolar', 'Связь с кассой': 'Kassa bilan bog\'lanish', 'Отчёты через бота': 'Bot orqali hisobotlar',
+  'Продлить +1 мес': '+1 oy uzaytirish', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
+  'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
+  'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
+  'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента КОД Старт|Бизнес|Про [nomi]».",
+  '0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и отчёты через бота.':
+    "0 — cheklovsiz. Imkoniyatlar: Start — tabel, QR va terminal, kechikishlar, jarimalar; Biznes — + xodim ekrani, avanslar, nizolar; Pro — + kassa bilan bog'lanish va bot orqali hisobotlar.",
+  'Необязательно. Без фото — кружок с первыми буквами имени. Лицо прямо, без очков и шапки, светлый фон. Хранится на Диске владельца («Табель — фото»).': "Ixtiyoriy. Rasmsiz — ismning bosh harflari bilan doira. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, yorug' fon. Egasining Diskida saqlanadi («Табель — фото»)."
+});
+I18N.uz.re.unshift(
+  [/^Сейчас: тариф «(.+)»$/, function (a, n) { return 'Hozir: «' + TR(n) + '» tarifi'; }],
+  [/^(.+) · тариф «(.+)»$/, function (a, x, n) { return TR(x) + ' · «' + TR(n) + '» tarifi'; }],
+  [/^Сотрудников по тарифу — до (\d+)\.$/, "Tarif bo'yicha xodimlar — $1 tagacha."],
+  [/^Сменить тариф на «(.+)»$/, function (a, n) { return '«' + TR(n) + '» tarifiga almashtirish'; }],
+  [/^🔒 в тарифе (.+?)(?:\. (.+))?$/, function (a, n, rest) { return '🔒 ' + n.replace('Бизнес', 'Biznes').replace('Про', 'Pro') + ' tarifida' + (rest ? '. ' + TR(rest) : ''); }],
+  [/^до (\d+) (?:магазина|магазинов) · (.+)$/, function (a, n, r) { return n + " tagacha do'kon · " + TR(r); }],
+  [/^до (\d+) сотрудников$/, '$1 tagacha xodim'], [/^магазинов — без ограничений · (.+)$/, function (a, r) { return "do'konlar — cheklovsiz · " + TR(r); }],
+  [/^сотрудников — без ограничений$/, 'xodimlar — cheklovsiz'],
+  [/^· до (.+) \((осталось|прошло) (\d+) дн\.\)$/, function (a, d, w, n) { return '· ' + d + 'gacha (' + (w === 'осталось' ? n + ' kun qoldi' : n + ' kun o\'tdi') + ')'; }],
+  [/^(.+) · на сервере:$/, '$1 · serverda:'],
+  [/^⚠ Подписка закончилась (.+)\. Ещё (\d+) (?:день|дня|дней) работает, потом вход закроется\. Обратитесь к владельцу программы\.$/, "⚠ Obuna $1 da tugadi. Yana $2 kun ishlaydi, keyin kirish yopiladi. Dastur egasiga murojaat qiling."],
+  [/^💳 Подписка до (.+) — осталось (\d+) (?:день|дня|дней)\. Продлить — у владельца программы\.$/, "💳 Obuna $1gacha — $2 kun qoldi. Uzaytirish — dastur egasida."],
+  [/^💳 Подписка до (.+) — сегодня последний день\. Продлить — у владельца программы\.$/, "💳 Obuna $1gacha — bugun oxirgi kun. Uzaytirish — dastur egasida."],
+  [/^Лимит тарифа «(.+)» — (\d+) сотрудников\. Чтобы добавить ещё, смените тариф: «Ещё → Подписка»\.$/, function (a, n, k) { return '«' + TR(n) + '» tarifi cheklovi — ' + k + " ta xodim. Yana qo'shish uchun tarifni almashtiring: «Yana → Obuna»."; }],
+  [/^«(.+)» — в тарифе (.+)\. Сменить тариф: «Ещё → Подписка»\.$/, function (a, f, t) { return '«' + TR(f) + '» — ' + t.replace('Бизнес', 'Biznes').replace('Про', 'Pro').replace('Старт', 'Start') + ' tarifida. Tarifni almashtirish: «Yana → Obuna».'; }]
+);
 var TR_MON_RU_ = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
 function TR_MON(m) { var L = I18N[LANG] || I18N.uz; for (var i = 11; i >= 0; i--) if (m.indexOf(TR_MON_RU_[i]) === 0 && !(i === 4 && /^мар/.test(m))) return L.months[i]; return m; }
 // язык: ?lang= в адресе → выбор на этом устройстве → язык телефона/браузера (uz → O'zbekcha, иначе Русский)
@@ -410,8 +456,12 @@ var TB_STORES = [
   { name: 'BINOKOR M', s: 'AKfycbyrAfsAUdcnMPrIqeW98pd5xnh0k6AoeAumCIUlngrdB0778pOrESyakYAiHjPJiG4' },
   { name: 'B FOOD', s: 'AKfycbyQ6CFisOwEd_FYRUl_4ojzln_QyF4ypwNtZDxOre6lIdjQ4SD5ZLP5474Kxd3SLsA' }
 ];
+// сервер Vaqtida (B KAFEL): реестр фирм, тарифы, панель разработчика; фирма-клиент на нём — SID «адрес~КОД»
+var TB_HOST = 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1';
+var FIRMQ = (function () { var m = /[?&]f=([A-Za-z0-9]{3,12})(?:&|$)/.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
 var SID = (function () {
-  var m = /[?&]s=(AKfy[\w-]{20,120})/.exec(location.search);
+  var m = /[?&]s=(AKfy[\w-]{20,120}(?:~[A-Z0-9]{3,12}(?:\.\d{1,2})?)?)/.exec(location.search);
+  if (m && FIRMQ && m[1].indexOf('~') < 0 && m[1] === TB_HOST) m[1] += '~' + FIRMQ;
   try { if (m) localStorage.setItem('tbsid', m[1]); return m ? m[1] : localStorage.getItem('tbsid') || ''; } catch (e) { return m ? m[1] : ''; }
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -607,6 +657,12 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
 .li:hover { background: var(--card2); }
 .li .t { flex: 1; } .li .t b { display: block; font-weight: 700; } .li .t small { color: var(--mut); font-size: 12.5px; }
 .li .r { text-align: right; font-weight: 700; white-space: nowrap; } .li .r small { display: block; color: var(--mut); font-size: 12px; font-weight: 600; }
+.tars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.tar { border: 1px solid var(--line, #2a2a2e); border-radius: 14px; padding: 14px; } .tar.on { border-color: var(--gold); }
+.tar ul { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; } .li.lock { opacity: .6; }
+.set.dev .pill, .tar .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--gold); color: #17140E; font-weight: 700; }
+.av.ph { background-size: cover; background-position: center; } .av.big { width: 64px; height: 64px; font-size: 22px; }
+input.inp.bad { box-shadow: inset 0 0 0 2px #E09186 !important; }
 .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #17140E; background: var(--gold); flex: none; font-size: 14px; }
 .av.off { background: var(--card2); color: var(--mut); }
 
@@ -735,16 +791,49 @@ var MON_ = ['января', 'февраля', 'марта', 'апреля', 'м�
 var MONI = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 function dayName(k) { return +k.slice(8, 10) + ' ' + MON_[+k.slice(5, 7) - 1]; }
 function ymAdd(ym, n) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = (m % 12 + 12) % 12; return y + '-' + ('0' + (m + 1)).slice(-2); }
+function avHtml(e, cls) {
+  var st = '', k = e && e.ph ? 'tbav_' + SID + '_' + e.id + '_' + e.ph : '';
+  try { var c = k && localStorage.getItem(k); if (c) st = ' style="background-image:url(' + c + ')"'; } catch (x) {}
+  return '<div class="av' + (cls ? ' ' + cls : '') + (st ? ' ph' : '') + '"' + (k && !st ? ' data-av="' + e.id + '|' + e.ph + '"' : '') + st + '>' + (st ? '' : esc(initials(e && e.name))) + '</div>';
+}
+// фото, которых ещё нет в памяти устройства: сервер → 96×96 → память → кружок
+function avLoad() {
+  Array.prototype.slice.call(document.querySelectorAll('[data-av]'), 0, 12).forEach(function (el) {
+    var p = el.getAttribute('data-av').split('|'), k = 'tbav_' + SID + '_' + p[0] + '_' + p[1]; el.removeAttribute('data-av');
+    run('photo', p[0], function (r) {
+      if (!r.ok) return;
+      var im = new Image(); im.onload = function () {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 96; var s = Math.min(im.width, im.height);
+        cv.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 96, 96);
+        var u = cv.toDataURL('image/jpeg', 0.8); try { localStorage.setItem(k, u); } catch (x) {}
+        Array.prototype.forEach.call(document.querySelectorAll('.av'), function (a) { if (a === el) { a.style.backgroundImage = 'url(' + u + ')'; a.classList.add('ph'); a.textContent = ''; } });
+      }; im.src = r.img;
+    });
+  });
+}
 function initials(n) { return String(n || '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
 function toast(t) { var x = document.createElement('div'); x.className = 'toast'; x.textContent = t; document.body.appendChild(x); setTimeout(function () { x.remove(); }, 3200); }
 
+function sidUrl(s) { return 'https://script.google.com/macros/s/' + String(s || '').split('~')[0] + '/exec?api=tb'; }
+function sidBody(s, b) { var f = String(s || '').split('~')[1]; if (f) b.f = f; return JSON.stringify(b); }
+function sidQ(s) { var p = String(s || '').split('~'); return 's=' + p[0] + (p[1] ? '&f=' + p[1] : ''); }
+function vqStop(r) { if (r && !r.ok && /^VQ: /.test(r.error || '')) { vqBlock(r.error.slice(4)); return true; } return false; }
+// подписка закончилась / закрыто владельцем программы — окошко на весь экран (данные не удалены)
+function vqBlock(t) {
+  document.body.classList.add('out'); try { qrClose(); } catch (e) {}
+  $('main').innerHTML = '<div style="max-width:440px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
+    '<h1 style="margin-top:18px">' + esc(t.replace(/ — .*$/, '')) + '</h1><div class="sub" style="margin-top:10px">Обратитесь к владельцу программы. Данные, отметки и сотрудники сохранены.</div>' +
+    '<button class="btn ghost" style="margin-top:22px" onclick="location.reload()">Проверить снова</button>' +
+    (!KEY ? '<div style="margin-top:14px"><a href="#" class="lnkb" onclick="SESS(\'\');ESESS(\'\');login();return false">Войти в другую фирму</a></div>' : '') + '</div>';
+}
 function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop(); post({ fn: fn, args: args }, cb); }
 function post(body, cb) {
+  var cb0 = cb; cb = function (r) { if (vqStop(r)) return; cb0(r); };     // подписка закончилась / закрыто — окошко
   if (window.TB_FAKE) return TB_FAKE(body.fn, body.args, cb);
   if (!EXEC) return KEY ? cb({ ok: false, error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' }) : login();
   var who = KEY ? { k: KEY } : SESS() ? { p: SESS() } : ESESS() ? { e: ESESS(), dev: DEV } : null;
   if (!who) return login();
-  fetch(EXEC + '?api=tb', { method: 'POST', body: JSON.stringify(Object.assign({}, body, who)) })
+  fetch(sidUrl(SID), { method: 'POST', body: sidBody(SID, Object.assign({}, body, who)) })
     .then(function (r) { return r.json(); })
     .then(function (r) { if (!r.ok && who.p && /войдите снова/.test(r.error || '')) { SESS(''); return login(r.error); } if (!r.ok && who.e && /войдите снова|закончился|Нет доступа/.test(r.error || '')) { ESESS(''); ME = null; document.body.classList.remove('emp'); return login(r.error); } cb(r); })
     .catch(function (e) { cb({ ok: false, error: 'Нет связи с табелем: ' + (e && e.message || e) }); });
@@ -752,7 +841,7 @@ function post(body, cb) {
 /* вход по паролю магазина (открыто не из Гулдана): сеанс — 30 дней, в этом браузере */
 function useSid(s) {                                   // переключиться на магазин s (свой адрес, свой вход, своя память)
   if (s === SID && EXEC) return;
-  SID = s; EXEC = s ? 'https://script.google.com/macros/s/' + s + '/exec' : ''; CK = 'tbc_' + s;
+  SID = s; EXEC = s ? sidUrl(s) : ''; CK = 'tbc_' + s;
   try { if (s) localStorage.setItem('tbsid', s); else localStorage.removeItem('tbsid'); } catch (e) {}
   D = null; CACHE = {}; CT = {}; BOOTED = 0; LAST_ALL = 0;
   try { var x = JSON.parse(localStorage.getItem(CK) || 'null'); if (x && x.c) CACHE = x.c; } catch (e) {}
@@ -761,42 +850,47 @@ function sessOf(s) { try { return localStorage.getItem('tbp_' + s) || ''; } catc
 function storeName(s) { var x = TB_STORES.filter(function (t) { return t.s === s; })[0]; return x ? x.name : ''; }
 function loginPost(sid, pass, cb) {
   if (window.TB_FAKE_LOGIN) return TB_FAKE_LOGIN(sid, pass, cb);
-  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'login', pass: pass }) })
+  fetch(sidUrl(sid), { method: 'POST', body: sidBody(sid, { fn: 'login', pass: pass }) })
     .then(function (r) { return r.json(); }).then(cb)
     .catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
 }
 function SESS(v) { var k = 'tbp_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
+function firmPost(code, cb) {
+  if (window.TB_FAKE_FIRM) return TB_FAKE_FIRM(code, cb);
+  fetch(sidUrl(TB_HOST), { method: 'POST', body: JSON.stringify({ fn: 'firm', code: code }) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
+function firmMem(v) { try { if (v === undefined) return localStorage.getItem('tbfirm') || ''; if (v) localStorage.setItem('tbfirm', v); else localStorage.removeItem('tbfirm'); } catch (e) {} return ''; }
 function login(why) {
   if (KEY && !EXEC) return fail({ error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
+  if (why && /^VQ: /.test(why)) return vqBlock(why.slice(4));
   document.body.classList.add('out'); document.body.classList.remove('emp'); qrClose();
-  var L = TB_STORES.slice(); if (SID && !storeName(SID)) L.unshift({ name: 'этот магазин (по ссылке)', s: SID });
-  var cur = SID || (L.length === 1 ? L[0].s : '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var code0 = FIRMQ || firmMem();
   $('main').innerHTML = '<div style="max-width:420px;margin:6vh auto 0"><svg style="width:64px;height:64px;margin-bottom:18px"><use href="#znak"/></svg>' +
-    '<div class="row sp" style="align-items:center"><div class="eyebrow" style="margin:0">Vaqtida</div>' + langSel('lLang') + '</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
+    '<div class="row sp" style="align-items:center"><div class="eyebrow" style="margin:0">Vaqtida</div>' + langSel('lLang') + '</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Введите код фирмы и пароль. Код даёт владелец программы.</div>' +
     (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
-    '<label class="f"><span>Магазин</span><select class="inp" id="lStore">' + (cur ? '' : '<option value="">— выберите магазин —</option>') +
-      L.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === cur ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label>' +
-    '<div id="lBody"></div><button class="btn ghost wide" id="lEmp" style="margin-top:12px">Я сотрудник — войти по номеру телефона</button>' +
+    '<label class="f"><span>Код фирмы</span><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="lFirm" value="' + esc(code0) + '" autocapitalize="characters" autocomplete="organization" spellcheck="false" style="text-transform:uppercase;letter-spacing:2px;min-width:0">' +
+      '<button class="btn line" id="lFirmGo" type="button">Дальше</button></div><small class="help" id="lFirmN"></small></label>' +
+    '<div id="lStoreBox"></div><div id="lBody"></div><button class="btn ghost wide hid" id="lEmp" style="margin-top:12px">Я сотрудник — войти по номеру телефона</button>' +
     (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
       '<br>Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.</div></div>') + '</div>';
-  var msg = function (t) { $('lm').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
+  var msg = function (t) { if (t && /^VQ: /.test(t)) return vqBlock(t.slice(4)); $('lm').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
+  var cur = '';
   var hello = function (sid, r) {
     useSid(sid); SESS(r.sess);
     $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
       '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Vaqtida · ' + esc(r.store) + '</div></div>';
     setTimeout(function () { go('today'); }, 1200);
   };
-  // обычный вход: пароль магазина
   var passForm = function (sid) {
-    $('lH').textContent = 'Вход'; $('lSub').textContent = 'Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.';
+    $('lH').textContent = 'Вход'; $('lSub').textContent = 'Введите пароль магазина.';
     $('lBody').innerHTML = '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"><small class="help" id="lHint">' +
       (sid && sessOf(sid) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : '') + '</small></label><button class="btn wide" id="lGo">Войти</button>';
     var go_ = function () {
       var pass = $('lPass').value;
-      if (!sid) return msg('Выберите магазин.');
       if (!pass && sessOf(sid)) { useSid(sid); return go('today'); }
       if (!pass) return msg('Введите пароль.');
       $('lGo').disabled = true;
@@ -805,47 +899,65 @@ function login(why) {
     $('lGo').onclick = go_;
     $('lPass').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
   };
-  // у магазина пароля ещё нет — «Придумайте пароль» (без него ничего не откроется)
+  // у магазина пароля ещё нет — «Придумайте пароль», только с разовым кодом от владельца программы
   var firstForm = function (sid) {
-    $('lH').textContent = 'Придумайте пароль'; $('lSub').textContent = 'У этого магазина пароля ещё нет. Придумайте его — дальше вход только по нему. Не короче 8 знаков.';
-    $('lBody').innerHTML = '<label class="f"><span>Пароль</span><input class="inp" id="lP1" type="password" autocomplete="new-password"></label>' +
+    $('lH').textContent = 'Придумайте пароль'; $('lSub').textContent = 'Первый вход. Введите разовый код от владельца программы и придумайте пароль — не короче 8 знаков.';
+    $('lBody').innerHTML = '<label class="f"><span>Разовый код</span><input class="inp" id="lInv" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="letter-spacing:6px"></label>' +
+      '<label class="f"><span>Пароль</span><input class="inp" id="lP1" type="password" autocomplete="new-password"></label>' +
       '<label class="f"><span>Ещё раз</span><input class="inp" id="lP2" type="password" autocomplete="new-password"></label>' +
       '<label class="chk" style="margin-bottom:14px"><input type="checkbox" id="lShow"> Показать пароль</label><button class="btn wide" id="lGo">Сохранить и войти</button>';
     $('lShow').onchange = function () { $('lP1').type = $('lP2').type = this.checked ? 'text' : 'password'; };
     var go_ = function () {
-      var a = $('lP1').value, b = $('lP2').value;
+      var a = $('lP1').value, b = $('lP2').value, inv = $('lInv').value.replace(/\s/g, '');
+      if (!/^\d{6}$/.test(inv)) return msg('Разовый код — 6 цифр. Его даёт владелец программы.');
       if (a.length < 8) return msg('Пароль — не короче 8 знаков.');
       if (a !== b) return msg('Пароли не совпадают — введите одинаково два раза.');
       $('lGo').disabled = true;
-      passFirstPost(sid, a, b, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) { msg(r.error); return /уже есть/.test(r.error || '') ? passForm(sid) : null; } hello(sid, r); });
+      passFirstPost(sid, a, b, inv, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) { msg(r.error); return /уже есть/.test(r.error || '') ? passForm(sid) : null; } hello(sid, r); });
     };
     $('lGo').onclick = go_;
     $('lP2').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
   };
-  var pick = function () {
-    var sid = $('lStore').value; msg('');
+  var pickStore = function (sid) {
+    cur = sid; msg(''); $('lEmp').classList.toggle('hid', !sid);
     if (!sid) { $('lBody').innerHTML = ''; return; }
     if (sessOf(sid)) return passForm(sid);                   // уже входили — пароль точно есть
     $('lBody').innerHTML = '<div class="help" style="margin:4px 0 14px">Проверяю магазин…</div>';
     infoPost(sid, function (r) {
-      if ($('lStore').value !== sid) return;
+      if (cur !== sid) return;
       if (!r.ok) { passForm(sid); return msg(r.error); }
       if (r.passOn) passForm(sid); else firstForm(sid);
-      var f = $('lPass') || $('lP1'); if (f) f.focus();
+      var f = $('lPass') || $('lInv'); if (f) f.focus();
     });
   };
-  $('lStore').onchange = function () { $('lEmp').style.display = ''; pick(); }; pick();
-  $('lEmp').onclick = function () { var sid = $('lStore').value; if (!sid) return msg('Выберите магазин.'); this.style.display = 'none'; msg(''); empLogin(sid); };
-  if (!$('lStore').value) $('lStore').focus();
+  var findFirm = function () {
+    var code = $('lFirm').value.toUpperCase().replace(/[\s-]/g, '');
+    $('lFirm').value = code; msg(''); $('lStoreBox').innerHTML = ''; pickStore('');
+    if (!/^[A-Z0-9]{3,12}$/.test(code)) return msg('Код фирмы — латинские буквы и цифры, его даёт владелец программы.');
+    $('lFirmGo').disabled = true; $('lFirmN').textContent = 'Ищу фирму…';
+    firmPost(code, function (r) {
+      $('lFirmGo').disabled = false; $('lFirmN').textContent = '';
+      if (!r.ok) return msg(r.error);
+      firmMem(code); $('lFirmN').textContent = r.name;
+      if (r.stores.length === 1) return pickStore(r.stores[0].s);
+      $('lStoreBox').innerHTML = '<label class="f"><span>Магазин</span><select class="inp" id="lStore"><option value="">— выберите магазин —</option>' +
+        r.stores.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === SID ? ' selected' : '') + '>' + esc(t.n) + '</option>'; }).join('') + '</select></label>';
+      $('lStore').onchange = function () { pickStore(this.value); }; pickStore($('lStore').value);
+    });
+  };
+  $('lFirmGo').onclick = findFirm;
+  $('lFirm').onkeydown = function (e) { if (e.key === 'Enter') findFirm(); };
+  $('lEmp').onclick = function () { if (!cur) return msg('Сначала код фирмы.'); this.classList.add('hid'); msg(''); empLogin(cur); };
+  if (code0) findFirm(); else $('lFirm').focus();
 }
 function infoPost(sid, cb) {
   if (window.TB_FAKE_INFO) return TB_FAKE_INFO(sid, cb);
-  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'loginInfo' }) })
+  fetch(sidUrl(sid), { method: 'POST', body: sidBody(sid, { fn: 'loginInfo' }) })
     .then(function (r) { return r.json(); }).then(cb).catch(function () { cb({ ok: false, error: 'Табель этого магазина не отвечает: ещё не подключён или нет связи. Попробуйте позже.' }); });
 }
-function passFirstPost(sid, a, b, cb) {
-  if (window.TB_FAKE_FIRST) return TB_FAKE_FIRST(sid, a, b, devName(), cb);
-  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'passFirst', p1: a, p2: b, dev: devName() }) })
+function passFirstPost(sid, a, b, inv, cb) {
+  if (window.TB_FAKE_FIRST) return TB_FAKE_FIRST(sid, a, b, devName(), cb, inv);
+  fetch(sidUrl(sid), { method: 'POST', body: sidBody(sid, { fn: 'passFirst', p1: a, p2: b, inv: inv, dev: devName() }) })
     .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
 }
 // с какого устройства: «Chrome, Android» — владельцу в записке о первом пароле
@@ -983,6 +1095,7 @@ var PATCH = {
 };
 function save(fn, args, o) {
   o = o || {};
+  var ib = inpCheck(); if (ib) return toast(ib);
   var st = o.keepSheet ? null : $('sheet').firstChild;               // форма с введённым — на случай ошибки
   if (st) $('sheet').removeChild(st);
   // сразу показать изменение на экране (ошибка — вернуть как было)
@@ -1029,6 +1142,8 @@ function go(v, opt) {
   if (v === 'adv') return drawAdv();
   if (v === 'set') return loadInit(drawSet);
   if (v === 'more') return drawMore();
+  if (v === 'sub') return loadInit(drawSub);
+  if (v === 'dev') return drawDev();
 }
 Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { go(b.dataset.v); }); });
 function setD(r) {
@@ -1048,7 +1163,7 @@ function loadInit(then) {
 /* ── Сегодня ── */
 function drawToday() {
   var c = D.cards;
-  var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Сегодня, ' + dayName(D.today) + '</h1><div class="sub">Сейчас ' + esc(D.now) + '</div>';
+  var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Сегодня, ' + dayName(D.today) + '</h1><div class="sub">Сейчас ' + esc(D.now) + '</div>' + subWarn();
   D.need.length && (h += '<div class="msg gold">Настройки ещё не заполнены: ' + esc(D.need.join(', ')) + '. <a href="#" onclick="go(\'set\');return false" style="color:inherit;font-weight:700">Открыть настройки →</a></div>');
   D.alerts.forEach(function (a) { h += '<div class="msg">⚑ ' + esc(a) + '</div>'; });
   D.adv && (h += '<div class="msg gold">Просьбы об авансе: ' + D.adv + ' — <a href="#" onclick="go(\'adv\');return false" style="color:inherit;font-weight:700">посмотреть</a></div>');
@@ -1158,11 +1273,11 @@ function drawPeople() {
   if (!D.emps.length) h += '<div class="empty"><svg><use href="#znak"/></svg><b>Пока никого</b><p>Добавьте первого сотрудника — имя как в ХОДИМЛАР.</p>' + addBtns(true) + '</div>';
   else if (!L.length) h += '<div class="msg">Здесь пусто.</div>';
   else h += '<div class="list">' + L.map(function (e) {
-    return '<div class="li" onclick="go(\'emp\',{id:\'' + e.id + '\'})"><div class="av' + (e.status === 'уволен' ? ' off' : '') + '">' + esc(initials(e.name)) + '</div>' +
+    return '<div class="li" onclick="go(\'emp\',{id:\'' + e.id + '\'})">' + avHtml(e, e.status === 'уволен' ? 'off' : '') +
       '<div class="t"><b>' + esc(e.name) + '</b><small>' + esc([e.dolzh, e.tel1, e.term ? '№ ' + e.term : ''].filter(Boolean).join(' · ') || '—') + (e.termSt ? ' ' + termPill(e.termSt) : '') + '</small></div>' +
       '<div class="r">' + (e.oklad ? money(e.oklad) : '—') + '<small>' + (e.status === 'уволен' ? 'уволен ' + ru(e.fire) : 'с ' + ru(e.hire)) + '</small></div></div>';
   }).join('') + '</div>';
-  $('main').innerHTML = h;
+  $('main').innerHTML = h; avLoad();
 }
 function addBtns(center) {
   return '<div class="row addb' + (center ? ' c' : '') + '"><button class="btn" onclick="empForm(\'\',\'term\')">+ Добавить через терминал</button>' +
@@ -1173,10 +1288,40 @@ function sheet(html) { $('sheet').innerHTML = '<div class="sheet-bg" onclick="if
 function closeSheet() { $('sheet').innerHTML = ''; }
 function fld(id, label, v, o) {
   o = o || {};
-  return '<label class="f"><span>' + esc(label) + '</span><input class="inp" id="' + id + '" value="' + esc(v == null ? '' : v) + '"' + (o.type ? ' type="' + o.type + '"' : '') +
+  return '<label class="f"><span>' + esc(label) + '</span><input class="inp' + (o.cls ? ' ' + o.cls : '') + '" id="' + id + '" value="' + esc(v == null ? '' : v) + '"' + (o.type ? ' type="' + o.type + '"' : '') +
     (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + (o.help ? '<small>' + esc(o.help) + '</small>' : '') + '</label>';
 }
-function val(id) { var x = $(id); return x ? x.value.trim() : ''; }
+function val(id) { var x = $(id); return x ? rawVal(x) : ''; }
+/* ── удобный ввод: время ЧЧ:ММ (двоеточие само), телефон +998 XX XXX XX XX, деньги с пробелами по тысячам ── */
+function tmFmt(v) { v = String(v || ''); if (/^\s*-\s*$/.test(v)) return '-'; var d = v.replace(/\D/g, '').slice(0, 4); return d.length >= 3 ? d.slice(0, d.length - 2) + ':' + d.slice(-2) : d; }
+function tmOk(v) { return /^([01]?\d|2[0-3]):[0-5]\d$/.test(v); }
+function tmNorm(v) { v = tmFmt(v); if (/^\d{1,2}$/.test(v) && +v < 24) v += ':00'; return tmOk(v) ? ('0' + v).slice(-5) : v; }
+function phFmt(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('998') === 0 && d.length > 9) d = d.slice(3); d = d.slice(0, 9); return '+998' + (d ? ' ' + [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(String).join(' ') : ''); }
+function mnFmt(v) { v = String(v == null ? '' : v); var neg = /^\s*[-−]/.test(v), d = v.replace(/[^\d]/g, ''); return d ? (neg ? '-' : '') + d.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : (neg ? '-' : ''); }
+function mnlFmt(v) { return String(v == null ? '' : v).replace(/\d[\d\s ]*\d|\d/g, function (x) { return mnFmt(x); }); }
+function rawVal(x) {
+  var v = x.value.trim();
+  if (x.classList.contains('mn') || x.classList.contains('mnl')) v = v.replace(/(\d)[\s ]+(?=\d)/g, '$1');
+  if (x.classList.contains('ph')) v = v.replace(/\D/g, '').length <= 3 ? '' : v;
+  if (x.classList.contains('tm') && v && v !== '-') v = tmNorm(v);
+  return v;
+}
+function inpBad(x) { var v = x.value.trim(); if (!v || v === '-') return ''; if (x.classList.contains('tm') && !tmOk(tmNorm(v))) return 'Время — ЧЧ:ММ, например 08:30.'; if (x.classList.contains('ph') && v.replace(/\D/g, '').length > 3 && v.replace(/\D/g, '').length !== 12) return 'Телефон — 9 цифр после +998.'; return ''; }
+function inpCheck(root) { var bad = ''; Array.prototype.forEach.call((root || document).querySelectorAll('input.tm, input.ph'), function (x) { var b = inpBad(x); x.classList.toggle('bad', !!b); if (b && !bad) { bad = b; } }); return bad; }
+document.addEventListener('input', function (e) {
+  var x = e.target; if (!x || !x.classList || x.tagName !== 'INPUT') return;
+  var f = x.classList.contains('tm') ? tmFmt : x.classList.contains('ph') ? phFmt : x.classList.contains('mn') ? mnFmt : x.classList.contains('mnl') ? mnlFmt : null;
+  if (!f) return;
+  var nv = f(x.value); if (nv !== x.value) { x.value = nv; try { x.setSelectionRange(nv.length, nv.length); } catch (q) {} }
+  x.classList.remove('bad');
+});
+document.addEventListener('focusin', function (e) { var x = e.target; if (x && x.classList && x.classList.contains('ph') && !x.value) x.value = '+998 '; });
+document.addEventListener('focusout', function (e) {
+  var x = e.target; if (!x || !x.classList) return;
+  if (x.classList.contains('ph') && x.value.replace(/\D/g, '').length <= 3) x.value = '';
+  if (x.classList.contains('tm') && x.value && x.value !== '-') { var n = tmNorm(x.value); if (tmOk(n)) x.value = n; }
+  if (x.classList.contains('tm') || x.classList.contains('ph')) { var b = inpBad(x); x.classList.toggle('bad', !!b); if (b) toast(b); }
+});
 function empForm(id, via) {
   if (!id && !via) return sheet('<h3>Новый сотрудник</h3><div class="help" style="margin-bottom:14px">Как его записать в терминал?</div>' + addBtns());
   PH = null; FVIA = id ? '' : via;
@@ -1193,13 +1338,15 @@ function empForm(id, via) {
     : '';
   sheet('<h3>' + (id ? esc(e.name) : 'Новый сотрудник') + '</h3><div id="fm"></div>' +
     fld('fName', 'Имя — как в ХОДИМЛАР, буква в букву', e.name) + '<div class="f2">' + fld('fDolzh', 'Должность', e.dolzh) +
-    fld('fOklad', 'Оклад, сум', e.oklad ? money(e.oklad) : '', { mode: 'numeric' }) + '</div>' +
+    fld('fOklad', 'Оклад, сум', e.oklad ? money(e.oklad) : '', { mode: 'numeric', cls: 'mn' }) + '</div>' +
     (id ? '<div id="okFromBox" class="hid">' + fld('fOkFrom', 'Новый оклад — с даты', D.today, { type: 'date', help: 'Месяц посчитается частями: до даты — старый оклад, с даты — новый.' }) + '</div>' : '') +
-    '<div class="f2">' + fld('fTel1', 'Телефон 1', e.tel1, { mode: 'tel', ph: '+998 90 123 45 67' }) + fld('fTel2', 'Телефон 2', e.tel2, { mode: 'tel' }) + '</div>' +
+    '<div class="f2">' + fld('fTel1', 'Телефон 1', e.tel1 ? phFmt(e.tel1) : '', { mode: 'tel', ph: '+998 90 123 45 67', cls: 'ph' }) + fld('fTel2', 'Телефон 2', e.tel2 ? phFmt(e.tel2) : '', { mode: 'tel', ph: '+998 90 123 45 67', cls: 'ph' }) + '</div>' +
     (id ? '<div class="f2">' + fld('fTerm', '№ в терминале', e.term, { mode: 'numeric' }) + fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' }) + '</div>' : fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' })) +
     termBox +
     '<div class="f2">' + fld('fHire', 'Дата приёма', e.hire, { type: 'date' }) + fld('fDop', 'Допуск, мин — только на приход (свой)', e.dopusk, { mode: 'numeric', ph: 'как в настройках' }) + '</div>' +
     pairsHtml('fPr', e.prihod, e.uhod, 'Приход и уход (свои)', 'Пусто — как в настройках. По кругу — пара на каждый день круга («+ день»); «-» — выходной.') +
+    fld('fGs', 'Начало графика', e.gs || '', { type: 'date', help: 'Для смен по кругу (2/2, 1/1…): с этой даты идёт первый день круга. Пусто — как в «Настройках».' }) +
+    (termBox.indexOf('photo') < 0 && termBox.indexOf('phBox') < 0 ? photoBox(e.photo ? 'Фото (аватар) — заменить' : 'Фото (аватар)', 'Необязательно. Без фото — кружок с первыми буквами имени.') : '') +
     fld('fNote', 'Примечание', e.note) +
     '<div class="row" style="margin-top:6px"><button class="btn" id="fSave" onclick="empSave(\'' + (id || '') + '\')">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
     (id ? (e.status === 'уволен' ? '<button class="btn line" style="margin-left:auto" onclick="empStatus(\'' + id + '\',\'empBack\')">Вернуть на работу</button>'
@@ -1217,8 +1364,8 @@ function pairsHtml(id, p, u, label, help) {
 }
 function pairRow(p, u) {
   return '<div class="row pr" style="gap:8px;margin-bottom:6px;flex-wrap:nowrap"><span class="pn" style="color:var(--mut);font-size:12px;min-width:44px"></span>' +
-    '<input class="inp pp" value="' + esc(p) + '" placeholder="приход 8:00" style="min-width:0"><span style="color:var(--mut)">—</span>' +
-    '<input class="inp pu" value="' + esc(u) + '" placeholder="уход 18:00" style="min-width:0">' +
+    '<input class="inp pp tm" inputmode="tel" value="' + esc(p) + '" placeholder="приход 08:00" style="min-width:0"><span style="color:var(--mut)">—</span>' +
+    '<input class="inp pu tm" inputmode="tel" value="' + esc(u) + '" placeholder="уход 18:00" style="min-width:0">' +
     '<button type="button" class="btn ghost sm" title="убрать день" onclick="this.parentNode.remove()">×</button></div>';
 }
 function pairsVal(id) {
@@ -1234,7 +1381,7 @@ function pairsVal(id) {
 function empSave(id) {
   var pr = pairsVal('fPr');
   if (pr.err) return ($('fm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>');
-  var o = { id: id, name: val('fName'), dolzh: val('fDolzh'), oklad: val('fOklad').replace(/\s/g, ''), okladFrom: val('fOkFrom'), tel1: val('fTel1'), tel2: val('fTel2'),
+  var o = { id: id, name: val('fName'), dolzh: val('fDolzh'), oklad: val('fOklad').replace(/\s/g, ''), okladFrom: val('fOkFrom'), tel1: val('fTel1'), tel2: val('fTel2'), gs: val('fGs'),
     term: id ? val('fTerm') : '', tg: val('fTg'), prihod: pr.p, uhod: pr.u, hire: val('fHire'), dopusk: val('fDop'), note: val('fNote') };
   if (!o.name) return ($('fm').innerHTML = '<div class="msg bad">Впишите имя.</div>');
   if (FVIA) o.via = FVIA;
@@ -1320,8 +1467,9 @@ function drawEmp() {
     if (!r.ok) return fail(r);
     var E = r.emp, last = r.months[r.months.length - 1] || {}, sum = { oklad: 0, shtrafy: 0, vychet: 0, premii: 0, polozheno: 0, vydano: 0, ostatok: 0 };
     r.months.forEach(function (m) { Object.keys(sum).forEach(function (k) { sum[k] += m[k] || 0; }); });
-    var h = '<div class="row sp"><div><div class="eyebrow">' + esc(E.dolzh || 'сотрудник') + (E.status === 'уволен' ? ' · уволен ' + ru(E.fire) : '') + '</div><h1>' + esc(E.name) + '</h1>' +
-      '<div class="sub">' + esc([E.tel1, E.tel2, E.term ? '№ в терминале ' + E.term : ''].filter(Boolean).join(' · ') || 'контакты не указаны') + '</div></div>' +
+    var Ed = D.emps.filter(function (x) { return x.id === E.id; })[0] || E;
+    var h = '<div class="row sp"><div class="row" style="gap:14px;align-items:center">' + avHtml(Ed, 'big') + '<div><div class="eyebrow">' + esc(E.dolzh || 'сотрудник') + (E.status === 'уволен' ? ' · уволен ' + ru(E.fire) : '') + '</div><h1>' + esc(E.name) + '</h1>' +
+      '<div class="sub">' + esc([E.tel1 ? phFmt(E.tel1) : '', E.tel2 ? phFmt(E.tel2) : '', E.term ? '№ в терминале ' + E.term : ''].filter(Boolean).join(' · ') || 'контакты не указаны') + '</div></div></div>' +
       '<div class="row"><button class="btn ghost sm" onclick="empForm(\'' + E.id + '\')">Изменить</button>' + (E.status !== 'уволен' ? '<button class="btn line sm" onclick="otpForm(\'' + E.id + '\')">Отпустил</button>' : '') +
       '<button class="btn line sm" onclick="premForm(\'' + E.id + '\')">Премия</button><button class="btn line sm" onclick="advForm(\'' + E.id + '\')">Аванс</button>' + (E.vq ? '<button class="btn ghost sm" onclick="if(confirm(\'Отвязать телефон? Следующий вход по коду привяжет новый.\'))save(\'devUnbind\',[\'' + E.id + '\'])">Отвязать телефон</button>' : '') + '</div></div>';
     var pl = r.plan || {}, pp = String(pl.prihod || '').split(/,\s*/), uu = String(pl.uhod || '').split(/,\s*/);
@@ -1388,17 +1536,17 @@ function ovrSave(id) {
 }
 function premForm(id) {
   var e = D.emps.filter(function (x) { return x.id === id; })[0];
-  sheet('<h3>Премия: ' + esc(e.name) + '</h3><div id="fm"></div>' + fld('fSum', 'Сумма, сум (минус — отменить)', '', { mode: 'numeric' }) +
+  sheet('<h3>Премия: ' + esc(e.name) + '</h3><div id="fm"></div>' + fld('fSum', 'Сумма, сум (минус — отменить)', '', { mode: 'numeric', cls: 'mn' }) +
     fld('fYm', 'За месяц', D.today.slice(0, 7), { type: 'month' }) + fld('fNote', 'За что', '') +
     '<div class="row"><button class="btn" id="fSave" onclick="premGo(\'' + id + '\')">Записать</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
 }
-function premGo(id) { save('premAdd', [id, val('fYm'), val('fSum').replace(/\s/g, ''), val('fNote')]); }
+function premGo(id) { save('premAdd', [id, val('fYm'), val('fSum'), val('fNote')]); }
 function advForm(id) {
   var e = D.emps.filter(function (x) { return x.id === id; })[0];
   sheet('<h3>Аванс: ' + esc(e.name) + '</h3><div id="fm"></div><div class="msg">Запись просьбы. Выдаёт касса — выдача придёт в журнал из «Кассы».</div>' + fld('fSum', 'Сумма, сум', '', { mode: 'numeric' }) + fld('fNote', 'Примечание', '') +
     '<div class="row"><button class="btn" id="fSave" onclick="advGo(\'' + id + '\')">Записать</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
 }
-function advGo(id) { save('advAdd', [id, val('fSum').replace(/\s/g, ''), val('fNote')]); }
+function advGo(id) { save('advAdd', [id, val('fSum'), val('fNote')]); }
 
 /* ── Исправить отметку ── */
 function drawMarks() {
@@ -1428,7 +1576,7 @@ function drawMarks() {
 function dayShift(n) { var p = DAY.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); var k = ymd(d); if (k > D.today) return; DAY = k; drawMarks(); }
 function markForm(id, row, t, dir) {
   var e = D.emps.filter(function (x) { return x.id === id; })[0];
-  sheet('<h3>' + esc(e.name) + ' · ' + ru(DAY) + '</h3><div id="fm"></div>' + fld('fT', 'Время', t || '', { type: 'time' }) +
+  sheet('<h3>' + esc(e.name) + ' · ' + ru(DAY) + '</h3><div id="fm"></div>' + fld('fT', 'Время', t ? tmNorm(t) : '', { mode: 'numeric', cls: 'tm', ph: '08:30' }) +
     '<div class="chips" id="fDir">' + [['in', 'Вход'], ['out', 'Выход'], ['', 'Не знаю']].map(function (x) { return '<button class="chip' + ((dir || (row ? '' : 'in')) === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     '<div class="row"><button class="btn" id="fSave" onclick="markGo(\'' + id + '\',' + (row || 0) + ')">' + (row ? 'Исправить' : 'Добавить') + '</button><button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
     (row ? '<button class="btn red" style="margin-left:auto" onclick="markDel(' + row + ')">Удалить</button>' : '') + '</div>');
@@ -1437,6 +1585,7 @@ function markForm(id, row, t, dir) {
 function markDir() { var b = $('fDir').querySelector('.on'); return b ? b.dataset.v : ''; }
 function markGo(id, row) {
   if (!val('fT')) return ($('fm').innerHTML = '<div class="msg bad">Укажите время.</div>');
+  if (!tmOk(val('fT'))) return ($('fm').innerHTML = '<div class="msg bad">Время — ЧЧ:ММ, например 08:30.</div>');
   if (row) save('markEdit', [row, val('fT'), markDir()]); else save('markAdd', [id, DAY, val('fT'), markDir()]);
 }
 function markDel(row) { save('markDel', [row]); }
@@ -1445,7 +1594,7 @@ function otpForm(id, day) {
   var e = D.emps.filter(function (x) { return x.id === id; })[0], now = D.now || '';
   sheet('<h3>Отпустил: ' + esc(e.name) + '</h3><div id="fm"></div>' +
     '<div class="msg">Сотрудник отмечается на терминале на выход и на вход. Вернулся вовремя — без штрафа; позже — лишнее время будет «Опоздание с отпроса».</div>' +
-    '<div class="f2">' + fld('oD', 'Дата', day || D.today, { type: 'date' }) + fld('oF', 'С какого времени', now, { type: 'time' }) + '</div>' +
+    '<div class="f2">' + fld('oD', 'Дата', day || D.today, { type: 'date' }) + fld('oF', 'С какого времени', now ? tmNorm(now) : '', { mode: 'numeric', cls: 'tm', ph: '14:00' }) + '</div>' +
     '<label class="f"><span>На сколько</span><div class="chips" id="oDurC" style="margin:0 0 8px">' + ['30 мин', '1 ч', '2 ч', '3 ч', '4 ч'].map(function (x) { return '<button type="button" class="chip' + (x === '2 ч' ? ' on' : '') + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
     '<input class="inp" id="oDur" value="2 ч" placeholder="например 1:30 или 45 мин"></label>' +
     fld('oWhy', 'Причина', '', { ph: 'например: к врачу' }) +
@@ -1526,11 +1675,13 @@ function drawSet() {
           pairsHtml('sPr', x.v, (by.uhod || {}).v, '', '') + '</div>';
         return;
       }
-      var lock = x.own && D.role !== 'owner' ? ' disabled' : '';
+      var tl = k === 'kassa' && !feat('kassa') ? 'kassa' : (k === 'svodka' || k === 'admSvodka') && !feat('bot') ? 'bot' : '';
+      var lock = (x.own && D.role !== 'owner') || tl ? ' disabled' : '';
+      if (tl) x = Object.assign({}, x, { help: '🔒 ' + lockTxt(tl) + '. ' + x.help });
       var yn = k === 'ranshe' ? [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']] : [['', '— не задано —'], ['да', 'да'], ['нет', 'нет']];
       var inp = k === 'zabyl' ? '<select class="inp" id="s_' + k + '">' + ['', 'на проверку', 'полный день'].map(function (o) { return '<option' + (x.v === o ? ' selected' : '') + ' value="' + o + '">' + (o || '— не задано (на проверку) —') + '</option>'; }).join('') + '</select>'
         : k === 'ranshe' || k === 'bobur' || k === 'admSvodka' ? '<select class="inp" id="s_' + k + '"' + lock + '>' + yn.map(function (o) { return '<option' + (x.v === o[0] ? ' selected' : '') + ' value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
-        : '<input class="inp" id="s_' + k + '"' + lock + ' value="' + esc(x.v) + '"' + (/^(schitat|grafikStart|oplacheno)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
+        : '<input class="inp' + (k === 'svodka' ? ' tm' : k === 'admTel' ? ' ph' : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp)$/.test(k) ? ' mn' : k === 'shtrafOpRost' ? ' mnl' : '') + '" id="s_' + k + '"' + lock + ' value="' + esc(k === 'admTel' && x.v ? phFmt(x.v) : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp)$/.test(k) ? mnFmt(x.v) : k === 'shtrafOpRost' ? mnlFmt(x.v) : x.v) + '"' + (/^(schitat|grafikStart|oplacheno)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
@@ -1575,7 +1726,8 @@ function passGo() {
   });
 }
 function setSave() {
-  var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = el.value.trim(); });
+  var ib = inpCheck($('main')); if (ib) { $('sm').innerHTML = '<div class="msg bad">' + esc(ib) + '</div>'; window.scrollTo(0, 0); return; }
+  var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = rawVal(el); });
   if ($('sPr')) {
     var pr = pairsVal('sPr');
     if (pr.err) { $('sm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>'; window.scrollTo(0, 0); return; }
@@ -1587,6 +1739,19 @@ function setSave() {
 
 /* ── Ещё (телефон) ── */
 /* ── подписка: «Оплачено до» в «Настройках» (меняет только владелец). Пусто — без ограничений. Вход по окончании пока не закрывается. ── */
+function vqPh() { return D && D.vq ? D.vq : null; }
+function feat(f) { var v = (D && D.vq) || (ME && ME.vq); return !v || !v.feat || v.feat.indexOf(f) >= 0; }
+var FEAT_TAR = { emp: 'Бизнес/Про', adv: 'Бизнес/Про', disp: 'Бизнес/Про', kassa: 'Про', bot: 'Про' };
+function lockTxt(f) { return 'в тарифе ' + (FEAT_TAR[f] || 'Про'); }
+// предупреждение о подписке: ≤5 дней до конца или 3 дня после
+function subWarn() {
+  var v = vqPh(); if (!v || !v.till) return v && v.phase === 'blok' ? '<div class="msg bad">⛔ Доступ закрыт владельцем программы — для всех, кроме вас (владельца).</div>' : '';
+  var d = ru(v.till);
+  if (v.phase === 'soon') return '<div class="msg gold">💳 Подписка до ' + esc(d) + (v.left ? ' — осталось ' + v.left + ' ' + dWord(v.left) : ' — сегодня последний день') + '. Продлить — у владельца программы. <a href="#" onclick="go(\'sub\');return false" style="color:inherit;font-weight:700">Подписка</a></div>';
+  if (v.phase === 'grace') return '<div class="msg bad">⚠ Подписка закончилась ' + esc(d) + '. Ещё ' + v.graceLeft + ' ' + dWord(v.graceLeft) + ' работает, потом вход закроется. Обратитесь к владельцу программы.</div>';
+  if (v.phase === 'end' || v.phase === 'blok') return '<div class="msg bad">⛔ ' + (v.phase === 'blok' ? 'Доступ закрыт владельцем программы' : 'Подписка закончилась ' + esc(d)) + ' — для всех, кроме вас (владельца).</div>';
+  return '';
+}
 function subInfo() {
   var x = D && D.set ? D.set.filter(function (q) { return q.k === 'oplacheno'; })[0] : null, v = x ? String(x.v || '').trim() : '';
   var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v), k = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
@@ -1605,16 +1770,94 @@ function subDraw() {
   var x = subInfo(); b.className = 'sub-b' + (x.cls ? ' ' + x.cls : ''); b.textContent = x.t;
 }
 function drawMore() {
-  var link = location.origin + location.pathname + (SID ? '?s=' + SID : '') + (KEY ? '#k=' + KEY : '');
+  var link = location.origin + location.pathname + (SID ? '?' + sidQ(SID) : '') + (KEY ? '#k=' + KEY : '');
   var ic = function (i) { return '<div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#' + i + '"/></svg></div>'; };
   $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1>' + (D ? '<div class="sub-m">' + subHtml() + '</div>' : '') + '<div class="list" style="margin-top:18px">' +
-    '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
+    (feat('adv') ? '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>'
+      : '<div class="li lock" onclick="go(\'sub\')">' + ic('i-adv') + '<div class="t"><b>Авансы и споры</b><small>🔒 ' + lockTxt('adv') + '</small></div></div>') +
+    '<div class="li" onclick="go(\'sub\')"><div class="av">💳</div><div class="t"><b>Подписка</b><small>' + esc(subInfo().t) + (D && D.vq ? ' · тариф «' + esc(D.vq.tarif) + '»' : '') + '</small></div></div>' +
+    (KEY ? '<div class="li" onclick="go(\'dev\')"><div class="av">⚙</div><div class="t"><b>Панель разработчика</b><small>фирмы-клиенты, тарифы, продление</small></div></div>' : '') +
     '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
     '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
     '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
     '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
     '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : 'по ней спросит пароль магазина') + '</small>' +
     '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
+}
+function drawSub() {
+  var v = D.vq || {}, x = subInfo();
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · код фирмы ' + esc(D.firm) : '') + '</div><h1>Подписка</h1>' + subWarn() +
+    '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
+    (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') + '</div><div id="tarL"><div class="load">Загружаю тарифы…</div></div>';
+  run('tarifs', function (r) {
+    if (VIEW !== 'sub') return;
+    if (!r.ok) return ($('tarL').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
+    $('tarL').innerHTML = '<div class="tars">' + r.list.map(function (t) {
+      var on = t.name === (v.tarif || 'Про');
+      return '<div class="tar' + (on ? ' on' : '') + '"><div class="row sp"><b>' + esc(t.name) + '</b><span class="gold">' + esc(t.price ? mnlFmt(t.price) : 'цена — у владельца') + '</span></div>' +
+        '<div class="help">' + (t.stores ? 'до ' + t.stores + ' ' + (t.stores === 1 ? 'магазина' : 'магазинов') : 'магазинов — без ограничений') + ' · ' + (t.emps ? 'до ' + t.emps + ' сотрудников' : 'сотрудников — без ограничений') + '</div>' +
+        '<ul>' + t.feat.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        (on ? '<span class="pill">ваш тариф</span>' : '<button class="btn line sm" onclick="tarWant(\'' + esc(t.name) + '\')">Хочу сменить тариф</button>') + '</div>';
+    }).join('') + '</div>';
+  });
+}
+function tarWant(n) {
+  sheet('<h3>Сменить тариф на «' + esc(n) + '»</h3><div id="fm"></div><div class="msg">Заявка уйдёт владельцу программы — он свяжется с вами.</div>' + fld('fNote', 'Комментарий (необязательно)', '') +
+    '<div class="row"><button class="btn" id="fSave" onclick="tarGo(\'' + esc(n) + '\')">Отправить заявку</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function tarGo(n) { $('fSave').disabled = true; run('tarifWant', n, val('fNote'), function (r) { if (!r.ok) { $('fSave').disabled = false; return ($('fm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); } closeSheet(); toast(r.msg); }); }
+/* ── панель разработчика: только владелец (ключ Гулдана), запросы — на сервер Vaqtida ── */
+function hostRun(fn, args, cb) {
+  if (window.TB_FAKE_HOST) return TB_FAKE_HOST(fn, args, cb);
+  fetch(sidUrl(TB_HOST), { method: 'POST', body: JSON.stringify({ fn: fn, args: args || [], k: KEY }) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
+var DEVL = null;
+var PH_TXT = { none: 'без срока', ok: 'активна', soon: 'скоро конец', grace: 'льготные дни', end: 'закрыта (подписка)', blok: 'заблокирована' };
+function drawDev() {
+  if (!KEY) return go('more');
+  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».</div><div id="devB"><div class="load">Загружаю фирмы…</div></div>';
+  hostRun('devList', [], function (r) {
+    if (VIEW !== 'dev') return;
+    if (!r.ok) return ($('devB').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
+    DEVL = r; drawDevB();
+  });
+}
+function drawDevB() {
+  var r = DEVL;
+  var h = '<div class="list">' + r.firms.map(function (x) {
+    var st = x.stores.map(function (m) {
+      var p = m.sub ? m.sub.phase : '';
+      return '<div class="help">' + esc(m.n) + (m.hosted ? ' · на сервере' : '') + ': ' + (m.ok ? '<b class="' + (p === 'end' || p === 'blok' || p === 'grace' ? 'red' : p === 'soon' ? 'gold' : '') + '">' + esc(PH_TXT[p] || p) + '</b>' +
+        (m.sub && m.sub.till ? ' · до ' + esc(ru(m.sub.till)) + (m.sub.left != null ? ' (' + (m.sub.left >= 0 ? 'осталось ' + m.sub.left : 'прошло ' + (-m.sub.left)) + ' дн.)' : '') : '') : '<span class="red">⚠ ' + esc(m.error) + '</span>') +
+        (m.hosted ? ' <a href="#" class="lnkb" onclick="useSid(\'' + esc(m.s) + '\');go(\'today\');return false">Открыть</a>' : '') + '</div>';
+    }).join('');
+    return '<div class="set dev"><div class="row sp"><div><div class="h">' + esc(x.name) + ' <span class="pill">' + esc(x.code) + '</span></div>' + st + '</div>' +
+      '<select class="inp" style="width:auto" onchange="devSet(\'' + x.code + '\',\'tarif\',this.value)">' + r.tarifs.map(function (t) { return '<option' + (t.name === x.tarif ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="devSet(\'' + x.code + '\',\'plus\',1)">Продлить +1 мес</button>' +
+      '<button class="btn line sm" onclick="devTill(\'' + x.code + '\',\'' + esc(x.till) + '\')">До даты…</button>' +
+      '<button class="btn ' + (x.blok ? 'line' : 'red') + ' sm" onclick="if(confirm(\'' + (x.blok ? 'Разблокировать' : 'Заблокировать') + ' ' + esc(x.code) + '?\'))devSet(\'' + x.code + '\',\'blok\',' + (!x.blok) + ')">' + (x.blok ? 'Разблокировать' : 'Заблокировать') + '</button>' +
+      '<button class="btn ghost sm" onclick="devInv(\'' + x.code + '\')">Новый разовый код</button></div></div>';
+  }).join('') + '</div>';
+  h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и отчёты через бота.</div>' +
+    r.tarifs.map(function (t, i) {
+      return '<div class="f2" style="grid-template-columns:90px 1fr 1fr 1fr;align-items:end"><b style="padding-bottom:12px">' + esc(t.name) + '</b>' + fld('tp' + i, 'Цена', t.price, { cls: 'mnl' }) +
+        fld('ts' + i, 'Магазинов', t.stores, { mode: 'numeric' }) + fld('te' + i, 'Сотрудников', t.emps, { mode: 'numeric' }) + '</div>';
+    }).join('') + '<button class="btn" onclick="devTar()">Сохранить тарифы</button></div>';
+  $('devB').innerHTML = h;
+}
+function devSet(code, what, v) {
+  toast('Сохраняю…');
+  hostRun('devSet', [code, what, v], function (r) { if (!r.ok) return toast(r.error); toast(r.msg || 'Сохранено'); drawDev(); });
+}
+function devTill(code, till) {
+  sheet('<h3>Оплачено до</h3><div id="fm"></div>' + fld('fTill', 'Дата', till || (D && D.today) || '', { type: 'date' }) +
+    '<div class="row"><button class="btn" onclick="var v=val(\'fTill\');closeSheet();devSet(\'' + code + '\',\'till\',v)">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function devInv(code) { if (!confirm('Новый разовый код для первого пароля — придёт вам в Гулдан. Дальше?')) return; hostRun('devInvite', [code], function (r) { toast(r.ok ? r.msg : r.error); }); }
+function devTar() {
+  var m = {}; DEVL.tarifs.forEach(function (t, i) { m[t.name] = { price: val('tp' + i), stores: val('ts' + i), emps: val('te' + i) }; });
+  toast('Сохраняю…'); hostRun('devTarifs', [m], function (r) { toast(r.ok ? r.msg : r.error); if (r.ok) drawDev(); });
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
 // на компьютере «Ещё» — внизу левого меню (на телефоне оно в нижнем ряду)
@@ -1625,14 +1868,14 @@ function isEmp() { return !KEY && !SESS() && !!ESESS(); }
 var ME = null, ETAB = 'today', EYM = '';
 function empPost(sid, body, cb) {
   if (window.TB_FAKE_EMP) return TB_FAKE_EMP(sid, body, cb);
-  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify(Object.assign({ dev: DEV }, body)) })
+  fetch(sidUrl(sid), { method: 'POST', body: sidBody(sid, Object.assign({ dev: DEV }, body)) })
     .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
 }
 // вход сотрудника: номер → (первый раз: «Старт» в боте и «Поделиться номером») → код из Telegram
 function empLogin(sid) {
   var msg = function (t, good) { $('lm').innerHTML = t ? '<div class="msg' + (good ? ' good' : ' bad') + '">' + esc(t) + '</div>' : ''; };
   $('lH').textContent = 'Вход сотрудника'; $('lSub').textContent = 'Ваш номер телефона — как его записал администратор. Код придёт в Telegram.';
-  $('lBody').innerHTML = '<label class="f"><span>Номер телефона</span><input class="inp" id="ePh" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>' +
+  $('lBody').innerHTML = '<label class="f"><span>Номер телефона</span><input class="inp ph" id="ePh" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>' +
     '<button class="btn wide" id="eGo">Получить код</button><div style="margin-top:14px;text-align:center"><a href="#" class="lnkb" onclick="login();return false">← Вход администратора (пароль магазина)</a></div>';
   var poll = null, nonce = '';
   var codeForm = function (phone, name) {
@@ -1695,10 +1938,14 @@ function eGo(t, ym) {
   ETAB = t; if (ym !== undefined) EYM = ym;
   Array.prototype.forEach.call(document.querySelectorAll('#ebar button'), function (b) { b.classList.toggle('on', b.dataset.e === t); });
   window.scrollTo(0, 0);
-  var draw = function () { ({ today: eToday, month: eMonth, money: eMoney, more: eMore })[t](); };
+  var draw = function () {
+    if ((t === 'month' || t === 'money') && !feat('emp')) return ($('main').innerHTML = eHead(t === 'month' ? 'Месяц' : 'Зарплата') + '<div class="msg">🔒 Этот экран — ' + lockTxt('emp') + '. Отметка по QR работает.</div>');
+    ({ today: eToday, month: eMonth, money: eMoney, more: eMore })[t]();
+  };
   if (ME && (t !== 'month' || ME.ym === (EYM || ME.today.slice(0, 7)))) { draw(); }
   else if (!ME) $('main').innerHTML = '<div class="load">Загружаю…</div>';
   eRun('empMe', t === 'month' && EYM ? [EYM] : [], function (r) {
+    if (vqStop(r)) return;
     if (!r.ok) { if (/Нет доступа|войдите снова|закончился/i.test(r.error || '')) { ESESS(''); return login(r.error); } return fail(r); }
     ME = r; $('storeT').textContent = r.store; if (ETAB === t) draw();
   });
@@ -1780,12 +2027,12 @@ function eMore() {
   $('main').innerHTML = h;
 }
 function eAdv() {
-  sheet('<h3>Попросить аванс</h3><div id="aM"></div><label class="f"><span>Сумма, сум</span><input class="inp" id="aSum" inputmode="numeric"></label><label class="f"><span>Зачем (по желанию)</span><input class="inp" id="aNote" maxlength="200"></label>' +
+  sheet('<h3>Попросить аванс</h3><div id="aM"></div><label class="f"><span>Сумма, сум</span><input class="inp mn" id="aSum" inputmode="numeric"></label><label class="f"><span>Зачем (по желанию)</span><input class="inp" id="aNote" maxlength="200"></label>' +
     '<div class="row"><button class="btn" id="aGo" onclick="eAdvGo()">Отправить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
 }
 function eAdvGo() {
   $('aGo').disabled = true;
-  eRun('empAdv', [val('aSum').replace(/\s/g, ''), val('aNote')], function (r) {
+  eRun('empAdv', [val('aSum'), val('aNote')], function (r) {
     if (!r.ok) { $('aGo').disabled = false; return ($('aM').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
     closeSheet(); toast(r.msg || 'Отправлено'); ME = null; eGo('more');
   });
@@ -1861,7 +2108,7 @@ function selfieTake(cb) {
 }
 
 /* ── владелец/администратор: «Отметка по QR» в «Настройках», QR на печать ── */
-function qrUrl() { return location.origin + location.pathname + '?s=' + SID + '&q=' + D.qr; }
+function qrUrl() { return location.origin + location.pathname + '?' + sidQ(SID) + '&q=' + D.qr; }
 function qrSvg(txt, cb) {
   libLoad('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', function () { return !!window.qrcode; }, function (err) {
     if (err) return cb('', err);
@@ -1933,7 +2180,7 @@ function reqHtml(r) {
 function dispForm(key, name, d) {
   sheet('<h3>Подтвердить: ' + esc(name) + ', ' + ru(d) + '</h3><div class="help" style="margin-bottom:12px">Что исправить. Всё — в журнал правок; сотруднику — ответ в Telegram.</div>' +
     '<label class="chk"><input type="checkbox" id="dfNo" checked> Снять штраф за этот день</label>' +
-    '<div class="f2" style="margin-top:12px"><label class="f"><span>Пришёл (если не отметился)</span><input class="inp" id="dfIn" placeholder="9:00" inputmode="numeric"></label><label class="f"><span>Ушёл</span><input class="inp" id="dfOut" placeholder="18:00" inputmode="numeric"></label></div>' +
+    '<div class="f2" style="margin-top:12px"><label class="f"><span>Пришёл (если не отметился)</span><input class="inp tm" id="dfIn" placeholder="09:00" inputmode="numeric"></label><label class="f"><span>Ушёл</span><input class="inp tm" id="dfOut" placeholder="18:00" inputmode="numeric"></label></div>' +
     '<div class="row"><button class="btn" onclick="save(\'dispDecide\',[\'' + key + '\',true,{noFine:$(\'dfNo\').checked,inT:val(\'dfIn\'),outT:val(\'dfOut\')}])">Подтвердить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
 }
 function dispNo(key) {
