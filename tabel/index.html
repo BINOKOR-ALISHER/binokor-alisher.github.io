@@ -27,7 +27,8 @@ var KEY = (function () {
 // Магазины для входа по общей ссылке. Новый магазин — одной строкой: { name: 'НАЗВАНИЕ', s: 'адрес развёртывания AKfy…' }
 var TB_STORES = [
   { name: 'B KAFEL', s: 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1' },
-  { name: 'BINOKOR M', s: 'AKfycbyrAfsAUdcnMPrIqeW98pd5xnh0k6AoeAumCIUlngrdB0778pOrESyakYAiHjPJiG4' }
+  { name: 'BINOKOR M', s: 'AKfycbyrAfsAUdcnMPrIqeW98pd5xnh0k6AoeAumCIUlngrdB0778pOrESyakYAiHjPJiG4' },
+  { name: 'B FOOD', s: 'AKfycbyQ6CFisOwEd_FYRUl_4ojzln_QyF4ypwNtZDxOre6lIdjQ4SD5ZLP5474Kxd3SLsA' }
 ];
 var SID = (function () {
   var m = /[?&]s=(AKfy[\w-]{20,120})/.exec(location.search);
@@ -194,6 +195,9 @@ h2 { font-size: 20px; font-weight: 700; margin: 34px 0 14px; }
 .pho { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 34% 44% at 50% 46%, transparent 98%, rgba(0,0,0,.45) 100%); }
 label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mut2); }
 .mut { color: var(--mut2); }
+.lnkc { margin: 34px 0 10px; text-align: center; } .lnkc small { display: block; font-size: 11px; color: var(--mut2); margin-top: 2px; }
+.lnkb { background: none; border: 0; color: var(--mut); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px; }
+#lnk { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .row.sp { justify-content: space-between; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
 .chip { border: 0; background: var(--card); color: var(--mut); border-radius: 20px; padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
@@ -354,39 +358,100 @@ function login(why) {
   var cur = SID || (L.length === 1 ? L[0].s : '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('main').innerHTML = '<div style="max-width:420px;margin:6vh auto 0"><svg style="width:64px;height:64px;margin-bottom:18px"><use href="#znak"/></svg>' +
-    '<div class="eyebrow">Табель Бинокор</div><h1>Вход</h1><div class="sub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
+    '<div class="eyebrow">Табель Бинокор</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
     (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
     '<label class="f"><span>Магазин</span><select class="inp" id="lStore">' + (cur ? '' : '<option value="">— выберите магазин —</option>') +
       L.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === cur ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label>' +
-    '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"><small class="help" id="lHint"></small></label>' +
-    '<button class="btn wide" id="lGo">Войти</button>' +
+    '<div id="lBody"></div>' +
     (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
       '<br>Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.</div></div>') + '</div>';
-  var hint = function () { var s = $('lStore').value; $('lHint').textContent = s && sessOf(s) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : ''; };
-  $('lStore').onchange = hint; hint();
-  var go_ = function () {
-    var sid = $('lStore').value, pass = $('lPass').value;
-    if (!sid) return ($('lm').innerHTML = '<div class="msg bad">Выберите магазин.</div>');
-    if (!pass && sessOf(sid)) { useSid(sid); return go('today'); }
-    if (!pass) return ($('lm').innerHTML = '<div class="msg bad">Введите пароль.</div>');
-    $('lGo').disabled = true;
-    loginPost(sid, pass, function (r) {
-        $('lGo').disabled = false;
-        if (!r.ok) return ($('lm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
-        useSid(sid); SESS(r.sess);
-        $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
-          '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Табель · ' + esc(r.store) + '</div></div>';
-        setTimeout(function () { go('today'); }, 1200);
+  var msg = function (t) { $('lm').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
+  var hello = function (sid, r) {
+    useSid(sid); SESS(r.sess);
+    $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
+      '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Табель · ' + esc(r.store) + '</div></div>';
+    setTimeout(function () { go('today'); }, 1200);
+  };
+  // обычный вход: пароль магазина
+  var passForm = function (sid) {
+    $('lH').textContent = 'Вход'; $('lSub').textContent = 'Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.';
+    $('lBody').innerHTML = '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"><small class="help" id="lHint">' +
+      (sid && sessOf(sid) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : '') + '</small></label><button class="btn wide" id="lGo">Войти</button>';
+    var go_ = function () {
+      var pass = $('lPass').value;
+      if (!sid) return msg('Выберите магазин.');
+      if (!pass && sessOf(sid)) { useSid(sid); return go('today'); }
+      if (!pass) return msg('Введите пароль.');
+      $('lGo').disabled = true;
+      loginPost(sid, pass, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) return msg(r.error); hello(sid, r); });
+    };
+    $('lGo').onclick = go_;
+    $('lPass').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
+  };
+  // у магазина пароля ещё нет — «Придумайте пароль» (без него ничего не откроется)
+  var firstForm = function (sid) {
+    $('lH').textContent = 'Придумайте пароль'; $('lSub').textContent = 'У этого магазина пароля ещё нет. Придумайте его — дальше вход только по нему. Не короче 8 знаков.';
+    $('lBody').innerHTML = '<label class="f"><span>Пароль</span><input class="inp" id="lP1" type="password" autocomplete="new-password"></label>' +
+      '<label class="f"><span>Ещё раз</span><input class="inp" id="lP2" type="password" autocomplete="new-password"></label>' +
+      '<label class="chk" style="margin-bottom:14px"><input type="checkbox" id="lShow"> Показать пароль</label><button class="btn wide" id="lGo">Сохранить и войти</button>';
+    $('lShow').onchange = function () { $('lP1').type = $('lP2').type = this.checked ? 'text' : 'password'; };
+    var go_ = function () {
+      var a = $('lP1').value, b = $('lP2').value;
+      if (a.length < 8) return msg('Пароль — не короче 8 знаков.');
+      if (a !== b) return msg('Пароли не совпадают — введите одинаково два раза.');
+      $('lGo').disabled = true;
+      passFirstPost(sid, a, b, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) { msg(r.error); return /уже есть/.test(r.error || '') ? passForm(sid) : null; } hello(sid, r); });
+    };
+    $('lGo').onclick = go_;
+    $('lP2').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
+  };
+  var pick = function () {
+    var sid = $('lStore').value; msg('');
+    if (!sid) { $('lBody').innerHTML = ''; return; }
+    if (sessOf(sid)) return passForm(sid);                   // уже входили — пароль точно есть
+    $('lBody').innerHTML = '<div class="help" style="margin:4px 0 14px">Проверяю магазин…</div>';
+    infoPost(sid, function (r) {
+      if ($('lStore').value !== sid) return;
+      if (!r.ok) { passForm(sid); return msg(r.error); }
+      if (r.passOn) passForm(sid); else firstForm(sid);
+      var f = $('lPass') || $('lP1'); if (f) f.focus();
     });
   };
-  $('lGo').onclick = go_;
-  $('lPass').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
-  ($('lStore').value ? $('lPass') : $('lStore')).focus();
+  $('lStore').onchange = pick; pick();
+  if (!$('lStore').value) $('lStore').focus();
 }
-function logout() { SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {} login(); }
-function changeStore() { D = null; login(); }
+function infoPost(sid, cb) {
+  if (window.TB_FAKE_INFO) return TB_FAKE_INFO(sid, cb);
+  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'loginInfo' }) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function () { cb({ ok: false, error: 'Табель этого магазина не отвечает: ещё не подключён или нет связи. Попробуйте позже.' }); });
+}
+function passFirstPost(sid, a, b, cb) {
+  if (window.TB_FAKE_FIRST) return TB_FAKE_FIRST(sid, a, b, devName(), cb);
+  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'passFirst', p1: a, p2: b, dev: devName() }) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
+// с какого устройства: «Chrome, Android» — владельцу в записке о первом пароле
+function devName() {
+  var u = navigator.userAgent || '';
+  var b = TG && TG.platform && TG.platform !== 'unknown' ? 'Telegram' : /YaBrowser/.test(u) ? 'Яндекс Браузер' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'браузер';
+  var o = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : '';
+  if (/Android/.test(u)) { var m = /Android [\d.]+; ([^;)]+)/.exec(u); if (m && !/^K$/.test(m[1])) o += ' ' + m[1].trim(); }
+  return b + (o ? ', ' + o : '') + (matchMedia('(display-mode: standalone)').matches ? ', значок' : '');
+}
+function logout() {
+  SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {}
+  if (KEY) { KEY = ''; try { sessionStorage.removeItem('tbk'); } catch (e) {} }        // вход из Гулдана — забыть ключ этой вкладки
+  login();
+}
+function changeStore() {
+  if (!KEY) { D = null; return login(); }
+  // владелец из Гулдана: ключ годен для любого магазина — просто выбрать
+  sheet('<h3>Сменить магазин</h3><div class="list">' + TB_STORES.map(function (t) {
+    return '<div class="li" onclick="closeSheet();useSid(\'' + t.s + '\');go(\'today\')"><div class="av' + (t.s === SID ? '' : ' off') + '">' + esc(initials(t.name)) + '</div><div class="t"><b>' + esc(t.name) + '</b><small>' + (t.s === SID ? 'сейчас открыт' : 'открыть') + '</small></div></div>';
+  }).join('') + '</div><button class="btn ghost wide" style="margin-top:12px" onclick="closeSheet()">Отмена</button>');
+}
 
 /* ── память окошка: всё приходит одним запросом «all», вкладки открываются из памяти сразу, обновление — в фоне ── */
 var CACHE = {}, CT = {}, SEQ = 0, TTL = 60000, CK = 'tbc_' + SID, BOOTED = 0, LAST_ALL = 0;
@@ -531,7 +596,7 @@ function fail(r) { $('main').innerHTML = '<div class="msg bad">' + esc(r.error |
 function go(v, opt) {
   VIEW = v; opt = opt || {}; SEQ++;
   Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) {
-    var on = b.dataset.v === v || (v === 'emp' && b.dataset.v === 'people') || (b.dataset.v === 'more' && (v === 'adv' || v === 'set' || v === 'more'));
+    var on = b.dataset.v === v || (v === 'emp' && b.dataset.v === 'people') || (b.dataset.v === 'more' && (v === 'more' || (!b.closest('.side') && (v === 'adv' || v === 'set'))));
     b.classList.toggle('on', on);
   });
   if (!opt.keep) window.scrollTo(0, 0);
@@ -1097,16 +1162,20 @@ function setSave() {
 
 /* ── Ещё (телефон) ── */
 function drawMore() {
-  var link = location.origin + location.pathname + location.search + (KEY ? '#k=' + KEY : '');
+  var link = location.origin + location.pathname + (SID ? '?s=' + SID : '') + (KEY ? '#k=' + KEY : '');
+  var ic = function (i) { return '<div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#' + i + '"/></svg></div>'; };
   $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1><div class="list" style="margin-top:18px">' +
-    '<div class="li" onclick="go(\'adv\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-adv"/></svg></div><div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
-    '<div class="li" onclick="go(\'set\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-set"/></svg></div><div class="t"><b>Настройки</b><small>приход и уход, штрафы, выходные</small></div></div>' +
-    '<div class="li" onclick="copyLink()"><div class="av off">⧉</div><div class="t"><b>Ссылка для компьютера</b><small>откройте в браузере на компьютере; действует 7 дней</small></div></div></div>' +
-    (KEY ? '' : '<div class="row" style="margin-top:14px"><button class="btn line" onclick="changeStore()">Сменить магазин</button><button class="btn ghost" onclick="logout()">Выйти</button></div>') + '<input class="inp" id="lnk" value="' + esc(link) + '" readonly style="margin-top:14px;font-size:12px">';
+    '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
+    '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
+    '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
+    '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
+    '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
+    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : 'по ней спросит пароль магазина') + '</small>' +
+    '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
-// на компьютере «Ссылка для компьютера» — внизу меню
-(function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ссылка для компьютера'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f); f.style.marginTop = '8px'; } })();
+// на компьютере «Ещё» — внизу левого меню (на телефоне оно в нижнем ряду)
+(function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.dataset.v = 'more'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ещё'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f); f.style.marginTop = '8px'; } })();
 
 if (CACHE['init|[]'] && (KEY || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
 else go('today');
