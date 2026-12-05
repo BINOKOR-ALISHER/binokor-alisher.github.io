@@ -24,6 +24,11 @@ var KEY = (function () {
   if (m) { try { sessionStorage.setItem('tbk', m[1]); } catch (e) {} return m[1]; }
   try { return sessionStorage.getItem('tbk') || ''; } catch (e) { return ''; }
 })();
+// Магазины для входа по общей ссылке. Новый магазин — одной строкой: { name: 'НАЗВАНИЕ', s: 'адрес развёртывания AKfy…' }
+var TB_STORES = [
+  { name: 'B KAFEL', s: 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1' },
+  { name: 'BINOKOR M', s: 'AKfycbyrAfsAUdcnMPrIqeW98pd5xnh0k6AoeAumCIUlngrdB0778pOrESyakYAiHjPJiG4' }
+];
 var SID = (function () {
   var m = /[?&]s=(AKfy[\w-]{20,120})/.exec(location.search);
   try { if (m) localStorage.setItem('tbsid', m[1]); return m ? m[1] : localStorage.getItem('tbsid') || ''; } catch (e) { return m ? m[1] : ''; }
@@ -178,6 +183,17 @@ h2 { font-size: 20px; font-weight: 700; margin: 34px 0 14px; }
 .btn.sm { padding: 8px 14px; border-radius: 11px; font-size: 13px; }
 .btn.wide { width: 100%; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.addb { margin: 14px 0 4px; } .addb.c { justify-content: center; margin-top: 18px; }
+.empty.first { padding: 26px 22px; margin: 14px 0 18px; }
+.tp { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+.tp.ok { background: rgba(120,160,90,.18); color: #9BC27A; } .tp.w { background: rgba(212,175,90,.16); color: var(--g1); } .tp.bad { background: rgba(180,87,76,.2); color: #E0948A; }
+.tbox { border: 1px solid var(--line); }
+.btn.sm { padding: 6px 12px; font-size: 12px; }
+.phw { position: relative; width: 260px; height: 260px; margin: 12px auto 0; border-radius: 16px; overflow: hidden; touch-action: none; cursor: grab; }
+.phw canvas { display: block; }
+.pho { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 34% 44% at 50% 46%, transparent 98%, rgba(0,0,0,.45) 100%); }
+label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mut2); }
+.mut { color: var(--mut2); }
 .row.sp { justify-content: space-between; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
 .chip { border: 0; background: var(--card); color: var(--mut); border-radius: 20px; padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
@@ -306,7 +322,7 @@ function toast(t) { var x = document.createElement('div'); x.className = 'toast'
 function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop(); post({ fn: fn, args: args }, cb); }
 function post(body, cb) {
   if (window.TB_FAKE) return TB_FAKE(body.fn, body.args, cb);
-  if (!EXEC) return cb({ ok: false, error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
+  if (!EXEC) return KEY ? cb({ ok: false, error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' }) : login();
   var who = KEY ? { k: KEY } : SESS() ? { p: SESS() } : null;
   if (!who) return login();
   fetch(EXEC + '?api=tb', { method: 'POST', body: JSON.stringify(Object.assign({}, body, who)) })
@@ -315,39 +331,62 @@ function post(body, cb) {
     .catch(function (e) { cb({ ok: false, error: 'Нет связи с табелем: ' + (e && e.message || e) }); });
 }
 /* вход по паролю магазина (открыто не из Гулдана): сеанс — 30 дней, в этом браузере */
+function useSid(s) {                                   // переключиться на магазин s (свой адрес, свой вход, своя память)
+  if (s === SID && EXEC) return;
+  SID = s; EXEC = s ? 'https://script.google.com/macros/s/' + s + '/exec' : ''; CK = 'tbc_' + s;
+  try { if (s) localStorage.setItem('tbsid', s); else localStorage.removeItem('tbsid'); } catch (e) {}
+  D = null; CACHE = {}; CT = {}; BOOTED = 0; LAST_ALL = 0;
+  try { var x = JSON.parse(localStorage.getItem(CK) || 'null'); if (x && x.c) CACHE = x.c; } catch (e) {}
+}
+function sessOf(s) { try { return localStorage.getItem('tbp_' + s) || ''; } catch (e) { return ''; } }
+function storeName(s) { var x = TB_STORES.filter(function (t) { return t.s === s; })[0]; return x ? x.name : ''; }
+function loginPost(sid, pass, cb) {
+  if (window.TB_FAKE_LOGIN) return TB_FAKE_LOGIN(sid, pass, cb);
+  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'login', pass: pass }) })
+    .then(function (r) { return r.json(); }).then(cb)
+    .catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
 function SESS(v) { var k = 'tbp_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
 function login(why) {
-  if (!EXEC) return fail({ error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
+  if (KEY && !EXEC) return fail({ error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
   document.body.classList.add('out');
+  var L = TB_STORES.slice(); if (SID && !storeName(SID)) L.unshift({ name: 'этот магазин (по ссылке)', s: SID });
+  var cur = SID || (L.length === 1 ? L[0].s : '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('main').innerHTML = '<div style="max-width:420px;margin:6vh auto 0"><svg style="width:64px;height:64px;margin-bottom:18px"><use href="#znak"/></svg>' +
-    '<div class="eyebrow">Табель Бинокор</div><h1>Вход</h1><div class="sub">Пароль магазина. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
+    '<div class="eyebrow">Табель Бинокор</div><h1>Вход</h1><div class="sub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
     (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
-    '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"></label>' +
+    '<label class="f"><span>Магазин</span><select class="inp" id="lStore">' + (cur ? '' : '<option value="">— выберите магазин —</option>') +
+      L.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === cur ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"><small class="help" id="lHint"></small></label>' +
     '<button class="btn wide" id="lGo">Войти</button>' +
     (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
       '<br>Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.</div></div>') + '</div>';
+  var hint = function () { var s = $('lStore').value; $('lHint').textContent = s && sessOf(s) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : ''; };
+  $('lStore').onchange = hint; hint();
   var go_ = function () {
+    var sid = $('lStore').value, pass = $('lPass').value;
+    if (!sid) return ($('lm').innerHTML = '<div class="msg bad">Выберите магазин.</div>');
+    if (!pass && sessOf(sid)) { useSid(sid); return go('today'); }
+    if (!pass) return ($('lm').innerHTML = '<div class="msg bad">Введите пароль.</div>');
     $('lGo').disabled = true;
-    fetch(EXEC + '?api=tb', { method: 'POST', body: JSON.stringify({ fn: 'login', pass: $('lPass').value }) })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
+    loginPost(sid, pass, function (r) {
         $('lGo').disabled = false;
         if (!r.ok) return ($('lm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
-        SESS(r.sess);
+        useSid(sid); SESS(r.sess);
         $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
           '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Табель · ' + esc(r.store) + '</div></div>';
         setTimeout(function () { go('today'); }, 1200);
-      })
-      .catch(function (e) { $('lGo').disabled = false; $('lm').innerHTML = '<div class="msg bad">Нет связи: ' + esc(e && e.message || e) + '</div>'; });
+    });
   };
   $('lGo').onclick = go_;
   $('lPass').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
-  $('lPass').focus();
+  ($('lStore').value ? $('lPass') : $('lStore')).focus();
 }
-function logout() { SESS(''); CACHE = {}; CT = {}; try { localStorage.removeItem(CK); } catch (e) {} login(); }
+function logout() { SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {} login(); }
+function changeStore() { D = null; login(); }
 
 /* ── память окошка: всё приходит одним запросом «all», вкладки открываются из памяти сразу, обновление — в фоне ── */
 var CACHE = {}, CT = {}, SEQ = 0, TTL = 60000, CK = 'tbc_' + SID, BOOTED = 0, LAST_ALL = 0;
@@ -439,6 +478,7 @@ var PATCH = {
   },
   empSave: function (o) {
     var f = ['name', 'dolzh', 'oklad', 'tel1', 'tel2', 'term', 'tg', 'prihod', 'uhod', 'hire', 'dopusk', 'note'];
+    if (!o.id && o.via) { o = Object.assign({}, o, { term: String((D.term || {}).next || ''), termVia: o.via === 'term' ? 'через терминал' : 'через приложение', termSt: o.via === 'term' ? 'ждёт регистрации' : 'ждёт' }); f = f.concat(['termVia', 'termSt']); if (D.term) D.term.next++; }
     if (o.id) {
       D.emps.forEach(function (e) { if (e.id === o.id) f.forEach(function (k) { if (o[k] !== undefined) e[k] = k === 'oklad' ? +o[k] || 0 : o[k]; }); });
       D.cards.forEach(function (c) { if (c.id === o.id) { c.name = o.name; c.dolzh = o.dolzh; } });
@@ -448,7 +488,9 @@ var PATCH = {
       D.emps.push(n); D.cards.push({ id: n.id, name: o.name, dolzh: o.dolzh, st: 'новый', cls: '', in: '', out: '', late: 0, start: '', end: '' });
     }
   },
-  empFire: function (id) { D.emps.forEach(function (e) { if (e.id === id) e.status = 'уволен'; }); D.cards = D.cards.filter(function (c) { return c.id !== id; }); },
+  termSet: function (id, st) { D.emps.forEach(function (e) { if (e.id === id) e.termSt = st; }); },
+  termDone: function (row) { if (D.term) D.term.que = D.term.que.filter(function (q) { return q.row !== row; }); },
+  empFire: function (id) { D.emps.forEach(function (e) { if (e.id === id) { e.status = 'уволен'; if (e.term && e.termSt !== 'удалён') e.termSt = 'удалить из терминала'; } }); D.cards = D.cards.filter(function (c) { return c.id !== id; }); },
   empBack: function (id) { D.emps.forEach(function (e) { if (e.id === id) e.status = 'работает'; }); },
   setSave: function (m) { D.set.forEach(function (x) { if (m[x.k] !== undefined) x.v = m[x.k]; }); },
   ovrSave: function (id, m) { eachC('emp', function (r, a) { if (a[0] === id && r.ovr) r.ovr.forEach(function (x) { if (m[x.k] !== undefined) x.own = m[x.k]; }); }); }
@@ -524,11 +566,7 @@ function drawToday() {
   D.need.length && (h += '<div class="msg gold">Настройки ещё не заполнены: ' + esc(D.need.join(', ')) + '. <a href="#" onclick="go(\'set\');return false" style="color:inherit;font-weight:700">Открыть настройки →</a></div>');
   D.alerts.forEach(function (a) { h += '<div class="msg">⚑ ' + esc(a) + '</div>'; });
   D.adv && (h += '<div class="msg gold">Просьбы об авансе: ' + D.adv + ' — <a href="#" onclick="go(\'adv\');return false" style="color:inherit;font-weight:700">посмотреть</a></div>');
-  if (!c.length) {
-    h += '<div class="empty"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход, номер в терминале.</p>' +
-      '<button class="btn" onclick="empForm()">+ Добавить сотрудника</button></div>';
-    return ($('main').innerHTML = h);
-  }
+  if (!c.length) h += '<div class="empty first"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход.</p>' + addBtns(true) + '</div>';
   var byName = function (a, b) { return a.name < b.name ? -1 : 1; };
   var nm = function (id, name) { return '<button class="nmk" onclick="calOpen(\'' + id + '\')">' + esc(name) + '</button>'; };
   var row = function (l, r, cls) { return '<div class="br">' + l + '<span class="vv' + (cls ? ' ' + cls : '') + '">' + r + '</span></div>'; };
@@ -559,9 +597,9 @@ function sideCol() {
       (hr ? '<div class="r" style="height:' + hr + '%"></div>' : '') + (hg ? '<div class="g" style="height:' + hg + '%"></div>' : '') + '</div>';
   }).join('') + '</div><div class="wkl">' + W.map(function (w) { var p = w.d.split('-'); return '<span><b>' + DN[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + '</b>' + +p[2] + '</span>'; }).join('') + '</div>';
   var blk = function (t, body) { return '<div class="board"><div class="bh"><span>' + t + '</span></div>' + body + '</div>'; };
-  return blk('Лучшие месяца <small style="letter-spacing:0;text-transform:none;font-weight:600;color:var(--mut2)">· без опозданий</small>', best.length ? best.map(function (x) { return '<div class="br"><span><span class="star">★</span>' + nm(x.name) + '</span></div>'; }).join('') : '<div class="none">Пока нет</div>') +
+  return blk('Лучшие месяца <small style="letter-spacing:0;text-transform:none;font-weight:600;color:var(--mut2)">· без опозданий</small>', best.length ? best.map(function (x) { return '<div class="br"><span><span class="star">★</span>' + nm(x.name) + '</span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Пока нет' : 'Никого') + '</div>') +
     blk('Неделя', wk + '<div class="cleg" style="margin:0 0 10px"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:rgba(180,87,76,.55)"></i>опоздали, не было</span></div>') +
-    blk('Больше всего опозданий', worst.length ? worst.map(function (x) { return '<div class="br">' + nm(x.name) + '<span class="vv red">' + x.lateMin + ' мин<small>' + x.late + ' раз</small></span></div>'; }).join('') : '<div class="none">Опозданий нет</div>');
+    blk('Больше всего опозданий', worst.length ? worst.map(function (x) { return '<div class="br">' + nm(x.name) + '<span class="vv red">' + x.lateMin + ' мин<small>' + x.late + ' раз</small></span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Опозданий нет' : 'Никого') + '</div>');
 }
 
 /* ── календарь сотрудника за месяц (окно поверх; Назад — закрыть) ── */
@@ -628,17 +666,22 @@ function drawCal() {
 var PFILT = 'работает';
 function drawPeople() {
   var L = D.emps.filter(function (e) { return PFILT === 'все' || e.status === PFILT; });
-  var h = '<div class="row sp"><div><div class="eyebrow">' + esc(D.store) + '</div><h1>Сотрудники</h1></div><button class="btn" onclick="empForm()">+ Добавить</button></div>' +
+  var h = '<div class="row sp"><div><div class="eyebrow">' + esc(D.store) + '</div><h1>Сотрудники</h1></div></div>' + addBtns() +
     '<div class="chips" style="margin-top:16px">' + ['работает', 'уволен', 'все'].map(function (f) { return '<button class="chip' + (f === PFILT ? ' on' : '') + '" onclick="PFILT=\'' + f + '\';drawPeople()">' + { 'работает': 'Работают', 'уволен': 'Уволены', 'все': 'Все' }[f] + '</button>'; }).join('') + '</div>';
-  if (!D.emps.length) h += '<div class="empty"><svg><use href="#znak"/></svg><b>Пока никого</b><p>Добавьте первого сотрудника — имя как в ХОДИМЛАР.</p><button class="btn" onclick="empForm()">+ Добавить сотрудника</button></div>';
+  if (!D.emps.length) h += '<div class="empty"><svg><use href="#znak"/></svg><b>Пока никого</b><p>Добавьте первого сотрудника — имя как в ХОДИМЛАР.</p>' + addBtns(true) + '</div>';
   else if (!L.length) h += '<div class="msg">Здесь пусто.</div>';
   else h += '<div class="list">' + L.map(function (e) {
     return '<div class="li" onclick="go(\'emp\',{id:\'' + e.id + '\'})"><div class="av' + (e.status === 'уволен' ? ' off' : '') + '">' + esc(initials(e.name)) + '</div>' +
-      '<div class="t"><b>' + esc(e.name) + '</b><small>' + esc([e.dolzh, e.tel1, e.term ? '№ ' + e.term : ''].filter(Boolean).join(' · ') || '—') + '</small></div>' +
+      '<div class="t"><b>' + esc(e.name) + '</b><small>' + esc([e.dolzh, e.tel1, e.term ? '№ ' + e.term : ''].filter(Boolean).join(' · ') || '—') + (e.termSt ? ' ' + termPill(e.termSt) : '') + '</small></div>' +
       '<div class="r">' + (e.oklad ? money(e.oklad) : '—') + '<small>' + (e.status === 'уволен' ? 'уволен ' + ru(e.fire) : 'с ' + ru(e.hire)) + '</small></div></div>';
   }).join('') + '</div>';
   $('main').innerHTML = h;
 }
+function addBtns(center) {
+  return '<div class="row addb' + (center ? ' c' : '') + '"><button class="btn" onclick="empForm(\'\',\'term\')">+ Добавить через терминал</button>' +
+    '<button class="btn line" onclick="empForm(\'\',\'app\')">+ Добавить через приложение (с фото)</button></div>';
+}
+function termPill(st) { return '<span class="tp ' + (st === 'в терминале' ? 'ok' : /удал|ошибка/.test(st) ? 'bad' : 'w') + '">' + esc(st) + '</span>'; }
 function sheet(html) { $('sheet').innerHTML = '<div class="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet">' + html + '</div></div>'; }
 function closeSheet() { $('sheet').innerHTML = ''; }
 function fld(id, label, v, o) {
@@ -647,14 +690,27 @@ function fld(id, label, v, o) {
     (o.mode ? ' inputmode="' + o.mode + '"' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + (o.help ? '<small>' + esc(o.help) + '</small>' : '') + '</label>';
 }
 function val(id) { var x = $(id); return x ? x.value.trim() : ''; }
-function empForm(id) {
-  var e = id ? D.emps.filter(function (x) { return x.id === id; })[0] : { hire: D.today };
+function empForm(id, via) {
+  if (!id && !via) return sheet('<h3>Новый сотрудник</h3><div class="help" style="margin-bottom:14px">Как его записать в терминал?</div>' + addBtns());
+  PH = null; FVIA = id ? '' : via;
+  var e = id ? D.emps.filter(function (x) { return x.id === id; })[0] : { hire: D.today }, T = D.term || {};
+  var nx = T.next || 1;
+  var termBox = !id && via === 'term'
+    ? '<div class="set tbox"><div class="h">№ в терминале: <b class="gold">' + nx + '</b></div><div class="help">Номер даёт табель сам. На терминале: <b>Меню → Пользователи → Добавить → № ' + nx + ' → Лицо</b> (сотрудник смотрит в камеру). Статус — «ждёт регистрации»; станет «в терминале» с первой отметкой или кнопкой.</div></div>'
+    : !id && via === 'app' ? photoBox('Фото для терминала', 'Сотрудник — на Hik-Connect (облако терминала). Пока терминал не подключён, запись ждёт в «Очереди терминала» — отправится, когда подключим. № в терминале: ' + nx + '.')
+    : id && e.termSt ? '<div class="set tbox"><div class="h">Терминал: ' + termPill(e.termSt) + ' <small class="mut">' + esc(e.termVia) + '</small></div>' +
+        (e.termSt !== 'в терминале' && e.termSt !== 'удалён' ? '<div class="help">' + (e.termSt === 'удалить из терминала' ? 'Уволен — удалите его на терминале: Меню → Пользователи → № ' + esc(e.term) + ' → Удалить.' : 'На терминале: Меню → Пользователи → Добавить → № ' + esc(e.term) + ' → Лицо.') + '</div>' : '') +
+        '<div class="row" style="margin-top:8px">' + (e.termSt === 'удалить из терминала' ? '<button class="btn line" onclick="termSetGo(\'' + id + '\',\'удалён\')">Удалён на терминале</button>'
+          : e.termSt !== 'в терминале' && e.termSt !== 'удалён' ? '<button class="btn line" onclick="termSetGo(\'' + id + '\',\'в терминале\')">Отметить: в терминале</button>' : '') + '</div></div>' +
+        (e.termVia === 'через приложение' ? photoBox('Заменить фото', 'Новое фото уйдёт в очередь терминала.') : '')
+    : '';
   sheet('<h3>' + (id ? esc(e.name) : 'Новый сотрудник') + '</h3><div id="fm"></div>' +
     fld('fName', 'Имя — как в ХОДИМЛАР, буква в букву', e.name) + '<div class="f2">' + fld('fDolzh', 'Должность', e.dolzh) +
     fld('fOklad', 'Оклад, сум', e.oklad ? money(e.oklad) : '', { mode: 'numeric' }) + '</div>' +
     (id ? '<div id="okFromBox" class="hid">' + fld('fOkFrom', 'Новый оклад — с даты', D.today, { type: 'date', help: 'Месяц посчитается частями: до даты — старый оклад, с даты — новый.' }) + '</div>' : '') +
     '<div class="f2">' + fld('fTel1', 'Телефон 1', e.tel1, { mode: 'tel', ph: '+998 90 123 45 67' }) + fld('fTel2', 'Телефон 2', e.tel2, { mode: 'tel' }) + '</div>' +
-    '<div class="f2">' + fld('fTerm', '№ в терминале', e.term, { mode: 'numeric' }) + fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' }) + '</div>' +
+    (id ? '<div class="f2">' + fld('fTerm', '№ в терминале', e.term, { mode: 'numeric' }) + fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' }) + '</div>' : fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' })) +
+    termBox +
     '<div class="f2">' + fld('fHire', 'Дата приёма', e.hire, { type: 'date' }) + fld('fDop', 'Допуск, мин — только на приход (свой)', e.dopusk, { mode: 'numeric', ph: 'как в настройках' }) + '</div>' +
     pairsHtml('fPr', e.prihod, e.uhod, 'Приход и уход (свои)', 'Пусто — как в настройках. По кругу — пара на каждый день круга («+ день»); «-» — выходной.') +
     fld('fNote', 'Примечание', e.note) +
@@ -692,9 +748,62 @@ function empSave(id) {
   var pr = pairsVal('fPr');
   if (pr.err) return ($('fm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>');
   var o = { id: id, name: val('fName'), dolzh: val('fDolzh'), oklad: val('fOklad').replace(/\s/g, ''), okladFrom: val('fOkFrom'), tel1: val('fTel1'), tel2: val('fTel2'),
-    term: val('fTerm'), tg: val('fTg'), prihod: pr.p, uhod: pr.u, hire: val('fHire'), dopusk: val('fDop'), note: val('fNote') };
+    term: id ? val('fTerm') : '', tg: val('fTg'), prihod: pr.p, uhod: pr.u, hire: val('fHire'), dopusk: val('fDop'), note: val('fNote') };
   if (!o.name) return ($('fm').innerHTML = '<div class="msg bad">Впишите имя.</div>');
-  save('empSave', [o], { ok: function (r) { if (VIEW === 'emp' && r.id) EMP = r.id; else if (VIEW === 'today' && !id) go('people'); } });
+  if (FVIA) o.via = FVIA;
+  if (PH) o.photo = phOut();
+  if (FVIA === 'app' && !o.photo) return ($('fm').innerHTML = '<div class="msg bad">Нужно фото для терминала — «Камера» или «Файл».</div>');
+  if (o.photo && o.photo.length * 0.75 > 200 * 1024) return ($('fm').innerHTML = '<div class="msg bad">Фото больше 200 КБ — приблизьте лицо.</div>');
+  save('empSave', [o], { ok: function (r) { if (r.msg && r.term) toast(r.msg); if (VIEW === 'emp' && r.id) EMP = r.id; else if (VIEW === 'today' && !id) go('people'); } });
+}
+function termSetGo(id, st) { save('termSet', [id, st]); }
+/* ── фото для терминала: камера или файл → квадрат по лицу (двигать пальцем/мышью, приблизить) → JPEG ≤ 200 КБ ── */
+var PH = null, FVIA = '';
+function photoBox(title, help) {
+  return '<div class="set tbox"><div class="h">' + title + '</div><div class="help">' + help + ' Лицо прямо, без очков и шапки, светлый фон. Хранится на Диске владельца («Табель — фото»).</div>' +
+    '<div class="row" style="margin-top:8px"><label class="btn line">📷 Камера<input type="file" accept="image/*" capture="user" hidden onchange="phPick(this)"></label>' +
+    '<label class="btn line">Файл<input type="file" accept="image/jpeg,image/png,image/webp,image/*" hidden onchange="phPick(this)"></label></div><div id="phBox"></div></div>';
+}
+function phPick(inp) {
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () { var im = new Image(); im.onload = function () { phStart(im); }; im.src = rd.result; };
+  rd.readAsDataURL(f);
+}
+function phStart(im) {
+  var S = 260;
+  PH = { im: im, z: 1, x: 0, y: 0, S: S };
+  $('phBox').innerHTML = '<div class="phw"><canvas id="phC" width="' + S + '" height="' + S + '"></canvas><div class="pho"></div></div>' +
+    '<label class="f" style="margin-top:8px"><span>Приблизить</span><input type="range" id="phZ" min="1" max="4" step="0.05" value="1" style="width:100%"></label><div class="help" id="phK"></div>';
+  var c = $('phC'), drag = null;
+  var pt = function (e) { var t = e.touches ? e.touches[0] : e; return { x: t.clientX, y: t.clientY }; };
+  var down = function (e) { drag = pt(e); e.preventDefault(); };
+  var move = function (e) { if (!drag) return; var p = pt(e); PH.x += p.x - drag.x; PH.y += p.y - drag.y; drag = p; phDraw(); e.preventDefault(); };
+  var up = function () { drag = null; phDraw(true); };
+  c.addEventListener('mousedown', down); c.addEventListener('touchstart', down, { passive: false });
+  window.addEventListener('mousemove', move); c.addEventListener('touchmove', move, { passive: false });
+  window.addEventListener('mouseup', up); c.addEventListener('touchend', up);
+  $('phZ').oninput = function () { PH.z = +this.value; phDraw(); };
+  $('phZ').onchange = function () { phDraw(true); };
+  phDraw(true);
+}
+function phPaint(ctx, S) {                       // тот же кадр в любом размере
+  var im = PH.im, k = S / PH.S, base = Math.max(PH.S / im.width, PH.S / im.height) * PH.z;
+  var w = im.width * base, h = im.height * base;
+  PH.x = Math.min(Math.max(PH.x, PH.S - (PH.S + w) / 2), (w - PH.S) / 2); PH.y = Math.min(Math.max(PH.y, PH.S - (PH.S + h) / 2), (h - PH.S) / 2);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, S, S);
+  ctx.drawImage(im, ((PH.S - w) / 2 + PH.x) * k, ((PH.S - h) / 2 + PH.y) * k, w * k, h * k);
+}
+function phDraw(size) {
+  if (!PH || !$('phC')) return;
+  phPaint($('phC').getContext('2d'), PH.S);
+  if (size) { var o = phOut(); $('phK').textContent = 'Будет: 480×480, ' + Math.round(o.length * 0.75 / 1024) + ' КБ (можно до 200 КБ)'; }
+}
+function phOut() {
+  var c = document.createElement('canvas'); c.width = c.height = 480; phPaint(c.getContext('2d'), 480);
+  var q = 0.9, u = c.toDataURL('image/jpeg', q);
+  while (u.length * 0.75 > 190 * 1024 && q > 0.3) { q -= 0.1; u = c.toDataURL('image/jpeg', q); }
+  return u;
 }
 function empStatus(id, fn) {
   var e = D.emps.filter(function (x) { return x.id === id; })[0];
@@ -916,7 +1025,7 @@ function drawSet() {
   var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Настройки</h1><div class="sub">Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.</div><div id="sm"></div>';
   var grp = [['Учёт', ['kassa', 'schitat']], ['Приход и уход', ['prihod', 'grafikStart', 'dopusk', 'ranshe', 'obed']],
     ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafObed', 'shtrafOtp']],
-    ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']]];
+    ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']], ['Терминал', ['termModel', 'termSerial', 'hikAccount']]];
   var by = {}; D.set.forEach(function (x) { by[x.k] = x; });
   grp.forEach(function (g) {
     h += '<h2>' + g[0] + '</h2>';
@@ -935,8 +1044,45 @@ function drawSet() {
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
+  h += termSetHtml() + passHtml();
   h += '<div style="position:sticky;bottom:90px;margin-top:18px"><button class="btn wide" id="sSave" onclick="setSave()">Сохранить настройки</button></div>';
   $('main').innerHTML = h;
+}
+function termSetHtml() {
+  var T = D.term || { que: [] }, add = T.que.filter(function (q) { return q.act !== 'удалить'; }), del = T.que.filter(function (q) { return q.act === 'удалить'; });
+  var qli = function (q) { return '<div class="br"><span>' + esc(q.name) + ' <small class="mut">№ ' + esc(q.term || '—') + ' · ' + esc(q.act) + ' · ' + esc(q.at) + '</small><br><small class="mut">' + esc(q.msg) + '</small></span>' +
+    '<button class="btn line sm" onclick="save(\'termDone\',[' + q.row + '])">Сделано вручную</button></div>'; };
+  return '<div class="set"><div class="h">Добавить сотрудника</div><div class="help">«Через терминал» — любая модель: табель даёт следующий № (сейчас <b>' + (T.next || 1) + '</b>), лицо записываете на самом терминале. «Через приложение» — с фото, через облако Hik-Connect.</div>' + addBtns() + '</div>' +
+    '<div class="set"><div class="h">Облако Hik-Connect: ключи</div><div class="help">App Key и Secret хранятся в скрипте, в таблице их нет и назад они не показываются. Сейчас: <b>' + (T.keys ? 'вписаны' : 'не вписаны') + '</b>.</div>' +
+      '<div class="f2"><label class="f"><input class="inp" id="hkKey" placeholder="App Key" autocomplete="off"></label><label class="f"><input class="inp" id="hkSec" type="password" placeholder="Secret" autocomplete="off"></label></div>' +
+      '<div class="row"><button class="btn line" onclick="hikKeys()">Сохранить ключи</button><button class="btn line" onclick="hikCheck()">Проверить связь</button></div><div id="hkM"></div></div>' +
+    '<div class="set"><div class="h">Адрес для отметок с терминала</div><div class="help">Вписать в терминал: <b>Конфигурация → Сеть → Расширенные → HTTP Listening</b> (или «Тревоги/события → HTTP»). Повторы не дублируются. ' + (T.last ? 'Последняя отметка от терминала: ' + esc(T.last) + '.' : 'Отметок от терминала ещё не было.') + '</div>' +
+      (T.inUrl ? '<input class="inp" id="hkUrl" readonly value="' + esc(T.inUrl) + '" style="font-size:12px"><button class="btn line sm" style="margin-top:8px" onclick="var x=$(\'hkUrl\');x.select();try{navigator.clipboard.writeText(x.value)}catch(e){document.execCommand(\'copy\')}toast(\'Адрес скопирован\')">Скопировать адрес</button>' : '<div class="msg">Адрес появится после выпуска новой версии.</div>') + '</div>' +
+    '<div class="set"><div class="h">Время на терминале</div><div class="help">⏰ Проверьте: <b>Система → Время</b> — часовой пояс <b>(GMT+05:00) Ташкент / Asia/Tashkent</b>, синхронизация по NTP. Иначе опоздания посчитаются неверно.</div></div>' +
+    '<div class="set"><div class="h">Очередь терминала' + (add.length ? ' · ' + add.length : '') + '</div><div class="help">Отправится, когда подключим терминал. Сделали на терминале руками — «Сделано вручную».</div>' + (add.length ? add.map(qli).join('') : '<div class="none">Пусто</div>') + '</div>' +
+    '<div class="set"><div class="h">Удалить из терминала' + (del.length ? ' · ' + del.length : '') + '</div><div class="help">Уволенные. На терминале: Меню → Пользователи → № → Удалить.</div>' + (del.length ? del.map(qli).join('') : '<div class="none">Пусто</div>') + '</div>';
+}
+function hikKeys() { run('termKeys', val('hkKey'), val('hkSec'), function (r) { $('hkM').innerHTML = '<div class="msg' + (r.ok ? '' : ' bad') + '">' + esc(r.ok ? r.msg : r.error) + '</div>'; if (r.ok) { D.term.keys = !!val('hkKey'); $('hkKey').value = $('hkSec').value = ''; } }); }
+function hikCheck() { $('hkM').innerHTML = '<div class="msg">Проверяю…</div>'; run('termCheck', function (r) { $('hkM').innerHTML = '<div class="msg' + (r.ok ? '' : ' bad') + '">' + esc(r.ok ? r.msg : r.error) + '</div>'; }); }
+function passHtml() {
+  return '<h2 id="pw">Пароль магазина</h2><div class="set"><div class="h">' + (D.passOn ? 'Сменить пароль' : 'Поставить пароль') + '</div><div class="help">' +
+    (D.passOn ? 'Пароль поставлен. ' : 'Пароля пока нет — по общей ссылке в этот магазин не войти. ') + 'Не короче 8 знаков. После смены все прежние входы по паролю закроются (кроме вашего); владелец из Гулдана входит всегда, ему придёт сообщение.</div>' +
+    '<div id="pwM"></div><div class="f2"><label class="f"><span>Новый пароль</span><input class="inp" id="pw1" type="password" autocomplete="new-password"></label>' +
+    '<label class="f"><span>Ещё раз</span><input class="inp" id="pw2" type="password" autocomplete="new-password"></label></div>' +
+    '<label class="chk"><input type="checkbox" onchange="$(\'pw1\').type=$(\'pw2\').type=this.checked?\'text\':\'password\'"> Показать пароль</label>' +
+    '<button class="btn line" id="pwGo" style="margin-top:10px" onclick="passGo()">' + (D.passOn ? 'Сменить пароль' : 'Поставить пароль') + '</button></div>';
+}
+function passGo() {
+  var a = val('pw1'), b = val('pw2'), m = function (t, bad) { $('pwM').innerHTML = '<div class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</div>'; };
+  if (a.length < 8) return m('Не короче 8 знаков.', 1);
+  if (a !== b) return m('Пароли не совпадают — введите одинаково два раза.', 1);
+  $('pwGo').disabled = true;
+  run('passChange', a, b, function (r) {
+    if (!$('pwGo')) return; $('pwGo').disabled = false;
+    if (!r.ok) return m(r.error, 1);
+    if (r.sess && !KEY) SESS(r.sess);
+    D.passOn = true; $('pw1').value = $('pw2').value = ''; m(r.msg); toast(r.msg);
+  });
 }
 function setSave() {
   var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = el.value.trim(); });
@@ -956,7 +1102,7 @@ function drawMore() {
     '<div class="li" onclick="go(\'adv\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-adv"/></svg></div><div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
     '<div class="li" onclick="go(\'set\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-set"/></svg></div><div class="t"><b>Настройки</b><small>приход и уход, штрафы, выходные</small></div></div>' +
     '<div class="li" onclick="copyLink()"><div class="av off">⧉</div><div class="t"><b>Ссылка для компьютера</b><small>откройте в браузере на компьютере; действует 7 дней</small></div></div></div>' +
-    (KEY ? '' : '<button class="btn ghost wide" style="margin-top:14px" onclick="logout()">Выйти</button>') + '<input class="inp" id="lnk" value="' + esc(link) + '" readonly style="margin-top:14px;font-size:12px">';
+    (KEY ? '' : '<div class="row" style="margin-top:14px"><button class="btn line" onclick="changeStore()">Сменить магазин</button><button class="btn ghost" onclick="logout()">Выйти</button></div>') + '<input class="inp" id="lnk" value="' + esc(link) + '" readonly style="margin-top:14px;font-size:12px">';
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
 // на компьютере «Ссылка для компьютера» — внизу меню
