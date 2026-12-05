@@ -392,6 +392,30 @@ I18N.uz.re.unshift(
   [/^Лимит тарифа «(.+)» — (\d+) сотрудников\. Чтобы добавить ещё, смените тариф: «Ещё → Подписка»\.$/, function (a, n, k) { return '«' + TR(n) + '» tarifi cheklovi — ' + k + " ta xodim. Yana qo'shish uchun tarifni almashtiring: «Yana → Obuna»."; }],
   [/^«(.+)» — в тарифе (.+)\. Сменить тариф: «Ещё → Подписка»\.$/, function (a, f, t) { return '«' + TR(f) + '» — ' + t.replace('Бизнес', 'Biznes').replace('Про', 'Pro').replace('Старт', 'Start') + ' tarifida. Tarifni almashtirish: «Yana → Obuna».'; }]
 );
+// команда 3 (05.12.2026): сотрудники Vaqtida ↔ ХОДИМЛАР «Кассы»
+Object.assign(I18N.uz.exact, {
+  'Сверить с Кассой': 'Kassa bilan solishtirish', 'Сверить ещё раз': 'Yana solishtirish', 'Сверка с «Кассой»': '«Kassa» bilan solishtirish',
+  'Читаю ХОДИМЛАР «Кассы»…': "«Kassa»ning XODIMLAR varag'i o'qilmoqda…", 'Взять из ХОДИМЛАР': 'XODIMLARdan olish',
+  'Он уже есть в ХОДИМЛАР «Кассы»? Возьмите оттуда — оклад и телефон подтянутся. Нет — «Новый»: табель сам впишет его в ХОДИМЛАР.':
+    "U «Kassa»ning XODIMLAR varag'ida bormi? O'sha yerdan oling — maosh va telefon o'zi keladi. Yo'q bo'lsa — «Yangi»: tabel uni XODIMLARga o'zi yozadi.",
+  'Все из ХОДИМЛАР уже есть в табеле.': "XODIMLARdagilarning hammasi tabelda bor.", '+ Новый (впишу в ХОДИМЛАР)': "+ Yangi (XODIMLARga yozaman)",
+  'Добавить без «Кассы»': "«Kassa»siz qo'shish",
+  'Из ХОДИМЛАР «Кассы» — имя как в «Кассе», связь по имени.': "«Kassa» XODIMLARidan — ism «Kassa»dagidek, bog'lanish ism bo'yicha.",
+  'После сохранения табель впишет его в ХОДИМЛАР «Кассы»: имя, телефон, оклад.': "Saqlangandan keyin tabel uni «Kassa» XODIMLARiga yozadi: ism, telefon, maosh.",
+  'Нет в «Кассе» (в ХОДИМЛАР нет такого имени)': "«Kassa»da yo'q (XODIMLARda bunday ism yo'q)",
+  'впишите в ХОДИМЛАР или исправьте имя — буква в букву': "XODIMLARga yozing yoki ismni harfma-harf to'g'rilang",
+  'Все сотрудники есть в «Кассе».': "Barcha xodimlar «Kassa»da bor.", 'Есть в «Кассе», нет в табеле': "«Kassa»da bor, tabelda yo'q", 'Таких нет.': "Bunday yo'q.",
+  'нет в кассе': "kassada yo'q", 'с «Кассой» сходится': "«Kassa» bilan mos", '+ Через терминал': '+ Terminal orqali', '+ Через приложение (с фото)': '+ Ilova orqali (rasm bilan)',
+  'Из ХОДИМЛАР «Кассы». Как его записать в терминал?': "«Kassa» XODIMLARidan. Uni terminalga qanday yozamiz?"
+});
+I18N.uz.re.unshift(
+  [/^Сверено: (.+)\. Ничего не создаю сам — только показываю\.$/, "Solishtirildi: $1. O'zim hech narsa yaratmayman — faqat ko'rsataman."],
+  [/^нет в кассе: (\d+) · есть в кассе, нет в табеле: (\d+)$/, "kassada yo'q: $1 · kassada bor, tabelda yo'q: $2"],
+  [/^Свободных строк в ХОДИМЛАР: (\d+)$/, "XODIMLARda bo'sh qatorlar: $1"],
+  [/^В ХОДИМЛАР «Кассы» свободных строк: (\d+)\.$/, "«Kassa» XODIMLARida bo'sh qatorlar: $1."],
+  [/^(.+) · нажмите — «Взять»$/, "$1 · bosing — «Olish»"],
+  [/^В «Кассе» записан как «(.+)»\.$/, "«Kassa»da «$1» deb yozilgan."]
+);
 var TR_MON_RU_ = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
 function TR_MON(m) { var L = I18N[LANG] || I18N.uz; for (var i = 11; i >= 0; i--) if (m.indexOf(TR_MON_RU_[i]) === 0 && !(i === 4 && /^мар/.test(m))) return L.months[i]; return m; }
 // язык: ?lang= в адресе → выбор на этом устройстве → язык телефона/браузера (uz → O'zbekcha, иначе Русский)
@@ -1269,19 +1293,58 @@ var PFILT = 'работает';
 function drawPeople() {
   var L = D.emps.filter(function (e) { return PFILT === 'все' || e.status === PFILT; });
   var h = '<div class="row sp"><div><div class="eyebrow">' + esc(D.store) + '</div><h1>Сотрудники</h1></div></div>' + addBtns() +
+    (kasOn() ? '<div class="row" style="margin-top:10px;gap:8px;align-items:center"><button class="btn line sm" onclick="kasSver()">Сверить с Кассой</button>' +
+      ((D.kas.nokas || []).length || (D.kas.extra || []).length ? '<span class="pill" style="cursor:pointer" onclick="kasShow(D.kas)">нет в кассе: ' + (D.kas.nokas || []).length + ' · есть в кассе, нет в табеле: ' + (D.kas.extra || []).length + '</span>' : D.kas.at ? '<small class="mut">с «Кассой» сходится</small>' : '') + '</div>' : '') +
     '<div class="chips" style="margin-top:16px">' + ['работает', 'уволен', 'все'].map(function (f) { return '<button class="chip' + (f === PFILT ? ' on' : '') + '" onclick="PFILT=\'' + f + '\';drawPeople()">' + { 'работает': 'Работают', 'уволен': 'Уволены', 'все': 'Все' }[f] + '</button>'; }).join('') + '</div>';
   if (!D.emps.length) h += '<div class="empty"><svg><use href="#znak"/></svg><b>Пока никого</b><p>Добавьте первого сотрудника — имя как в ХОДИМЛАР.</p>' + addBtns(true) + '</div>';
   else if (!L.length) h += '<div class="msg">Здесь пусто.</div>';
   else h += '<div class="list">' + L.map(function (e) {
     return '<div class="li" onclick="go(\'emp\',{id:\'' + e.id + '\'})">' + avHtml(e, e.status === 'уволен' ? 'off' : '') +
-      '<div class="t"><b>' + esc(e.name) + '</b><small>' + esc([e.dolzh, e.tel1, e.term ? '№ ' + e.term : ''].filter(Boolean).join(' · ') || '—') + (e.termSt ? ' ' + termPill(e.termSt) : '') + '</small></div>' +
+      '<div class="t"><b>' + esc(e.name) + '</b><small>' + esc([e.dolzh, e.tel1, e.term ? '№ ' + e.term : ''].filter(Boolean).join(' · ') || '—') + (e.termSt ? ' ' + termPill(e.termSt) : '') + (kasOn() && e.kasSt === 'нет в кассе' ? ' <span class="tp bad">нет в кассе</span>' : '') + '</small></div>' +
       '<div class="r">' + (e.oklad ? money(e.oklad) : '—') + '<small>' + (e.status === 'уволен' ? 'уволен ' + ru(e.fire) : 'с ' + ru(e.hire)) + '</small></div></div>';
   }).join('') + '</div>';
   $('main').innerHTML = h; avLoad();
 }
 function addBtns(center) {
-  return '<div class="row addb' + (center ? ' c' : '') + '"><button class="btn" onclick="empForm(\'\',\'term\')">+ Добавить через терминал</button>' +
-    '<button class="btn line" onclick="empForm(\'\',\'app\')">+ Добавить через приложение (с фото)</button></div>';
+  return '<div class="row addb' + (center ? ' c' : '') + '"><button class="btn" onclick="addGo(\'term\')">+ Добавить через терминал</button>' +
+    '<button class="btn line" onclick="addGo(\'app\')">+ Добавить через приложение (с фото)</button></div>';
+}
+/* ── «Касса» (команда 3): сотрудник «Взять из ХОДИМЛАР» или «Новый» — табель сам впишет его в ХОДИМЛАР своей «Кассы» ── */
+var FKAS = null, KASL = [], KASX = [];
+function kasOn() { return !!(D && D.kas); }
+function addGo(via) {
+  FKAS = null;
+  if (!kasOn()) return empForm('', via);
+  sheet('<h3>Новый сотрудник</h3><div class="help">Читаю ХОДИМЛАР «Кассы»…</div>');
+  post({ fn: 'kasList', args: [] }, function (r) {
+    if (!r.ok) return sheet('<h3>Новый сотрудник</h3><div class="msg bad">' + esc(r.error || 'Ошибка') + '</div><div class="row" style="margin-top:12px"><button class="btn" onclick="empForm(\'\',\'' + via + '\')">Добавить без «Кассы»</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+    KASL = r.list || [];
+    sheet('<h3>Новый сотрудник</h3><div class="help" style="margin-bottom:12px">Он уже есть в ХОДИМЛАР «Кассы»? Возьмите оттуда — оклад и телефон подтянутся. Нет — «Новый»: табель сам впишет его в ХОДИМЛАР.</div>' +
+      (KASL.length ? '<div class="eyebrow">Взять из ХОДИМЛАР</div><div class="list">' + KASL.map(function (x, i) {
+        return '<div class="li" onclick="kasTake(' + i + ',\'' + via + '\')"><div class="t"><b>' + esc(x.name) + '</b><small>' + esc(x.tel || '—') + '</small></div><div class="r">' + (x.okl ? money(x.okl) : '—') + '</div></div>';
+      }).join('') + '</div>' : '<div class="msg">Все из ХОДИМЛАР уже есть в табеле.</div>') +
+      (r.free < 10 ? '<div class="msg bad" style="margin-top:10px">В ХОДИМЛАР «Кассы» свободных строк: ' + r.free + '.</div>' : '') +
+      '<div class="row" style="margin-top:14px"><button class="btn" onclick="kasNew(\'' + via + '\')">+ Новый (впишу в ХОДИМЛАР)</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+  });
+}
+function kasTake(i, via) { var x = KASL[i]; FKAS = { src: 'hod', name: x.name, okl: x.okl, tel: x.tel }; empForm('', via); }
+function kasNew(via) { FKAS = { src: 'new' }; empForm('', via); }
+// из сверки: «есть в кассе, нет в табеле» → «Взять» (сначала — как записать в терминал)
+function kasTakeX(i) {
+  var x = KASX[i]; KASL = [x];
+  sheet('<h3>' + esc(x.name) + '</h3><div class="help" style="margin-bottom:14px">Из ХОДИМЛАР «Кассы». Как его записать в терминал?</div>' +
+    '<div class="row addb"><button class="btn" onclick="kasTake(0,\'term\')">+ Через терминал</button><button class="btn line" onclick="kasTake(0,\'app\')">+ Через приложение (с фото)</button></div>');
+}
+function kasSver() { save('kasSverka', [], { ok: function (r) { kasShow(r); } }); }
+function kasShow(k) {
+  k = k || {}; KASX = k.extra || [];
+  sheet('<h3>Сверка с «Кассой»</h3>' + (k.at ? '<div class="help">Сверено: ' + esc(k.at) + '. Ничего не создаю сам — только показываю.</div>' : '') +
+    '<div class="eyebrow" style="margin-top:12px">Нет в «Кассе» (в ХОДИМЛАР нет такого имени)</div>' +
+    ((k.nokas || []).length ? '<div class="list">' + k.nokas.map(function (n) { return '<div class="li"><div class="t"><b>' + esc(n) + '</b><small>впишите в ХОДИМЛАР или исправьте имя — буква в букву</small></div></div>'; }).join('') + '</div>' : '<div class="msg">Все сотрудники есть в «Кассе».</div>') +
+    '<div class="eyebrow" style="margin-top:12px">Есть в «Кассе», нет в табеле</div>' +
+    (KASX.length ? '<div class="list">' + KASX.map(function (x, i) { return '<div class="li" onclick="kasTakeX(' + i + ')"><div class="t"><b>' + esc(x.name) + '</b><small>' + esc(x.tel || '—') + ' · нажмите — «Взять»</small></div><div class="r">' + (x.okl ? money(x.okl) : '—') + '</div></div>'; }).join('') + '</div>' : '<div class="msg">Таких нет.</div>') +
+    (k.free != null ? '<div class="help" style="margin-top:10px">Свободных строк в ХОДИМЛАР: ' + k.free + '</div>' : '') +
+    '<div class="row" style="margin-top:14px"><button class="btn" onclick="kasSver()">Сверить ещё раз</button><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>');
 }
 function termPill(st) { return '<span class="tp ' + (st === 'в терминале' ? 'ok' : /удал|ошибка/.test(st) ? 'bad' : 'w') + '">' + esc(st) + '</span>'; }
 function sheet(html) { $('sheet').innerHTML = '<div class="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet">' + html + '</div></div>'; }
@@ -1324,8 +1387,11 @@ document.addEventListener('focusout', function (e) {
 });
 function empForm(id, via) {
   if (!id && !via) return sheet('<h3>Новый сотрудник</h3><div class="help" style="margin-bottom:14px">Как его записать в терминал?</div>' + addBtns());
-  PH = null; FVIA = id ? '' : via;
+  PH = null; FVIA = id ? '' : via; if (id) FKAS = null;
   var e = id ? D.emps.filter(function (x) { return x.id === id; })[0] : { hire: D.today }, T = D.term || {};
+  if (!id && FKAS && FKAS.src === 'hod') { e.name = FKAS.name; e.oklad = FKAS.okl; e.tel1 = FKAS.tel; }
+  var kasNote = !id && FKAS ? '<div class="msg" style="margin-bottom:10px">' + (FKAS.src === 'hod' ? 'Из ХОДИМЛАР «Кассы» — имя как в «Кассе», связь по имени.' : 'После сохранения табель впишет его в ХОДИМЛАР «Кассы»: имя, телефон, оклад.') + '</div>'
+    : id && kasOn() && e.kname ? '<div class="help" style="margin-bottom:10px">В «Кассе» записан как «' + esc(e.kname) + '».</div>' : '';
   var nx = T.next || 1;
   var termBox = !id && via === 'term'
     ? '<div class="set tbox"><div class="h">№ в терминале: <b class="gold">' + nx + '</b></div><div class="help">Номер даёт табель сам. На терминале: <b>Меню → Пользователи → Добавить → № ' + nx + ' → Лицо</b> (сотрудник смотрит в камеру). Статус — «ждёт регистрации»; станет «в терминале» с первой отметкой или кнопкой.</div></div>'
@@ -1336,7 +1402,7 @@ function empForm(id, via) {
           : e.termSt !== 'в терминале' && e.termSt !== 'удалён' ? '<button class="btn line" onclick="termSetGo(\'' + id + '\',\'в терминале\')">Отметить: в терминале</button>' : '') + '</div></div>' +
         (e.termVia === 'через приложение' ? photoBox('Заменить фото', 'Новое фото уйдёт в очередь терминала.') : '')
     : '';
-  sheet('<h3>' + (id ? esc(e.name) : 'Новый сотрудник') + '</h3><div id="fm"></div>' +
+  sheet('<h3>' + (id ? esc(e.name) : 'Новый сотрудник') + '</h3><div id="fm"></div>' + kasNote +
     fld('fName', 'Имя — как в ХОДИМЛАР, буква в букву', e.name) + '<div class="f2">' + fld('fDolzh', 'Должность', e.dolzh) +
     fld('fOklad', 'Оклад, сум', e.oklad ? money(e.oklad) : '', { mode: 'numeric', cls: 'mn' }) + '</div>' +
     (id ? '<div id="okFromBox" class="hid">' + fld('fOkFrom', 'Новый оклад — с даты', D.today, { type: 'date', help: 'Месяц посчитается частями: до даты — старый оклад, с даты — новый.' }) + '</div>' : '') +
@@ -1351,6 +1417,7 @@ function empForm(id, via) {
     '<div class="row" style="margin-top:6px"><button class="btn" id="fSave" onclick="empSave(\'' + (id || '') + '\')">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
     (id ? (e.status === 'уволен' ? '<button class="btn line" style="margin-left:auto" onclick="empStatus(\'' + id + '\',\'empBack\')">Вернуть на работу</button>'
       : '<button class="btn red" style="margin-left:auto" onclick="empStatus(\'' + id + '\',\'empFire\')">Уволить</button>') : '') + '</div>');
+  if (!id && FKAS && FKAS.src === 'hod') { $('fName').readOnly = true; $('fName').style.opacity = '.7'; }
   if (id) $('fOklad').addEventListener('input', function () { $('okFromBox').classList.toggle('hid', Number(val('fOklad').replace(/\D/g, '')) === Number(e.oklad)); });
 }
 // пары «Приход — Уход» по дням круга
@@ -1385,10 +1452,18 @@ function empSave(id) {
     term: id ? val('fTerm') : '', tg: val('fTg'), prihod: pr.p, uhod: pr.u, hire: val('fHire'), dopusk: val('fDop'), note: val('fNote') };
   if (!o.name) return ($('fm').innerHTML = '<div class="msg bad">Впишите имя.</div>');
   if (FVIA) o.via = FVIA;
+  if (!id && FKAS) { o.kas = FKAS.src; if (FKAS.src === 'hod') o.kasName = FKAS.name; }
+  if (id && kasOn()) {
+    var ke = D.emps.filter(function (x) { return x.id === id; })[0];
+    if (ke && ke.kasSt !== 'нет в кассе' && ke.kasSt !== 'уволен') {
+      if (o.name !== ke.name) o.kasRen = confirm('Переименовать и в «Кассе» (ХОДИМЛАР)?\n«' + (ke.kname || ke.name) + '» → «' + o.name + '»\n\n«Отмена» — в «Кассе» останется прежнее имя, связь сохранится.');
+      if (o.oklad !== '' && Number(o.oklad) !== Number(ke.oklad)) o.kasOkl = confirm('Новый оклад ' + money(o.oklad) + ' записать и в «Кассу» (ХОДИМЛАР)?\n\n«Отмена» — только в Vaqtida.');
+    }
+  }
   if (PH) o.photo = phOut();
   if (FVIA === 'app' && !o.photo) return ($('fm').innerHTML = '<div class="msg bad">Нужно фото для терминала — «Камера» или «Файл».</div>');
   if (o.photo && o.photo.length * 0.75 > 200 * 1024) return ($('fm').innerHTML = '<div class="msg bad">Фото больше 200 КБ — приблизьте лицо.</div>');
-  save('empSave', [o], { ok: function (r) { if (r.msg && r.term) toast(r.msg); if (VIEW === 'emp' && r.id) EMP = r.id; else if (VIEW === 'today' && !id) go('people'); } });
+  save('empSave', [o], { ok: function (r) { FKAS = null; if (r.kas) toast('«Касса»: ' + r.kas); else if (r.msg && r.term) toast(r.msg); if (VIEW === 'emp' && r.id) EMP = r.id; else if (VIEW === 'today' && !id) go('people'); } });
 }
 function termSetGo(id, st) { save('termSet', [id, st]); }
 /* ── фото для терминала: камера или файл → квадрат по лицу (двигать пальцем/мышью, приблизить) → JPEG ≤ 200 КБ ── */
