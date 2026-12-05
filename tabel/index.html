@@ -43,6 +43,7 @@ html, body { margin: 0; background: var(--bg); color: var(--tx); font: 500 15px/
 body { overflow-x: hidden; }
 button, input, select, textarea { font: inherit; color: inherit; }
 .hid { display: none !important; }
+.pairs { counter-reset: dn; } .pairs .pn::before { counter-increment: dn; content: 'день ' counter(dn); } .pairs .inp { flex: 1; }
 body.out .tabs, body.out .side, body.out .top .store { display: none !important; } body.out .main { margin-left: 0; }
 .gold { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -123,9 +124,9 @@ h2 { font-size: 20px; font-weight: 700; margin: 34px 0 14px; }
 .chip.on { background: var(--gold); color: #17140E; }
 
 /* поля */
-label.f { display: block; margin: 0 0 14px; }
-label.f > span { display: block; font-size: 12px; color: var(--mut); margin-bottom: 6px; font-weight: 600; }
-label.f > small { display: block; font-size: 11.5px; color: var(--mut2); margin-top: 5px; }
+label.f, div.f { display: block; margin: 0 0 14px; }
+label.f > span, div.f > span { display: block; font-size: 12px; color: var(--mut); margin-bottom: 6px; font-weight: 600; }
+label.f > small, div.f > small { display: block; font-size: 11.5px; color: var(--mut2); margin-top: 5px; }
 .inp { width: 100%; background: var(--card2); border: 0; border-radius: 12px; padding: 12px 14px; outline: none; box-shadow: inset 0 0 0 1px transparent; -webkit-appearance: none; appearance: none; min-height: 46px; }
 .inp:disabled { opacity: .55; }
 .inp:focus { box-shadow: inset 0 0 0 1px var(--g2); }
@@ -327,7 +328,7 @@ function drawToday() {
   D.alerts.forEach(function (a) { h += '<div class="msg">⚑ ' + esc(a) + '</div>'; });
   D.adv && (h += '<div class="msg gold">Просьбы об авансе: ' + D.adv + ' — <a href="#" onclick="go(\'adv\');return false" style="color:inherit;font-weight:700">посмотреть</a></div>');
   if (!c.length) {
-    h += '<div class="empty"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, график и номер в терминале.</p>' +
+    h += '<div class="empty"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход, номер в терминале.</p>' +
       '<button class="btn" onclick="empForm()">+ Добавить сотрудника</button></div>';
     return ($('main').innerHTML = h);
   }
@@ -338,7 +339,7 @@ function drawToday() {
     var tm = x.in ? esc(x.in) + (x.out ? '<small>— ' + esc(x.out) + '</small>' : '') : (x.cls === 'abs' ? '—' : '');
     var pl = x.cls === 'late' ? 'опоздал ' + x.late + ' мин' : x.st || 'нет графика';
     return '<div class="card ' + x.cls + '" onclick="go(\'emp\',{id:\'' + x.id + '\'})">' +
-      '<div class="nm">' + esc(x.name) + '</div><div class="ds">' + esc(x.dolzh || ' ') + (x.start ? ' · с ' + esc(x.start) : '') + '</div>' +
+      '<div class="nm">' + esc(x.name) + '</div><div class="ds">' + esc(x.dolzh || ' ') + (x.start ? ' · ' + esc(x.start) + (x.end ? '–' + esc(x.end) : '') : '') + (x.otp ? ' · отпущен на ' + esc(x.otp) : '') + '</div>' +
       '<div class="bt"><div class="tm">' + (tm || '—') + '</div><span class="pill ' + x.cls + '">' + esc(pl) + '</span></div></div>';
   }).join('') + '</div>';
   $('main').innerHTML = h;
@@ -375,17 +376,44 @@ function empForm(id) {
     (id ? '<div id="okFromBox" class="hid">' + fld('fOkFrom', 'Новый оклад — с даты', D.today, { type: 'date', help: 'Месяц посчитается частями: до даты — старый оклад, с даты — новый.' }) + '</div>' : '') +
     '<div class="f2">' + fld('fTel1', 'Телефон 1', e.tel1, { mode: 'tel', ph: '+998 90 123 45 67' }) + fld('fTel2', 'Телефон 2', e.tel2, { mode: 'tel' }) + '</div>' +
     '<div class="f2">' + fld('fTerm', '№ в терминале', e.term, { mode: 'numeric' }) + fld('fTg', 'Telegram ID', e.tg, { mode: 'numeric' }) + '</div>' +
-    '<div class="f2">' + fld('fGraf', 'График (свой)', e.grafik, { ph: 'как в настройках', help: '«9» или «8,9,9»; «-» — выходной' }) + fld('fHire', 'Дата приёма', e.hire, { type: 'date' }) + '</div>' +
-    '<div class="f2">' + fld('fNorma', 'Норма часов (своя)', e.norma, { mode: 'decimal', ph: 'как в настройках' }) + fld('fDop', 'Допуск, мин (свой)', e.dopusk, { mode: 'numeric', ph: 'как в настройках' }) + '</div>' +
+    '<div class="f2">' + fld('fHire', 'Дата приёма', e.hire, { type: 'date' }) + fld('fDop', 'Допуск, мин — только на приход (свой)', e.dopusk, { mode: 'numeric', ph: 'как в настройках' }) + '</div>' +
+    pairsHtml('fPr', e.prihod, e.uhod, 'Приход и уход (свои)', 'Пусто — как в настройках. По кругу — пара на каждый день круга («+ день»); «-» — выходной.') +
     fld('fNote', 'Примечание', e.note) +
     '<div class="row" style="margin-top:6px"><button class="btn" id="fSave" onclick="empSave(\'' + (id || '') + '\')">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
     (id ? (e.status === 'уволен' ? '<button class="btn line" style="margin-left:auto" onclick="empStatus(\'' + id + '\',\'empBack\')">Вернуть на работу</button>'
       : '<button class="btn red" style="margin-left:auto" onclick="empStatus(\'' + id + '\',\'empFire\')">Уволить</button>') : '') + '</div>');
   if (id) $('fOklad').addEventListener('input', function () { $('okFromBox').classList.toggle('hid', Number(val('fOklad').replace(/\D/g, '')) === Number(e.oklad)); });
 }
+// пары «Приход — Уход» по дням круга
+function pairsHtml(id, p, u, label, help) {
+  var P = String(p || '').split(/[,;]/).map(function (x) { return x.trim(); }), U = String(u || '').split(/[,;]/).map(function (x) { return x.trim(); });
+  var n = Math.max(P.length, U.length), rows = '';
+  for (var i = 0; i < n; i++) rows += pairRow(P[i] || '', U[i] || '');
+  return '<div class="f"><span>' + esc(label) + '</span><div id="' + id + '" class="pairs">' + rows + '</div>' +
+    '<button type="button" class="btn ghost sm" style="margin-top:6px" onclick="document.getElementById(\'' + id + '\').insertAdjacentHTML(\'beforeend\', pairRow(\'\',\'\'))">+ день</button>' +
+    (help ? '<small>' + esc(help) + '</small>' : '') + '</div>';
+}
+function pairRow(p, u) {
+  return '<div class="row pr" style="gap:8px;margin-bottom:6px;flex-wrap:nowrap"><span class="pn" style="color:var(--mut);font-size:12px;min-width:44px"></span>' +
+    '<input class="inp pp" value="' + esc(p) + '" placeholder="приход 8:00" style="min-width:0"><span style="color:var(--mut)">—</span>' +
+    '<input class="inp pu" value="' + esc(u) + '" placeholder="уход 18:00" style="min-width:0">' +
+    '<button type="button" class="btn ghost sm" title="убрать день" onclick="this.parentNode.remove()">×</button></div>';
+}
+function pairsVal(id) {
+  var P = [], U = [], err = '';
+  Array.prototype.forEach.call($(id).querySelectorAll('.pr'), function (r) {
+    var p = r.querySelector('.pp').value.trim(), u = r.querySelector('.pu').value.trim();
+    if (!p && !u) return;
+    if (!p || !u) err = 'У каждого дня круга нужны и «Приход», и «Уход» (выходной — «-» в обоих).';
+    P.push(p); U.push(u);
+  });
+  return { p: P.join(', '), u: U.join(', '), err: err };
+}
 function empSave(id) {
+  var pr = pairsVal('fPr');
+  if (pr.err) return ($('fm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>');
   var o = { id: id, name: val('fName'), dolzh: val('fDolzh'), oklad: val('fOklad').replace(/\s/g, ''), okladFrom: val('fOkFrom'), tel1: val('fTel1'), tel2: val('fTel2'),
-    term: val('fTerm'), tg: val('fTg'), grafik: val('fGraf'), hire: val('fHire'), norma: val('fNorma'), dopusk: val('fDop'), note: val('fNote') };
+    term: val('fTerm'), tg: val('fTg'), prihod: pr.p, uhod: pr.u, hire: val('fHire'), dopusk: val('fDop'), note: val('fNote') };
   $('fSave').disabled = true;
   run('empSave', o, function (r) {
     $('fSave').disabled = false;
@@ -424,7 +452,12 @@ function drawEmp() {
     r.months.forEach(function (m) { Object.keys(sum).forEach(function (k) { sum[k] += m[k] || 0; }); });
     var h = '<div class="row sp"><div><div class="eyebrow">' + esc(E.dolzh || 'сотрудник') + (E.status === 'уволен' ? ' · уволен ' + ru(E.fire) : '') + '</div><h1>' + esc(E.name) + '</h1>' +
       '<div class="sub">' + esc([E.tel1, E.tel2, E.term ? '№ в терминале ' + E.term : ''].filter(Boolean).join(' · ') || 'контакты не указаны') + '</div></div>' +
-      '<div class="row"><button class="btn ghost sm" onclick="empForm(\'' + E.id + '\')">Изменить</button><button class="btn line sm" onclick="premForm(\'' + E.id + '\')">Премия</button><button class="btn line sm" onclick="advForm(\'' + E.id + '\')">Аванс</button></div></div>';
+      '<div class="row"><button class="btn ghost sm" onclick="empForm(\'' + E.id + '\')">Изменить</button>' + (E.status !== 'уволен' ? '<button class="btn line sm" onclick="otpForm(\'' + E.id + '\')">Отпустил</button>' : '') +
+      '<button class="btn line sm" onclick="premForm(\'' + E.id + '\')">Премия</button><button class="btn line sm" onclick="advForm(\'' + E.id + '\')">Аванс</button></div></div>';
+    var pl = r.plan || {}, pp = String(pl.prihod || '').split(/,\s*/), uu = String(pl.uhod || '').split(/,\s*/);
+    h += pl.bad ? '<div class="msg bad">⚑ ' + esc(pl.bad) + ' — график не считается, пока не исправите («Изменить»).</div>'
+      : '<div class="sub" style="margin:12px 0 14px">' + (pl.prihod || pl.uhod ? 'Приход — уход: ' + esc(pp.map(function (p, i) { return p + (uu[i] ? '–' + uu[i] : ''); }).join(', ')) : 'Приход и уход не заданы') +
+        ' · допуск ' + (pl.dopusk || 0) + ' мин (только на приход)' + (pl.obed ? ' · обед ' + pl.obed + ' мин' : '') + (pl.ranshe ? '' : ' · раньше пришёл — раньше не уходит') + '</div>';
     h += '<div class="chips">' + [['m0', 'Этот месяц'], ['m1', 'Прошлый'], ['y', 'С начала года'], ['c', 'Даты…']].map(function (x) { return '<button class="chip' + (PER === x[0] ? ' on' : '') + '" onclick="PER=\'' + x[0] + '\';drawEmp()">' + x[1] + '</button>'; }).join('') + '</div>';
     if (PER === 'c') h += '<div class="row" style="margin:-6px 0 18px"><input class="inp" type="date" id="pFrom" value="' + r.from + '" style="max-width:180px"><span style="color:var(--mut)">—</span><input class="inp" type="date" id="pTo" value="' + r.to + '" style="max-width:180px"><button class="btn sm" onclick="drawEmp()">Показать</button></div>';
     h += '<div class="stats">' +
@@ -443,14 +476,23 @@ function drawEmp() {
       '<tr class="tot"><td>С начала года</td><td class="n">' + money(r.year.oklad) + '</td><td class="n">' + r.year.late + '</td><td class="n">' + r.year.abs + '</td><td class="n">' + money(r.year.shtrafy) + '</td><td class="n">' + money(r.year.vychet) + '</td><td class="n">' + money(r.year.premii) + '</td><td class="n">' + money(r.year.polozheno) + '</td><td class="n">' + money(r.year.vydano) + '</td><td class="n gold">' + money(r.year.ostatok) + '</td></tr></table></div>';
     // дни
     var dd = r.days.filter(function (d) { return d.st; });
-    h += '<h2>По дням</h2><div class="scroll"><table class="tbl"><tr><th>Дата</th><th>График</th><th>Пришёл</th><th>Ушёл</th><th class="n">Часы</th><th>Статус</th><th class="n">Штраф</th><th>Примечание</th></tr>' +
-      dd.slice().reverse().map(function (d) { return '<tr><td>' + ru(d.d).slice(0, 5) + '</td><td>' + esc(d.start) + '</td><td' + (d.late ? ' class="red"' : '') + '>' + esc(d.in) + (d.late ? ' <small>+' + d.late + '</small>' : '') + '</td><td' + (d.early ? ' class="red"' : '') + '>' + esc(d.out) + '</td><td class="n">' + esc(d.work) + '</td><td><span class="pill ' + d.cls + '">' + esc(d.st) + '</span></td><td class="n">' + (d.fine ? money(d.fine) : '') + '</td><td style="color:var(--mut)">' + esc(d.note) + '</td></tr>'; }).join('') + '</table></div>';
+    h += '<h2>По дням</h2><div class="scroll"><table class="tbl"><tr><th>Дата</th><th>Приход–уход</th><th>Пришёл</th><th>Ушёл</th><th class="n">Часы</th><th class="n">Обед</th><th>Отпросился</th><th>Статус</th><th class="n">Штраф</th><th>Примечание</th></tr>' +
+      dd.slice().reverse().map(function (d) {
+        return '<tr><td>' + ru(d.d).slice(0, 5) + '</td><td>' + esc(d.start === 'вых' ? 'выходной' : d.start + (d.end ? '–' + d.end : '')) + '</td>' +
+          '<td' + (d.late ? ' class="red"' : '') + '>' + esc(d.in) + (d.late ? ' <small>+' + d.late + '</small>' : '') + '</td>' +
+          '<td' + (d.early ? ' class="red"' : '') + '>' + esc(d.out) + (d.early ? ' <small>−' + d.early + '</small>' : d.pere ? ' <small style="color:var(--mut)">+' + d.pere + '</small>' : '') + '</td>' +
+          '<td class="n">' + esc(d.work) + '</td><td class="n' + (d.obedLate ? ' red' : '') + '">' + (d.obed ? d.obed + (d.obedLate ? ' <small>+' + d.obedLate + '</small>' : '') : '') + '</td>' +
+          '<td' + (d.otpLate ? ' class="red"' : '') + '>' + esc(d.otp) + (d.otpLate ? ' <small>+' + d.otpLate + '</small>' : '') + '</td>' +
+          '<td><span class="pill ' + d.cls + '">' + esc(d.st) + '</span></td><td class="n">' + (d.fine ? money(d.fine) : '') + '</td><td style="color:var(--mut)">' + esc(d.note) + '</td></tr>';
+      }).join('') + '</table></div>' +
+      '<div class="sub" style="margin-top:6px">Красным: опоздание (+мин), ранний уход (−мин), опоздание с обеда и с отпроса (+мин). Серым +мин у «Ушёл» — переработка (для сведения).</div>';
+    if (r.otp && r.otp.length) h += '<h2>Отпускали</h2><div class="list">' + r.otp.map(function (o) { return '<div class="li" style="cursor:default"><div class="t"><b>' + ru(o.d) + ' · с ' + esc(o.from) + ' до ' + esc(o.until) + '</b><small>на ' + esc(o.durTxt) + (o.reason ? ' · ' + esc(o.reason) : '') + ' · отпустил: ' + esc(o.who) + '</small></div><button class="btn ghost sm" onclick="otpDel(' + o.row + ')">Убрать</button></div>'; }).join('') + '</div>';
     // история зарплаты и выплаты
     h += '<h2>История зарплаты</h2><div class="list">' + (r.hist.length ? r.hist.map(function (x) { return '<div class="li" style="cursor:default"><div class="t"><b>' + esc(x.what) + (x.val ? ' · ' + esc(x.val) : '') + '</b><small>' + ru(x.d) + (x.who ? ' · ' + esc(x.who) : '') + '</small></div></div>'; }).join('') : '<div class="li">Пусто</div>') + '</div>';
     if (r.pays.length) h += '<h2>Выдано и премии</h2><div class="scroll"><table class="tbl"><tr><th>Дата</th><th>Вид</th><th class="n">Сумма</th><th>Откуда</th><th>Примечание</th></tr>' + r.pays.map(function (p) { return '<tr><td>' + ru(p.d) + '</td><td>' + esc(p.kind) + '</td><td class="n">' + money(p.sum) + '</td><td style="color:var(--mut)">' + esc(p.src) + '</td><td style="color:var(--mut)">' + esc(p.note) + '</td></tr>'; }).join('') + '</table></div>';
     // свои настройки
-    h += '<h2>Свои настройки</h2><div class="sub" style="margin-top:-8px">Пусто — как в общих настройках. График, норма и допуск — в «Изменить».</div><div id="ovr">' +
-      r.ovr.filter(function (x) { return ['grafik', 'norma', 'dopusk'].indexOf(x.k) < 0; }).map(function (x) { return '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">Общее: ' + esc(x.v || 'не задано') + '</div>' + fld('o_' + x.k, '', x.own, { ph: 'как в общих' }) + '</div>'; }).join('') +
+    h += '<h2>Свои настройки</h2><div class="sub" style="margin-top:-8px">Пусто — как в общих настройках. Приход, уход и допуск — в «Изменить».</div><div id="ovr">' +
+      r.ovr.filter(function (x) { return ['prihod', 'uhod', 'dopusk'].indexOf(x.k) < 0; }).map(function (x) { return '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">Общее: ' + esc(x.v || 'не задано') + '</div>' + fld('o_' + x.k, '', x.own, { ph: 'как в общих' }) + '</div>'; }).join('') +
       '</div><div id="om"></div><button class="btn" onclick="ovrSave(\'' + E.id + '\')">Сохранить свои настройки</button>';
     $('main').innerHTML = h;
     window.OVRK = r.ovr.map(function (x) { return x.k; });
@@ -500,10 +542,12 @@ function drawMarks() {
       '<button class="btn ' + (hol ? '' : 'line ') + 'sm" style="margin-left:auto" onclick="specGo(\'\',\'' + (hol ? '' : 'праздник') + '\')">' + (hol ? '★ Праздник — убрать' : 'Сделать праздником') + '</button></div>';
     if (!r.emps.length) h += '<div class="empty"><svg><use href="#znak"/></svg><b>Нет сотрудников</b><p>Сначала добавьте сотрудников.</p><button class="btn" onclick="empForm()">+ Добавить сотрудника</button></div>';
     else h += '<div class="list">' + r.emps.map(function (e) {
-      var own = r.spec.filter(function (s) { return s.emp === e.id; })[0];
-      return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="t" style="min-width:160px"><b>' + esc(e.name) + '</b><small><span class="pill ' + e.cls + '" style="margin-top:4px">' + esc(e.st || '—') + '</span> ' + esc(e.note) + '</small></div>' +
+      var own = r.spec.filter(function (s) { return s.emp === e.id; })[0], ot = (r.otp || []).filter(function (o) { return o.id === e.id; });
+      return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="t" style="min-width:160px"><b>' + esc(e.name) + '</b><small><span class="pill ' + e.cls + '" style="margin-top:4px">' + esc(e.st || '—') + '</span> ' + esc(e.note) + '</small>' +
+        ot.map(function (o) { return '<small style="color:var(--g1)">отпущен с ' + esc(o.from) + ' до ' + esc(o.until) + (o.reason ? ' · ' + esc(o.reason) : '') + ' (' + esc(o.who) + ') <a href="#" style="color:inherit" onclick="otpDel(' + o.row + ');return false">убрать</a></small>'; }).join('') + '</div>' +
         '<div class="row" style="gap:6px">' + e.marks.map(function (m) { return '<button class="mk' + (m.src === 'терминал' ? ' t' : '') + '" onclick="markForm(\'' + e.id + '\',' + m.row + ',\'' + m.t + '\',\'' + m.dir + '\')">' + esc(m.t) + ' <small>' + (m.dir === 'in' ? 'вход' : m.dir === 'out' ? 'выход' : '') + (m.src === 'терминал' ? ' · терм.' : m.who ? ' · ✎' : '') + '</small></button>'; }).join('') +
         '<button class="mk" style="color:var(--g1)" onclick="markForm(\'' + e.id + '\')">+</button>' +
+        '<button class="mk" style="color:var(--g1)" onclick="otpForm(\'' + e.id + '\',DAY)">Отпустил</button>' +
         '<select class="inp" style="width:auto;min-height:36px;padding:6px 30px 6px 10px;font-size:13px;background-position:calc(100% - 16px) 15px,calc(100% - 11px) 15px" onchange="specGo(\'' + e.id + '\',this.value)">' +
         ['', 'отпуск', 'больничный', 'выходной'].map(function (t) { return '<option value="' + t + '"' + ((own ? own.type : '') === t ? ' selected' : '') + '>' + (t ? (t === 'выходной' ? 'выходной (разрешён)' : t) : 'обычный день') + '</option>'; }).join('') + '</select></div></div>';
     }).join('') + '</div>';
@@ -526,6 +570,30 @@ function markGo(id, row) {
   if (row) run('markEdit', row, val('fT'), markDir(), cb); else run('markAdd', id, DAY, val('fT'), markDir(), cb);
 }
 function markDel(row) { run('markDel', row, function (r) { closeSheet(); toast(r.ok ? r.msg : r.error); drawMarks(); }); }
+/* ── «Отпустил»: с какого времени, на сколько, причина ── */
+function otpForm(id, day) {
+  var e = D.emps.filter(function (x) { return x.id === id; })[0], now = D.now || '';
+  sheet('<h3>Отпустил: ' + esc(e.name) + '</h3><div id="fm"></div>' +
+    '<div class="msg">Сотрудник отмечается на терминале на выход и на вход. Вернулся вовремя — без штрафа; позже — лишнее время будет «Опоздание с отпроса».</div>' +
+    '<div class="f2">' + fld('oD', 'Дата', day || D.today, { type: 'date' }) + fld('oF', 'С какого времени', now, { type: 'time' }) + '</div>' +
+    '<label class="f"><span>На сколько</span><div class="chips" id="oDurC" style="margin:0 0 8px">' + ['30 мин', '1 ч', '2 ч', '3 ч', '4 ч'].map(function (x) { return '<button type="button" class="chip' + (x === '2 ч' ? ' on' : '') + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
+    '<input class="inp" id="oDur" value="2 ч" placeholder="например 1:30 или 45 мин"></label>' +
+    fld('oWhy', 'Причина', '', { ph: 'например: к врачу' }) +
+    '<div class="row"><button class="btn" id="fSave" onclick="otpGo(\'' + id + '\')">Отпустить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+  $('oDurC').addEventListener('click', function (ev) { var b = ev.target.closest('.chip'); if (!b) return; Array.prototype.forEach.call($('oDurC').children, function (x) { x.classList.toggle('on', x === b); }); $('oDur').value = b.dataset.v; });
+}
+function otpGo(id) {
+  $('fSave').disabled = true;
+  run('otpAdd', id, val('oD'), val('oF'), val('oDur'), val('oWhy'), function (r) {
+    if (!r.ok) { $('fSave').disabled = false; return ($('fm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
+    closeSheet(); toast(r.msg);
+    if (VIEW === 'emp') drawEmp(); else if (VIEW === 'marks') drawMarks(); else loadInit(drawToday);
+  });
+}
+function otpDel(row) {
+  if (!confirm('Убрать «Отпустил»? В листе запись останется с пометкой «удалено».')) return;
+  run('otpDel', row, function (r) { toast(r.ok ? r.msg : r.error); if (VIEW === 'emp') drawEmp(); else drawMarks(); });
+}
 function specGo(id, type) { run('spec', DAY, id, type, '', function (r) { toast(r.ok ? r.msg : r.error); drawMarks(); }); }
 
 /* ── Итоги месяца + рейтинг ── */
@@ -541,11 +609,14 @@ function drawMonth() {
       var s = r.sum;
       h += '<div class="stats" style="margin-top:16px"><div class="stat big"><b>' + money(s.oklad) + '</b><span>оклады</span></div><div class="stat big red"><b>' + money(s.shtrafy + s.vychet) + '</b><span>штрафы и вычеты</span></div>' +
         '<div class="stat big"><b>' + money(s.vydano) + '</b><span>выдано</span></div><div class="stat big"><b class="gold">' + money(s.ostatok) + '</b><span>остаток к выдаче</span></div></div>';
-      h += '<h2>Сотрудники</h2><div class="scroll"><table class="tbl"><tr><th>Сотрудник</th><th class="n">Оклад</th><th class="n">Опозд.</th><th class="n">Пропуски</th><th class="n">Штрафы</th><th class="n">Вычет</th><th class="n">Премии</th><th class="n">Положено</th><th class="n">Выдано</th><th class="n">Остаток</th><th></th></tr>' +
-        r.list.map(function (x) { return '<tr><td><a href="#" style="color:var(--tx);font-weight:700;text-decoration:none" onclick="go(\'emp\',{id:\'' + x.id + '\'});return false">' + esc(x.emp) + '</a>' + (x.check ? ' <span class="pill check">проверить ' + x.check + '</span>' : '') + '</td><td class="n">' + money(x.oklad) + '</td><td class="n' + (x.late ? ' red' : '') + '">' + x.late + '</td><td class="n' + (x.abs ? ' red' : '') + '">' + x.abs + '</td><td class="n">' + money(x.shtrafy) + '</td><td class="n">' + money(x.vychet) + '</td><td class="n">' + money(x.premii) + '</td><td class="n">' + money(x.polozheno) + '</td><td class="n">' + money(x.vydano) + '</td><td class="n"><b>' + money(x.ostatok) + '</b></td><td><button class="btn line sm" onclick="premForm(\'' + x.id + '\')">+ премия</button></td></tr>'; }).join('') +
-        '<tr class="tot"><td>Итого</td><td class="n">' + money(s.oklad) + '</td><td></td><td></td><td class="n">' + money(s.shtrafy) + '</td><td class="n">' + money(s.vychet) + '</td><td class="n">' + money(s.premii) + '</td><td class="n">' + money(s.polozheno) + '</td><td class="n">' + money(s.vydano) + '</td><td class="n gold">' + money(s.ostatok) + '</td><td></td></tr></table></div>';
+      h += '<h2>Сотрудники</h2><div class="scroll"><table class="tbl"><tr><th>Сотрудник</th><th class="n">Оклад</th><th class="n">Опозд.</th><th class="n">Ранний уход</th><th class="n">Опозд. с обеда</th><th class="n">Опозд. с отпроса</th><th class="n">Пропуски</th><th class="n">Штрафы</th><th class="n">Вычет</th><th class="n">Премии</th><th class="n">Положено</th><th class="n">Выдано</th><th class="n">Остаток</th><th></th></tr>' +
+        r.list.map(function (x) { return '<tr><td><a href="#" style="color:var(--tx);font-weight:700;text-decoration:none" onclick="go(\'emp\',{id:\'' + x.id + '\'});return false">' + esc(x.emp) + '</a>' + (x.check ? ' <span class="pill check">проверить ' + x.check + '</span>' : '') + '</td><td class="n">' + money(x.oklad) + '</td><td class="n' + (x.late ? ' red' : '') + '">' + x.late + '</td>' +
+          '<td class="n' + (x.early ? ' red' : '') + '">' + x.early + (x.earlyMin ? ' <small>' + hm(x.earlyMin) + '</small>' : '') + '</td>' +
+          '<td class="n' + (x.obedLate ? ' red' : '') + '">' + x.obedLate + (x.obedLateMin ? ' <small>' + x.obedLateMin + ' мин</small>' : '') + '</td>' +
+          '<td class="n' + (x.otpLate ? ' red' : '') + '">' + x.otpLate + (x.otpLateMin ? ' <small>' + x.otpLateMin + ' мин</small>' : '') + '</td><td class="n' + (x.abs ? ' red' : '') + '">' + x.abs + '</td><td class="n">' + money(x.shtrafy) + '</td><td class="n">' + money(x.vychet) + '</td><td class="n">' + money(x.premii) + '</td><td class="n">' + money(x.polozheno) + '</td><td class="n">' + money(x.vydano) + '</td><td class="n"><b>' + money(x.ostatok) + '</b></td><td><button class="btn line sm" onclick="premForm(\'' + x.id + '\')">+ премия</button></td></tr>'; }).join('') +
+        '<tr class="tot"><td>Итого</td><td class="n">' + money(s.oklad) + '</td><td></td><td></td><td></td><td></td><td></td><td class="n">' + money(s.shtrafy) + '</td><td class="n">' + money(s.vychet) + '</td><td class="n">' + money(s.premii) + '</td><td class="n">' + money(s.polozheno) + '</td><td class="n">' + money(s.vydano) + '</td><td class="n gold">' + money(s.ostatok) + '</td><td></td></tr></table></div>';
       if (q.ok && q.list.length) h += '<h2>Рейтинг дисциплины</h2><div class="list">' + q.list.map(function (x) {
-        return '<div class="li" style="cursor:default"><div class="av' + (x.clean ? '' : ' off') + '">' + x.n + '</div><div class="t"><b>' + esc(x.name) + (x.clean ? ' <span class="pill ok" style="margin-left:6px">ни разу не опоздал</span>' : '') + '</b><small>опозданий ' + x.late + (x.lateMin ? ' (' + hm(x.lateMin) + ')' : '') + ' · пропусков ' + x.abs + ' · ранних уходов ' + x.early + '</small></div><div class="r">' + x.rab + '<small>дней</small></div></div>';
+        return '<div class="li" style="cursor:default"><div class="av' + (x.clean ? '' : ' off') + '">' + x.n + '</div><div class="t"><b>' + esc(x.name) + (x.clean ? ' <span class="pill ok" style="margin-left:6px">без нарушений</span>' : '') + '</b><small>опозданий ' + x.late + (x.lateMin ? ' (' + hm(x.lateMin) + ')' : '') + ' · пропусков ' + x.abs + ' · ранних уходов ' + x.early + (x.obedLate ? ' · с обеда ' + x.obedLate : '') + (x.otpLate ? ' · с отпроса ' + x.otpLate : '') + '</small></div><div class="r">' + x.rab + '<small>дней</small></div></div>';
       }).join('') + '</div>';
       $('main').innerHTML = h;
     });
@@ -571,17 +642,24 @@ function advDo(key, yes) { run('advDecide', key, yes, function (r) { toast(r.ok 
 /* ── Настройки ── */
 function drawSet() {
   var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Настройки</h1><div class="sub">Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.</div><div id="sm"></div>';
-  var grp = [['Учёт', ['kassa', 'schitat']], ['График и часы', ['grafik', 'grafikStart', 'norma', 'dopusk', 'obed']], ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafNed']],
-    ['Выходные и пропуски', ['svobodnyh', 'zabyl', 'pererab']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']]];
+  var grp = [['Учёт', ['kassa', 'schitat']], ['Приход и уход', ['prihod', 'grafikStart', 'dopusk', 'ranshe', 'obed']],
+    ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafObed', 'shtrafOtp']],
+    ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']]];
   var by = {}; D.set.forEach(function (x) { by[x.k] = x; });
   grp.forEach(function (g) {
     h += '<h2>' + g[0] + '</h2>';
     g[1].forEach(function (k) {
       var x = by[k]; if (!x) return;
+      if (k === 'prihod') {                                     // «Приход» и «Уход» — парами по дням круга
+        h += '<div class="set"><div class="h">Приход и уход (время)</div><div class="help">' + esc('Например 8:00 — 18:00 каждый день. По кругу — пара на каждый день круга («+ день»): 8:00—18:00, 9:00—19:00, 9:00—19:00; «-» в обоих — выходной. Опоздание — позже «Прихода» (с допуском); ранний уход — раньше «Ухода» (без допуска).') + '</div>' +
+          pairsHtml('sPr', x.v, (by.uhod || {}).v, '', '') + '</div>';
+        return;
+      }
       var lock = x.own && D.role !== 'owner' ? ' disabled' : '';
+      var yn = k === 'ranshe' ? [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']] : [['', '— не задано —'], ['да', 'да'], ['нет', 'нет']];
       var inp = k === 'zabyl' ? '<select class="inp" id="s_' + k + '">' + ['', 'на проверку', 'полный день'].map(function (o) { return '<option' + (x.v === o ? ' selected' : '') + ' value="' + o + '">' + (o || '— не задано (на проверку) —') + '</option>'; }).join('') + '</select>'
-        : k === 'pererab' || k === 'bobur' || k === 'admSvodka' ? '<select class="inp" id="s_' + k + '"' + lock + '>' + ['', 'да', 'нет'].map(function (o) { return '<option' + (x.v === o ? ' selected' : '') + ' value="' + o + '">' + (o || '— не задано —') + '</option>'; }).join('') + '</select>'
-        : '<input class="inp" id="s_' + k + '"' + lock + ' value="' + esc(x.v) + '"' + (/^(schitat|grafikStart)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(norma|dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafNed|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
+        : k === 'ranshe' || k === 'bobur' || k === 'admSvodka' ? '<select class="inp" id="s_' + k + '"' + lock + '>' + yn.map(function (o) { return '<option' + (x.v === o[0] ? ' selected' : '') + ' value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
+        : '<input class="inp" id="s_' + k + '"' + lock + ' value="' + esc(x.v) + '"' + (/^(schitat|grafikStart)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
@@ -590,6 +668,11 @@ function drawSet() {
 }
 function setSave() {
   var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = el.value.trim(); });
+  if ($('sPr')) {
+    var pr = pairsVal('sPr');
+    if (pr.err) { $('sm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>'; window.scrollTo(0, 0); return; }
+    m.prihod = pr.p; m.uhod = pr.u;
+  }
   $('sSave').disabled = true;
   run('setSave', m, function (r) {
     $('sSave').disabled = false;
@@ -603,7 +686,7 @@ function drawMore() {
   var link = location.origin + location.pathname + location.search + (KEY ? '#k=' + KEY : '');
   $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1><div class="list" style="margin-top:18px">' +
     '<div class="li" onclick="go(\'adv\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-adv"/></svg></div><div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
-    '<div class="li" onclick="go(\'set\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-set"/></svg></div><div class="t"><b>Настройки</b><small>график, штрафы, выходные</small></div></div>' +
+    '<div class="li" onclick="go(\'set\')"><div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#i-set"/></svg></div><div class="t"><b>Настройки</b><small>приход и уход, штрафы, выходные</small></div></div>' +
     '<div class="li" onclick="copyLink()"><div class="av off">⧉</div><div class="t"><b>Ссылка для компьютера</b><small>откройте в браузере на компьютере; действует 7 дней</small></div></div></div>' +
     (KEY ? '' : '<button class="btn ghost wide" style="margin-top:14px" onclick="logout()">Выйти</button>') + '<input class="inp" id="lnk" value="' + esc(link) + '" readonly style="margin-top:14px;font-size:12px">';
 }
