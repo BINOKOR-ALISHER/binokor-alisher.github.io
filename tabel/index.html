@@ -247,10 +247,105 @@ var I18N = { uz: {
     [/свободный выходной/g, 'erkin dam olish kuni'], [/свой выходной/g, "o'z dam olish kuni"], [/выходной по графику/g, "jadval bo'yicha dam olish"], [/выходной \(разрешён\)/g, 'dam olish (ruxsat berilgan)'], [/выходной/g, 'dam olish'],
     [/праздник/g, 'bayram'], [/больничный/g, 'kasallik varaqasi'], [/отпуск/g, "ta'til"], [/пропуск/g, 'kelmagan'], [/на работе/g, 'ishda'],
     [/вход/g, 'kirish'], [/выход/g, 'chiqish'], [/терм\./g, 'term.'], [/вручную/g, "qo'lda"], [/удалено/g, "o'chirildi"],
-    [/(\d) мин(?![а-яё])/g, '$1 daq'], [/(\d) ч(?![а-яё])/g, '$1 soat'], [/(\d) дн\./g, '$1 kun'],
+    [/(\d) мин(?![а-яё])/g, '$1 daq'], [/(\d) км(?![а-яё])/g, '$1 km'], [/(\d) м(?![а-яё])/g, '$1 m'], [/(\d) ч(?![а-яё])/g, '$1 soat'], [/(\d) дн\./g, '$1 kun'],
     [/(\d+) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)/g, function (a, d, m) { return d + '-' + TR_MON(m); }]
   ]
 } };
+// Vaqtida: экран сотрудника, отметка по QR, споры (05.12.2026)
+Object.assign(I18N.uz.exact, {
+  'Я сотрудник — войти по номеру телефона': 'Men xodimman — telefon raqami bilan kirish', 'Вход сотрудника': 'Xodim kirishi',
+  'Ваш номер телефона — как его записал администратор. Код придёт в Telegram.': "Telefon raqamingiz — administrator yozganidek. Kod Telegramga keladi.",
+  'Номер телефона': 'Telefon raqami', 'Получить код': 'Kodni olish', '← Вход администратора (пароль магазина)': "← Administrator kirishi (do'kon paroli)",
+  'Введите код': 'Kodni kiriting', 'Код пришёл в Telegram от бота Vaqtida. Он действует 10 минут.': 'Kod Telegramga Vaqtida botidan keldi. U 10 daqiqa amal qiladi.',
+  'Код из Telegram': 'Telegramdagi kod', 'Войти': 'Kirish', 'Другой номер': 'Boshqa raqam', 'Код — 6 цифр.': 'Kod — 6 ta raqam.', 'Введите номер полностью.': "Raqamni to'liq kiriting.",
+  'подключите Telegram': 'Telegramni ulang', 'Один раз: откройте бота Vaqtida, нажмите «Старт», затем «Поделиться номером». Код придёт туда.': "Bir marta: Vaqtida botini oching, «Start»ni bosing, keyin «Raqamni ulashish». Kod o'sha yerga keladi.",
+  'Открыть бота в Telegram': 'Botni Telegramda ochish', 'Жду «Старт» и номер…': '«Start» va raqamni kutyapman…',
+  'Месяц': 'Oy', 'Зарплата': 'Maosh', 'Отметиться': 'Belgilanish', 'Мой месяц': 'Mening oyim', 'Так держать!': 'Shunday davom eting!', 'Не опаздывайте — серия растёт': "Kechikmang — seriya o'sadi",
+  'Отсканируйте QR, который висит в магазине. Обычная камера телефона не отмечает — только эта кнопка.': "Do'konda osilgan QR ni skanerlang. Telefonning oddiy kamerasi belgilamaydi — faqat shu tugma.",
+  'Отметка — на терминале магазина.': "Belgilash — do'kon terminalida.", 'свободных выходных осталось': 'erkin dam olish kuni qoldi', 'штрафов в месяце': 'oydagi jarimalar',
+  'Нажмите на день, чтобы оспорить.': "E'tiroz bildirish uchun kunni bosing.", 'Оспорить': "E'tiroz bildirish", 'оспорить': "e'tiroz", 'Закрыть': 'Yopish',
+  'Заявка уйдёт администратору. Ответ придёт в Telegram.': 'Ariza administratorga boradi. Javob Telegramga keladi.',
+  'я был, терминал не сработал': 'men bor edim, terminal ishlamadi', 'другое': 'boshqa', 'Своё': "O'zingiz yozing", 'Отправить': 'Yuborish', 'Отмена': 'Bekor qilish', 'Напишите причину.': 'Sababini yozing.',
+  'Оклад': 'Maosh', 'Штрафы': 'Jarimalar', 'Вычеты за пропуски': 'Kelmaslik uchun ushlanmalar', 'Премии': 'Mukofotlar', 'Выдано': 'Berildi', 'Остаток': 'Qoldiq',
+  'Сумму оклада и остаток магазин не показывает.': "Maosh va qoldiq summasini do'kon ko'rsatmaydi.", 'Штрафов нет 👍': "Jarima yo'q 👍", 'Свободные выходные': 'Erkin dam olish kunlari',
+  'Попросить аванс': "Avans so'rash", 'решение придёт в Telegram': 'qaror Telegramga keladi', 'Мои авансы': 'Mening avanslarim', 'Мои споры': "Mening e'tirozlarim",
+  'войти снова — по коду из Telegram': 'qayta kirish — Telegramdagi kod bilan', 'Сумма, сум': "Summa, so'm", 'Зачем (по желанию)': 'Nima uchun (ixtiyoriy)', 'Отправлено': 'Yuborildi',
+  'Наведите камеру на QR магазина': "Kamerani do'kon QR iga qarating", 'Камера недоступна': 'Kamera mavjud emas', 'Откройте Vaqtida в Chrome или Safari и разрешите камеру.': 'Vaqtidani Chrome yoki Safarida oching va kameraga ruxsat bering.',
+  'Нет доступа к камере': "Kameraga ruxsat yo'q", 'Разрешите камеру для этого сайта (значок 🔒 в адресной строке) и нажмите «Отметиться» снова.': "Bu sayt uchun kameraga ruxsat bering (manzil qatoridagi 🔒 belgisi) va «Belgilanish»ni yana bosing.",
+  'Это не QR Vaqtida': 'Bu Vaqtida QR emas', 'Сканируйте QR, который висит в магазине.': "Do'konda osilgan QR ni skanerlang.", 'Это QR другого магазина': "Bu boshqa do'konning QR i",
+  'Проверяю место…': 'Joyni tekshiryapman…', 'Отправляю снимок…': 'Rasmni yuboryapman…', 'Без местоположения отметка не принимается': 'Joylashuvsiz belgi qabul qilinmaydi',
+  'Этот браузер не даёт местоположение.': 'Bu brauzer joylashuvni bermaydi.',
+  'Разрешите доступ к местоположению для этого сайта (значок 🔒 в адресной строке → Местоположение → Разрешить) и включите геолокацию в телефоне.': "Bu sayt uchun joylashuvga ruxsat bering (manzil qatoridagi 🔒 → Joylashuv → Ruxsat) va telefonda geolokatsiyani yoqing.",
+  'Телефон не смог определить место. Включите геолокацию и попробуйте снова.': "Telefon joyni aniqlay olmadi. Geolokatsiyani yoqing va qayta urinib ko'ring.",
+  'Вы не в магазине, отметка не принята': "Siz do'konda emassiz, belgi qabul qilinmadi", 'Готово': 'Tayyor',
+  'Проверка: сделайте снимок лица': 'Tekshiruv: yuzingizni suratga oling', 'Сделать снимок': 'Suratga olish',
+  'Для отметки нужен снимок лица. Разрешите камеру и отметьтесь снова.': "Belgilash uchun yuz surati kerak. Kameraga ruxsat bering va qayta belgilaning.",
+  'Нет связи: не загрузилась часть окошка. Проверьте интернет.': "Aloqa yo'q: oynaning bir qismi yuklanmadi. Internetni tekshiring.",
+  'Чтобы отметиться: откройте Vaqtida и нажмите «Отметиться» — обычная камера телефона не отмечает.': "Belgilanish uchun: Vaqtidani oching va «Belgilanish»ni bosing — telefonning oddiy kamerasi belgilamaydi.",
+  // настройки QR
+  'Отметка по QR': "QR bo'yicha belgilash", 'Способ отметки': 'Belgilash usuli', 'Терминал': 'Terminal', 'Оба': 'Ikkalasi', '— не задано (терминал) —': "— berilmagan (terminal) —",
+  '«QR» — сотрудник нажимает «Отметиться» в Vaqtida и сканирует QR магазина; проверяются место (геолокация) и его телефон. Wi-Fi магазина пока не проверяется.': "«QR» — xodim Vaqtidada «Belgilanish»ni bosadi va do'kon QR ini skanerlaydi; joy (geolokatsiya) va uning telefoni tekshiriladi. Do'kon Wi-Fi hozircha tekshirilmaydi.",
+  'Место магазина': "Do'kon joyi", 'Отметить место магазина': "Do'kon joyini belgilash", 'не отмечено': 'belgilanmagan', 'Радиус, м': 'Radius, m', 'Пусто — 100 м.': "Bo'sh — 100 m.",
+  'Селфи при отметке, %': 'Belgilashda selfi, %', 'Пусто — 20 %, 0 — никогда.': "Bo'sh — 20 %, 0 — hech qachon.", 'Сотруднику видны оклад и остаток': "Xodimga maosh va qoldiq ko'rinadi",
+  '— не задано (да) —': '— berilmagan (ha) —', 'QR магазина': "Do'kon QR i", 'Повесьте у входа. QR постоянный; «Сменить QR» — старый перестанет работать (распечатайте новый).': "Kirish yoniga osing. QR doimiy; «QR ni almashtirish» — eskisi ishlamay qoladi (yangisini chop eting).",
+  'Распечатать (A4)': 'Chop etish (A4)', 'Сменить QR': 'QR ni almashtirish', 'Вход сотрудников': 'Xodimlar kirishi',
+  'Пока выключен — включает владелец (нужен бот Vaqtida). До этого сотрудники в Vaqtida не входят.': "Hozircha o'chirilgan — egasi yoqadi (Vaqtida boti kerak). Ungacha xodimlar Vaqtidaga kirmaydi.",
+  'Определяю место…': 'Joyni aniqlayapman…', 'Разрешите доступ к местоположению для этого сайта и нажмите ещё раз.': 'Bu sayt uchun joylashuvga ruxsat bering va yana bosing.',
+  'Не получилось определить место. Включите геолокацию и попробуйте снова.': "Joyni aniqlab bo'lmadi. Geolokatsiyani yoqing va qayta urinib ko'ring.",
+  'Сменить QR? Старый перестанет работать — повесьте новый.': "QR almashtirilsinmi? Eskisi ishlamay qoladi — yangisini osing.", 'Разрешите всплывающие окна': 'Qalqib chiquvchi oynalarga ruxsat bering',
+  // авансы и споры
+  'Авансы — ждут решения': 'Avanslar — qaror kutmoqda', 'Авансы — решено': 'Avanslar — hal qilingan', 'Споры сотрудников': "Xodimlar e'tirozlari", 'Споров нет.': "E'tirozlar yo'q.",
+  'Подтвердить': 'Tasdiqlash', 'Отклонить': 'Rad etish', 'Новые телефоны': 'Yangi telefonlar', 'Снять штраф за этот день': 'Shu kungi jarimani olib tashlash',
+  'Что исправить. Всё — в журнал правок; сотруднику — ответ в Telegram.': "Nimani tuzatish. Hammasi — o'zgarishlar jurnaliga; xodimga — javob Telegramga.",
+  'Пришёл (если не отметился)': 'Keldi (agar belgilanmagan bo‘lsa)', 'Ушёл': 'Ketdi', 'Отклонить спор': "E'tirozni rad etish", 'Причина (её увидит сотрудник)': "Sabab (xodim ko'radi)",
+  'Селфи при отметке': 'Belgilashdagi selfi', 'Селфи': 'Selfi', 'Отвязать телефон': 'Telefonni uzish', 'Отвязать телефон? Следующий вход по коду привяжет новый.': "Telefon uzilsinmi? Keyingi kod bilan kirish yangisini bog'laydi.",
+  'подтверждено': 'tasdiqlandi', 'отклонено': 'rad etildi', 'день': 'kun', 'штраф': 'jarima',
+  // ответы сервера
+  'Новый QR готов — распечатайте его. Прежний больше не работает.': 'Yangi QR tayyor — uni chop eting. Avvalgisi endi ishlamaydi.',
+  'Отправлено администратору. Ответ придёт в Telegram.': 'Administratorga yuborildi. Javob Telegramga keladi.',
+  'Это новый телефон. Администратор должен его подтвердить — потом войдите снова.': 'Bu yangi telefon. Administrator uni tasdiqlashi kerak — keyin qayta kiring.',
+  'В этот день вы ещё не работали.': 'Bu kunda siz hali ishlamagansiz.', 'Войдите снова.': 'Qayta kiring.', 'Время — например 9:05.': 'Vaqt — masalan 9:05.', 'Вход закончился — войдите снова.': 'Kirish muddati tugadi — qayta kiring.',
+  'Вход сотрудников ещё не включён — спросите администратора.': "Xodimlar kirishi hali yoqilmagan — administratordan so'rang.",
+  'Выберите, что исправить: время прихода/ухода или «Снять штраф».': "Nimani tuzatishni tanlang: kelish/ketish vaqti yoki «Jarimani olib tashlash».", 'Дата — например 01.12.2026.': 'Sana — masalan 01.12.2026.',
+  'Код запрошен с другого телефона — запросите новый.': "Kod boshqa telefondan so'ralgan — yangisini so'rang.", 'Код не подходит.': 'Kod mos kelmadi.', 'Код устарел — запросите новый.': "Kod eskirgan — yangisini so'rang.",
+  'Место магазина ещё не отмечено — скажите администратору («Настройки → Отметить место магазина»).': "Do'kon joyi hali belgilanmagan — administratorga ayting («Sozlamalar → Do'kon joyini belgilash»).",
+  'Напишите причину отказа.': 'Rad etish sababini yozing.', 'Новых телефонов у сотрудника нет.': "Xodimda yangi telefon yo'q.",
+  'Номер в Telegram не совпадает с номером в «Сотрудниках» — спросите администратора.': "Telegramdagi raqam «Xodimlar»dagi raqamga mos emas — administratordan so'rang.",
+  'Номер телефона — например +998 90 123 45 67.': 'Telefon raqami — masalan +998 90 123 45 67.', 'Нужен снимок с камеры.': 'Kameradan surat kerak.',
+  'Отметка по QR в этом магазине выключена — отмечайтесь на терминале.': "Bu do'konda QR bo'yicha belgilash o'chirilgan — terminalda belgilaning.",
+  'Слишком много неверных кодов — запросите новый.': "Noto'g'ri kodlar juda ko'p — yangisini so'rang.", 'Слишком много попыток — попробуйте через час.': "Urinishlar juda ko'p — bir soatdan keyin urinib ko'ring.",
+  'Снимок больше 150 КБ — попробуйте ещё раз.': "Surat 150 KB dan katta — yana urinib ko'ring.", 'Снимок не получился — попробуйте ещё раз.': "Surat chiqmadi — yana urinib ko'ring.", 'Снимок устарел — отметьтесь заново.': 'Surat eskirgan — qaytadan belgilaning.',
+  'Спор не найден.': "E'tiroz topilmadi.", 'Спор по этому дню уже ждёт решения.': "Bu kun bo'yicha e'tiroz allaqachon qaror kutmoqda.",
+  'Такого номера нет среди сотрудников этого магазина — спросите администратора.': "Bu do'kon xodimlari orasida bunday raqam yo'q — administratordan so'rang.",
+  'У этой отметки снимка нет.': "Bu belgida surat yo'q.", 'Устройство не распознано — обновите страницу.': 'Qurilma aniqlanmadi — sahifani yangilang.',
+  'Без местоположения отметка не принимается. Разрешите доступ к местоположению для этого сайта и попробуйте снова.': "Joylashuvsiz belgi qabul qilinmaydi. Bu sayt uchun joylashuvga ruxsat bering va qayta urinib ko'ring.",
+  'Это не QR этого магазина (или его заменили). Сканируйте QR, который висит в магазине.': "Bu ushbu do'konning QR i emas (yoki u almashtirilgan). Do'konda osilgan QR ni skanerlang.",
+  'Нет доступа.': "Ruxsat yo'q.", 'Пришёл в': 'Keldi', 'Ушёл в': 'Ketdi', 'Нажмите, стоя в магазине, с телефона (геолокация включена). Сейчас:': "Do'konda turib, telefondan bosing (geolokatsiya yoqilgan). Hozir:"
+});
+I18N.uz.re = [
+  [/^(.+), введите код$/, '$1, kodni kiriting'], [/^(.+), подключите Telegram$/, '$1, Telegramni ulang'], [/^Здравствуйте, (.+)!$/, 'Assalomu alaykum, $1!'],
+  [/^Сегодня, (.+)$/, function (a, d) { return 'Bugun, ' + TR(d); }], [/^Сейчас (.+?) · Работа (.+)$/, 'Hozir $1 · Ish $2'], [/^Hozir (.+?) · Работа (.+)$/, 'Hozir $1 · Ish $2'],
+  [/^Пришёл в (\d+:\d+)(.*)$/, function (a, t, r) { return 'Keldi ' + t + TR(r); }], [/^Ушёл в (\d+:\d+)$/, 'Ketdi $1'], [/^Работать до (.+)$/, '$1 gacha ishlash'], [/^Отметки сегодня: (.+)$/, 'Bugungi belgilar: $1'],
+  [/^(\d+) (?:день|дня|дней) подряд вовремя$/, "$1 kun ketma-ket o'z vaqtida"], [/^подряд вовремя$/, "ketma-ket o'z vaqtida"], [/^(\d+) (?:день|дня|дней)$/, '$1 kun'],
+  [/^Зарплата · (.+)$/, function (a, m) { return 'Maosh · ' + TR(m); }], [/^Осталось (\d+) из (\d+) в этом месяце\.$/, 'Bu oyda $2 tadan $1 ta qoldi.'],
+  [/^Оспорить (штраф|день) · (.+)$/, function (a, w, d) { return (w === 'штраф' ? 'Jarimaga' : 'Kunga') + " e'tiroz · " + d; }],
+  [/^Вы вошли в «(.+)»\.$/, '«$1» ga kirgansiz.'], [/^до магазина (.+)$/, "do'kongacha $1"], [/^Вы не в магазине, отметка не принята \(до магазина (.+)\)\.$/, "Siz do'konda emassiz, belgi qabul qilinmadi (do'kongacha $1)."],
+  [/^Пришёл, (\d+:\d+), вовремя$/, "Keldi, $1, o'z vaqtida"], [/^Пришёл, (\d+:\d+), опоздание (\d+) мин$/, 'Keldi, $1, kechikish $2 daq'], [/^Пришёл, (\d+:\d+)$/, 'Keldi, $1'],
+  [/^Ушёл, (\d+:\d+)$/, 'Ketdi, $1'], [/^Вернулся, (\d+:\d+)$/, 'Qaytdi, $1'], [/^Вы уже отметились в (\d+:\d+)\.$/, 'Siz allaqachon $1 da belgilangansiz.'],
+  [/^Нажмите, стоя в магазине, с телефона \(геолокация включена\)\. Сейчас: (.+)$/, function (a, x) { return "Do'konda turib, telefondan bosing (geolokatsiya yoqilgan). Hozir: " + TR(x); }],
+  [/^Сейчас: (.+)$/, function (a, x) { return 'Hozir: ' + TR(x); }],
+  [/^Место отмечено \(точность ±(\d+) м\)\. Нажмите «Сохранить настройки»\.(.*)$/, function (a, n, r) { return "Joy belgilandi (aniqlik ±" + n + " m). «Sozlamalarni saqlash»ni bosing." + (r ? " Aniqlik past — deraza yonida yoki kirish oldida yana bosing." : ''); }],
+  [/^Включён: сотрудник входит по номеру телефона, код — от бота @(.+)\.$/, "Yoqilgan: xodim telefon raqami bilan kiradi, kod — @$1 botidan."],
+  [/^хочет войти с нового телефона · (.+)\. Подтвердите, только если это точно он\.$/, "yangi telefondan kirmoqchi · $1. Faqat aniq u bo'lsa tasdiqlang."],
+  [/^Подтвердить: (.+), (\d{2}\.\d{2}\.\d{4})$/, 'Tasdiqlash: $1, $2'], [/^(.+) · (\d{2}\.\d{2}\.\d{4}) · (штраф|день)$/, function (a, n, d, w) { return n + ' · ' + d + ' · ' + (w === 'штраф' ? 'jarima' : 'kun'); }],
+  [/^(\d{2}\.\d{2}\.\d{4}) · (штраф|день)$/, function (a, d, w) { return d + ' · ' + (w === 'штраф' ? 'jarima' : 'kun'); }],
+  [/^(\d{2}\.\d{2}\.\d{4} \d+:\d+) · «(.+)»$/, function (a, d, w) { return d + ' · «' + TR(w) + '»'; }], [/^«(.+)» → (.*)$/, function (a, w, x) { return '«' + TR(w) + '» → ' + TR(x); }],
+  [/^Телефон отвязан: (.+)\. Следующий вход \(по коду\) привяжет новый\.$/, "Telefon uzildi: $1. Keyingi kirish (kod bilan) yangisini bog'laydi."],
+  [/^✅ Подтверждён новый телефон: (.+)$/, '✅ Yangi telefon tasdiqlandi: $1'], [/^✖ Отклонён новый телефон: (.+)$/, '✖ Yangi telefon rad etildi: $1'],
+  [/^✅ Подтверждено: (.+)$/, '✅ Tasdiqlandi: $1'], [/^✖ Отклонено: (.+)$/, '✖ Rad etildi: $1'],
+  [/^Телефон не может точно определить место \(±(\d+) м\)\. Включите точное местоположение и попробуйте снова\.$/, "Telefon joyni aniq aniqlay olmayapti (±$1 m). Aniq joylashuvni yoqing va qayta urinib ko'ring."],
+  [/^Не получилось отправить код в Telegram: (.*)$/, "Kodni Telegramga yuborib bo'lmadi: $1"], [/^Бот Vaqtida не отвечает: (.*)$/, 'Vaqtida boti javob bermayapti: $1']
+].concat(I18N.uz.re);
 var TR_MON_RU_ = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
 function TR_MON(m) { var L = I18N[LANG] || I18N.uz; for (var i = 11; i >= 0; i--) if (m.indexOf(TR_MON_RU_[i]) === 0 && !(i === 4 && /^мар/.test(m))) return L.months[i]; return m; }
 // язык: ?lang= в адресе → выбор на этом устройстве → язык телефона/браузера (uz → O'zbekcha, иначе Русский)
@@ -557,6 +652,36 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; } .kv span { color: var(--mut); }
 .set { background: var(--card); border-radius: 18px; padding: 18px 18px 4px; margin-bottom: 12px; }
 .set .h { font-weight: 700; margin-bottom: 4px; } .set .help { color: var(--mut); font-size: 12.5px; margin-bottom: 10px; }
+/* Vaqtida: сотрудник, отметка по QR */
+body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { margin-left: 0; max-width: 640px; margin-right: auto; padding-bottom: 110px; }
+@media (min-width: 900px) { body.emp .main { margin: 0 auto; } }
+.ebar { display: none; } body.emp .ebar { display: flex; position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; background: rgba(17, 17, 19, .96); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); justify-content: center; gap: 4px; }
+.ebar button { flex: 1; max-width: 150px; background: none; border: 0; color: var(--mut); font: inherit; font-size: 11.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 12px; cursor: pointer; }
+.ebar button svg { width: 24px; height: 24px; } .ebar button.on { color: var(--g1); background: rgba(212, 169, 84, .1); }
+.etoday { background: var(--card, #18171A); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin: 16px 0; }
+.est { display: inline-block; font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 999px; background: rgba(185, 177, 165, .12); color: var(--mut); }
+.est.ok { background: var(--okbg); color: var(--ok); } .est.late, .est.abs { background: var(--redbg); color: #E09186; } .est.check { background: rgba(212, 169, 84, .16); color: var(--g1); }
+.ein { font-size: 18px; margin: 14px 0 6px; line-height: 1.5; } .ein b { font-size: 24px; }
+.ebig { min-height: 64px; font-size: 20px; margin-top: 6px; }
+.red { color: #E09186; } .okc { color: var(--ok); } .gold { color: var(--g1); }
+.streak { display: flex; gap: 14px; align-items: center; margin: 18px 0; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(246, 220, 147, .14), rgba(166, 122, 46, .06)); border: 1px solid rgba(212, 169, 84, .35); }
+.streak > span { font-size: 34px; } .streak b { display: block; font-size: 17px; color: var(--g1); } .streak small { color: var(--mut); }
+.kp3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; } .kp3 div { background: var(--card, #18171A); border: 1px solid var(--line); border-radius: 16px; padding: 14px; } .kp3 b { display: block; font-size: 26px; } .kp3 span { color: var(--mut); font-size: 13px; }
+.cd.tap { cursor: pointer; }
+.qro { position: fixed; inset: 0; z-index: 40; background: #0B0B0C; display: flex; align-items: center; justify-content: center; }
+.qcam { position: absolute; inset: 0; } .qcam video { width: 100%; height: 100%; object-fit: cover; }
+.qframe { position: absolute; left: 50%; top: 45%; width: 64vmin; height: 64vmin; transform: translate(-50%, -50%); border-radius: 26px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .55); border: 3px solid var(--g2); }
+.qoval { position: absolute; left: 50%; top: 42%; width: 58vmin; height: 76vmin; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .55); border: 3px solid var(--g2); }
+.qhint { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 28px); text-align: center; font-weight: 700; font-size: 18px; color: #fff; text-shadow: 0 2px 8px #000; padding: 0 20px; }
+.qx { position: absolute; left: 20px; right: 20px; bottom: calc(env(safe-area-inset-bottom) + 24px); width: auto; }
+.qshot { position: absolute; left: 20px; right: 20px; bottom: calc(env(safe-area-inset-bottom) + 90px); width: auto; min-height: 60px; font-size: 18px; }
+.qres { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 24px calc(30px + env(safe-area-inset-bottom)); }
+.qres.ok { background: radial-gradient(circle at 50% 35%, #2F5A2A, #11200F); } .qres.late { background: radial-gradient(circle at 50% 35%, #6A5418, #1E1708); } .qres.bad { background: radial-gradient(circle at 50% 35%, #7A2A22, #260C09); } .qres.wait { background: #0B0B0C; }
+.qi { width: 130px; height: 130px; border-radius: 50%; border: 5px solid rgba(255, 255, 255, .85); display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 800; color: #fff; margin-bottom: 26px; }
+.qt { font-size: clamp(28px, 8vw, 44px); font-weight: 800; line-height: 1.15; color: #fff; max-width: 560px; } .qs { font-size: 17px; color: rgba(255, 255, 255, .8); margin-top: 14px; max-width: 520px; line-height: 1.4; }
+.qres .btn { margin-top: 36px; max-width: 420px; }
+.spin { width: 64px; height: 64px; border-radius: 50%; border: 5px solid rgba(212, 169, 84, .25); border-top-color: var(--g2); animation: sp 0.9s linear infinite; margin-bottom: 26px; } @keyframes sp { to { transform: rotate(360deg); } }
+.qrbox { background: #fff; border-radius: 16px; padding: 14px; width: 220px; margin: 12px 0; } .qrbox svg { width: 100%; height: auto; display: block; }
 </style>
 </head>
 <body>
@@ -617,11 +742,11 @@ function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = arg
 function post(body, cb) {
   if (window.TB_FAKE) return TB_FAKE(body.fn, body.args, cb);
   if (!EXEC) return KEY ? cb({ ok: false, error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' }) : login();
-  var who = KEY ? { k: KEY } : SESS() ? { p: SESS() } : null;
+  var who = KEY ? { k: KEY } : SESS() ? { p: SESS() } : ESESS() ? { e: ESESS(), dev: DEV } : null;
   if (!who) return login();
   fetch(EXEC + '?api=tb', { method: 'POST', body: JSON.stringify(Object.assign({}, body, who)) })
     .then(function (r) { return r.json(); })
-    .then(function (r) { if (!r.ok && who.p && /войдите снова/.test(r.error || '')) { SESS(''); return login(r.error); } cb(r); })
+    .then(function (r) { if (!r.ok && who.p && /войдите снова/.test(r.error || '')) { SESS(''); return login(r.error); } if (!r.ok && who.e && /войдите снова|закончился|Нет доступа/.test(r.error || '')) { ESESS(''); ME = null; document.body.classList.remove('emp'); return login(r.error); } cb(r); })
     .catch(function (e) { cb({ ok: false, error: 'Нет связи с табелем: ' + (e && e.message || e) }); });
 }
 /* вход по паролю магазина (открыто не из Гулдана): сеанс — 30 дней, в этом браузере */
@@ -643,7 +768,7 @@ function loginPost(sid, pass, cb) {
 function SESS(v) { var k = 'tbp_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
 function login(why) {
   if (KEY && !EXEC) return fail({ error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
-  document.body.classList.add('out');
+  document.body.classList.add('out'); document.body.classList.remove('emp'); qrClose();
   var L = TB_STORES.slice(); if (SID && !storeName(SID)) L.unshift({ name: 'этот магазин (по ссылке)', s: SID });
   var cur = SID || (L.length === 1 ? L[0].s : '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -652,7 +777,7 @@ function login(why) {
     (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
     '<label class="f"><span>Магазин</span><select class="inp" id="lStore">' + (cur ? '' : '<option value="">— выберите магазин —</option>') +
       L.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === cur ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label>' +
-    '<div id="lBody"></div>' +
+    '<div id="lBody"></div><button class="btn ghost wide" id="lEmp" style="margin-top:12px">Я сотрудник — войти по номеру телефона</button>' +
     (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
@@ -709,7 +834,8 @@ function login(why) {
       var f = $('lPass') || $('lP1'); if (f) f.focus();
     });
   };
-  $('lStore').onchange = pick; pick();
+  $('lStore').onchange = function () { $('lEmp').style.display = ''; pick(); }; pick();
+  $('lEmp').onclick = function () { var sid = $('lStore').value; if (!sid) return msg('Выберите магазин.'); this.style.display = 'none'; msg(''); empLogin(sid); };
   if (!$('lStore').value) $('lStore').focus();
 }
 function infoPost(sid, cb) {
@@ -909,7 +1035,7 @@ function setD(r) {
   D = r; document.body.classList.remove('out');
   $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store;
   $('footS').textContent = 'Обновлено ' + r.now;
-  ['advDotS', 'advDotT'].forEach(function (id) { $(id).textContent = r.adv; $(id).classList.toggle('hid', !r.adv); });
+  var nq = (r.adv || 0) + (r.req || 0); ['advDotS', 'advDotT'].forEach(function (id) { $(id).textContent = nq; $(id).classList.toggle('hid', !nq); });
 }
 function loadInit(then) {
   if (!CACHE['init|[]'] && !BOOTED) {                                  // первый вход: всё одним запросом
@@ -957,7 +1083,8 @@ function sideCol() {
       (hr ? '<div class="r" style="height:' + hr + '%"></div>' : '') + (hg ? '<div class="g" style="height:' + hg + '%"></div>' : '') + '</div>';
   }).join('') + '</div><div class="wkl">' + W.map(function (w) { var p = w.d.split('-'); return '<span><b>' + DN[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + '</b>' + +p[2] + '</span>'; }).join('') + '</div>';
   var blk = function (t, body) { return '<div class="board"><div class="bh"><span>' + t + '</span></div>' + body + '</div>'; };
-  return blk('Лучшие месяца <small style="letter-spacing:0;text-transform:none;font-weight:600;color:var(--mut2)">· без опозданий</small>', best.length ? best.map(function (x) { return '<div class="br"><span><span class="star">★</span>' + nm(x.name) + '</span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Пока нет' : 'Никого') + '</div>') +
+  var sr = (D.streaks || []).map(function (x) { return '<div class="br"><span><span class="star">🔥</span>' + nm(x.name) + '</span><span class="vv">' + x.n + ' ' + dWord(x.n) + '<small>подряд вовремя</small></span></div>'; }).join('');
+  return blk('Лучшие месяца <small style="letter-spacing:0;text-transform:none;font-weight:600;color:var(--mut2)">· без опозданий</small>', (best.length || sr ? sr + best.map(function (x) { return '<div class="br"><span><span class="star">★</span>' + nm(x.name) + '</span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Пока нет' : 'Никого') + '</div>')) +
     blk('Неделя', wk + '<div class="cleg" style="margin:0 0 10px"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:rgba(180,87,76,.55)"></i>опоздали, не было</span></div>') +
     blk('Больше всего опозданий', worst.length ? worst.map(function (x) { return '<div class="br">' + nm(x.name) + '<span class="vv red">' + x.lateMin + ' мин<small>' + x.late + ' раз</small></span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Опозданий нет' : 'Никого') + '</div>');
 }
@@ -1196,7 +1323,7 @@ function drawEmp() {
     var h = '<div class="row sp"><div><div class="eyebrow">' + esc(E.dolzh || 'сотрудник') + (E.status === 'уволен' ? ' · уволен ' + ru(E.fire) : '') + '</div><h1>' + esc(E.name) + '</h1>' +
       '<div class="sub">' + esc([E.tel1, E.tel2, E.term ? '№ в терминале ' + E.term : ''].filter(Boolean).join(' · ') || 'контакты не указаны') + '</div></div>' +
       '<div class="row"><button class="btn ghost sm" onclick="empForm(\'' + E.id + '\')">Изменить</button>' + (E.status !== 'уволен' ? '<button class="btn line sm" onclick="otpForm(\'' + E.id + '\')">Отпустил</button>' : '') +
-      '<button class="btn line sm" onclick="premForm(\'' + E.id + '\')">Премия</button><button class="btn line sm" onclick="advForm(\'' + E.id + '\')">Аванс</button></div></div>';
+      '<button class="btn line sm" onclick="premForm(\'' + E.id + '\')">Премия</button><button class="btn line sm" onclick="advForm(\'' + E.id + '\')">Аванс</button>' + (E.vq ? '<button class="btn ghost sm" onclick="if(confirm(\'Отвязать телефон? Следующий вход по коду привяжет новый.\'))save(\'devUnbind\',[\'' + E.id + '\'])">Отвязать телефон</button>' : '') + '</div></div>';
     var pl = r.plan || {}, pp = String(pl.prihod || '').split(/,\s*/), uu = String(pl.uhod || '').split(/,\s*/);
     h += pl.bad ? '<div class="msg bad">⚑ ' + esc(pl.bad) + ' — график не считается, пока не исправите («Изменить»).</div>'
       : '<div class="sub" style="margin:12px 0 14px">' + (pl.prihod || pl.uhod ? 'Приход — уход: ' + esc(pp.map(function (p, i) { return p + (uu[i] ? '–' + uu[i] : ''); }).join(', ')) : 'Приход и уход не заданы') +
@@ -1289,7 +1416,7 @@ function drawMarks() {
       var own = r.spec.filter(function (s) { return s.emp === e.id; })[0], ot = (r.otp || []).filter(function (o) { return o.id === e.id; });
       return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="t" style="min-width:160px"><b>' + esc(e.name) + '</b><small><span class="pill ' + e.cls + '" style="margin-top:4px">' + esc(e.st || '—') + '</span> ' + esc(e.note) + '</small>' +
         ot.map(function (o) { return '<small style="color:var(--g1)">отпущен с ' + esc(o.from) + ' до ' + esc(o.until) + (o.reason ? ' · ' + esc(o.reason) : '') + ' (' + esc(o.who) + ') <a href="#" style="color:inherit" onclick="otpDel(' + o.row + ');return false">убрать</a></small>'; }).join('') + '</div>' +
-        '<div class="row" style="gap:6px">' + e.marks.map(function (m) { return '<button class="mk' + (m.src === 'терминал' ? ' t' : '') + '" onclick="markForm(\'' + e.id + '\',' + m.row + ',\'' + m.t + '\',\'' + m.dir + '\')">' + esc(m.t) + ' <small>' + (m.dir === 'in' ? 'вход' : m.dir === 'out' ? 'выход' : '') + (m.src === 'терминал' ? ' · терм.' : m.who ? ' · ✎' : '') + '</small></button>'; }).join('') +
+        '<div class="row" style="gap:6px">' + e.marks.map(function (m) { return '<button class="mk' + (m.src === 'терминал' ? ' t' : '') + '" onclick="markForm(\'' + e.id + '\',' + m.row + ',\'' + m.t + '\',\'' + m.dir + '\')">' + esc(m.t) + ' <small>' + (m.dir === 'in' ? 'вход' : m.dir === 'out' ? 'выход' : '') + (m.src === 'терминал' ? ' · терм.' : m.src === 'QR' ? ' · QR' + (m.dist !== '' && m.dist != null ? ' ' + m.dist + ' м' : '') : m.who ? ' · ✎' : '') + '</small></button>' + (m.selfie ? '<button class="mk" title="Селфи" onclick="selfieShow(' + m.row + ')">📷</button>' : ''); }).join('') +
         '<button class="mk" style="color:var(--g1)" onclick="markForm(\'' + e.id + '\')">+</button>' +
         '<button class="mk" style="color:var(--g1)" onclick="otpForm(\'' + e.id + '\',DAY)">Отпустил</button>' +
         '<select class="inp" style="width:auto;min-height:36px;padding:6px 30px 6px 10px;font-size:13px;background-position:calc(100% - 16px) 15px,calc(100% - 11px) 15px" onchange="specGo(\'' + e.id + '\',this.value)">' +
@@ -1371,10 +1498,12 @@ function drawAdv() {
     if (!r.ok) return fail(r);
     var wait = r.list.filter(function (a) { return a.st === 'ждёт'; }), done = r.list.filter(function (a) { return a.st !== 'ждёт'; });
     var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Авансы</h1><div class="sub">Просьбы сотрудников и решения. Выдаёт касса.</div>';
-    h += '<h2>Ждут решения</h2>' + (wait.length ? '<div class="list">' + wait.map(function (a) { return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="av">' + esc(initials(a.emp)) + '</div><div class="t"><b>' + esc(a.emp) + '</b><small>' + esc(a.at) + (a.note ? ' · ' + esc(a.note) : '') + '</small></div><div class="r" style="font-size:20px">' + money(a.sum) + '</div>' +
+    h += '<h2>Авансы — ждут решения</h2>';
+    h += (wait.length ? '<div class="list">' + wait.map(function (a) { return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="av">' + esc(initials(a.emp)) + '</div><div class="t"><b>' + esc(a.emp) + '</b><small>' + esc(a.at) + (a.note ? ' · ' + esc(a.note) : '') + '</small></div><div class="r" style="font-size:20px">' + money(a.sum) + '</div>' +
       '<div class="row" style="width:100%;justify-content:flex-end"><button class="btn sm" onclick="advDo(\'' + a.key + '\',true)">Одобрить</button><button class="btn red sm" onclick="advDo(\'' + a.key + '\',false)">Отказать</button></div></div>'; }).join('') + '</div>' : '<div class="msg">Новых просьб нет.</div>');
     h += '<div class="row" style="margin-top:14px"><select class="inp" id="advEmp" style="max-width:260px">' + D.emps.filter(function (e) { return e.status !== 'уволен'; }).map(function (e) { return '<option value="' + e.id + '">' + esc(e.name) + '</option>'; }).join('') + '</select><button class="btn line sm" onclick="advForm(val(\'advEmp\'))"' + (D.emps.length ? '' : ' disabled') + '>+ Записать аванс</button></div>';
-    if (done.length) h += '<h2>Решено</h2><div class="list">' + done.map(function (a) { return '<div class="li" style="cursor:default"><div class="t"><b>' + esc(a.emp) + '</b><small>' + esc(a.at) + ' · ' + esc(a.who) + ' ' + esc(a.when) + '</small></div><div class="r">' + money(a.sum) + '<small style="color:' + (a.st === 'одобрено' ? 'var(--ok)' : '#E09186') + '">' + esc(a.st) + '</small></div></div>'; }).join('') + '</div>';
+    h += reqHtml(r);
+    if (done.length) h += '<h2>Авансы — решено</h2><div class="list">' + done.map(function (a) { return '<div class="li" style="cursor:default"><div class="t"><b>' + esc(a.emp) + '</b><small>' + esc(a.at) + ' · ' + esc(a.who) + ' ' + esc(a.when) + '</small></div><div class="r">' + money(a.sum) + '<small style="color:' + (a.st === 'одобрено' ? 'var(--ok)' : '#E09186') + '">' + esc(a.st) + '</small></div></div>'; }).join('') + '</div>';
     $('main').innerHTML = h;
   });
 }
@@ -1405,9 +1534,9 @@ function drawSet() {
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
-  h += termSetHtml() + passHtml();
+  h += qrSetHtml() + termSetHtml() + passHtml();
   h += '<div style="position:sticky;bottom:90px;margin-top:18px"><button class="btn wide" id="sSave" onclick="setSave()">Сохранить настройки</button></div>';
-  $('main').innerHTML = h;
+  $('main').innerHTML = h; qrSetDraw();
 }
 function termSetHtml() {
   var T = D.term || { que: [] }, add = T.que.filter(function (q) { return q.act !== 'удалить'; }), del = T.que.filter(function (q) { return q.act === 'удалить'; });
@@ -1489,10 +1618,339 @@ function drawMore() {
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
 // на компьютере «Ещё» — внизу левого меню (на телефоне оно в нижнем ряду)
+/* ══ Vaqtida: сотрудник входит сам (номер → код в Telegram), видит только своё; отметка по QR (камера в приложении + место + случайное селфи) ══ */
+var DEV = (function () { try { var d = localStorage.getItem('tbdev'); if (!/^[0-9a-f]{32}$/.test(d || '')) { d = ''; var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < 16; i++) d += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem('tbdev', d); } return d; } catch (e) { return 'f'.repeat(32); } })();
+function ESESS(v) { var k = 'tbe_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
+function isEmp() { return !KEY && !SESS() && !!ESESS(); }
+var ME = null, ETAB = 'today', EYM = '';
+function empPost(sid, body, cb) {
+  if (window.TB_FAKE_EMP) return TB_FAKE_EMP(sid, body, cb);
+  fetch('https://script.google.com/macros/s/' + sid + '/exec?api=tb', { method: 'POST', body: JSON.stringify(Object.assign({ dev: DEV }, body)) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
+// вход сотрудника: номер → (первый раз: «Старт» в боте и «Поделиться номером») → код из Telegram
+function empLogin(sid) {
+  var msg = function (t, good) { $('lm').innerHTML = t ? '<div class="msg' + (good ? ' good' : ' bad') + '">' + esc(t) + '</div>' : ''; };
+  $('lH').textContent = 'Вход сотрудника'; $('lSub').textContent = 'Ваш номер телефона — как его записал администратор. Код придёт в Telegram.';
+  $('lBody').innerHTML = '<label class="f"><span>Номер телефона</span><input class="inp" id="ePh" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>' +
+    '<button class="btn wide" id="eGo">Получить код</button><div style="margin-top:14px;text-align:center"><a href="#" class="lnkb" onclick="login();return false">← Вход администратора (пароль магазина)</a></div>';
+  var poll = null, nonce = '';
+  var codeForm = function (phone, name) {
+    if (poll) { clearTimeout(poll); poll = null; }
+    $('lH').textContent = name ? name + ', введите код' : 'Введите код';
+    $('lSub').textContent = 'Код пришёл в Telegram от бота Vaqtida. Он действует 10 минут.';
+    $('lBody').innerHTML = '<label class="f"><span>Код из Telegram</span><input class="inp" id="eCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:24px;letter-spacing:8px;text-align:center"></label><button class="btn wide" id="eOk">Войти</button>' +
+      '<div style="margin-top:14px;text-align:center"><a href="#" class="lnkb" onclick="empLogin(\'' + sid + '\');return false">Другой номер</a></div>';
+    var ok = function () {
+      var c = $('eCode').value.replace(/\D/g, ''); if (c.length !== 6) return msg('Код — 6 цифр.');
+      $('eOk').disabled = true;
+      empPost(sid, { fn: 'empCode', phone: phone, code: c }, function (r) {
+        if ($('eOk')) $('eOk').disabled = false;
+        if (!r.ok) return msg(r.error);
+        if (r.wait) { $('lBody').innerHTML = ''; return msg(r.msg, true); }
+        useSid(sid); ESESS(r.esess); ME = null;
+        $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg><h1 style="margin-top:18px">Здравствуйте, ' + esc(r.name) + '!</h1><div class="sub">Vaqtida · ' + esc(r.store) + '</div></div>';
+        setTimeout(function () { empBoot(); }, 1100);
+      });
+    };
+    $('eOk').onclick = ok; $('eCode').oninput = function () { if (this.value.replace(/\D/g, '').length === 6) ok(); }; $('eCode').focus();
+  };
+  var step = function (phone) {
+    empPost(sid, { fn: 'empStart', phone: phone, nonce: nonce }, function (r) {
+      if (!$('lBody')) return;
+      if (!r.ok) { if ($('eGo')) $('eGo').disabled = false; return msg(r.error); }
+      if (r.sent) { msg(''); return codeForm(phone, r.name); }
+      nonce = r.nonce;
+      if (!$('eBot')) {
+        $('lH').textContent = (r.name ? r.name + ', ' : '') + 'подключите Telegram';
+        $('lSub').textContent = 'Один раз: откройте бота Vaqtida, нажмите «Старт», затем «Поделиться номером». Код придёт туда.';
+        $('lBody').innerHTML = '<a class="btn wide" id="eBot" href="' + esc(r.link) + '" target="_blank" rel="noopener">Открыть бота в Telegram</a><div class="help" id="eWait" style="margin-top:14px;text-align:center">Жду «Старт» и номер…</div>' +
+          '<div style="margin-top:14px;text-align:center"><a href="#" class="lnkb" onclick="empLogin(\'' + sid + '\');return false">Другой номер</a></div>';
+      }
+      poll = setTimeout(function () { if ($('eBot')) step(phone); }, 3000);
+    });
+  };
+  var go_ = function () {
+    var ph = $('ePh').value.trim(); if (ph.replace(/\D/g, '').length < 9) return msg('Введите номер полностью.');
+    if (!sid) return msg('Выберите магазин.');
+    $('eGo').disabled = true; msg(''); nonce = ''; step(ph);
+  };
+  $('eGo').onclick = go_; $('ePh').onkeydown = function (e) { if (e.key === 'Enter') go_(); }; $('ePh').focus();
+}
+function empLogout() { ESESS(''); ME = null; document.body.classList.remove('emp'); login(); }
+function eRun(fn, args, cb) {
+  post({ fn: fn, args: args || [] }, function (r) { cb(r); });
+}
+function empBoot() {
+  document.body.classList.remove('out'); document.body.classList.add('emp');
+  if (!$('ebar')) {
+    var b = document.createElement('nav'); b.className = 'ebar'; b.id = 'ebar';
+    b.innerHTML = [['today', 'i-today', 'Сегодня'], ['month', 'i-marks', 'Месяц'], ['money', 'i-sum', 'Зарплата'], ['more', 'i-more', 'Ещё']].map(function (x) {
+      return '<button data-e="' + x[0] + '" onclick="eGo(\'' + x[0] + '\')"><svg><use href="#' + x[1] + '"/></svg>' + x[2] + '</button>'; }).join('');
+    document.body.appendChild(b);
+  }
+  eGo('today');
+}
+function eGo(t, ym) {
+  ETAB = t; if (ym !== undefined) EYM = ym;
+  Array.prototype.forEach.call(document.querySelectorAll('#ebar button'), function (b) { b.classList.toggle('on', b.dataset.e === t); });
+  window.scrollTo(0, 0);
+  var draw = function () { ({ today: eToday, month: eMonth, money: eMoney, more: eMore })[t](); };
+  if (ME && (t !== 'month' || ME.ym === (EYM || ME.today.slice(0, 7)))) { draw(); }
+  else if (!ME) $('main').innerHTML = '<div class="load">Загружаю…</div>';
+  eRun('empMe', t === 'month' && EYM ? [EYM] : [], function (r) {
+    if (!r.ok) { if (/Нет доступа|войдите снова|закончился/i.test(r.error || '')) { ESESS(''); return login(r.error); } return fail(r); }
+    ME = r; $('storeT').textContent = r.store; if (ETAB === t) draw();
+  });
+}
+function eHead(t) { return '<div class="eyebrow">' + esc(ME.store) + ' · ' + esc(ME.me.name) + '</div><h1>' + t + '</h1>'; }
+function eToday() {
+  var d = ME.day, late = d.late ? '<span class="red">опоздание ' + d.late + ' мин</span>' : '';
+  var plan = d.start || d.end ? 'Работа ' + (d.start || '—') + ' — ' + (d.end || '—') : '';
+  var h = eHead('Сегодня, ' + dayName(ME.today)) + '<div class="sub">Сейчас ' + esc(ME.now) + (plan ? ' · ' + esc(plan) : '') + '</div>';
+  h += '<div class="etoday"><div class="est ' + esc(d.cls || '') + '">' + esc(String(d.st || '').replace(/ \(.*\)$/, '') || '—') + '</div>' +
+    (d.in ? '<div class="ein">Пришёл в <b>' + esc(d.in) + '</b>' + (late ? ' · ' + late : '') + (d.out ? '<br>Ушёл в <b>' + esc(d.out) + '</b>' : '') + '</div>' : '') +
+    (d.end && d.in && !d.out ? '<div class="help">Работать до ' + esc(d.end) + '</div>' : '') +
+    (d.marks.length ? '<div class="help">Отметки сегодня: ' + d.marks.map(esc).join(', ') + '</div>' : '') + '</div>';
+  h += ME.qr ? '<button class="btn wide ebig" onclick="qrScan()">Отметиться</button><div class="help" style="text-align:center;margin-top:8px">Отсканируйте QR, который висит в магазине. Обычная камера телефона не отмечает — только эта кнопка.</div>'
+    : '<div class="msg">Отметка — на терминале магазина.</div>';
+  if (ME.streak) h += '<div class="streak"><span>🔥</span><div><b>' + ME.streak + ' ' + dWord(ME.streak) + ' подряд вовремя</b><small>' + (ME.streak >= 5 ? 'Так держать!' : 'Не опаздывайте — серия растёт') + '</small></div></div>';
+  h += '<div class="kp3"><div><b>' + ME.free.left + '</b><span>свободных выходных осталось</span></div><div><b>' + ME.fines.length + '</b><span>штрафов в месяце</span></div></div>';
+  $('main').innerHTML = h;
+}
+function dWord(n) { return n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней'; }
+function eMonth() {
+  var ym = ME.ym, cur = ym === ME.today.slice(0, 7), by = {}; ME.days.forEach(function (d) { by[d.d] = d; });
+  var last = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate(), first = (new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).getDay() + 6) % 7;
+  var DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var h = eHead('Мой месяц') + '<div class="row" style="margin:6px 0 14px"><button class="btn ghost sm" onclick="eGo(\'month\',\'' + ymAdd(ym, -1) + '\')"' + (ME.hire && ymAdd(ym, -1) < ME.hire.slice(0, 7) ? ' disabled' : '') + '>‹</button><b style="min-width:130px;text-align:center;text-transform:capitalize">' + MONI[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4) + '</b>' +
+    '<button class="btn ghost sm" onclick="eGo(\'month\',\'' + ymAdd(ym, 1) + '\')"' + (cur ? ' disabled' : '') + '>›</button></div>';
+  h += '<div class="cg">' + ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(function (x) { return '<div class="wd">' + x + '</div>'; }).join('');
+  for (var i = 0; i < first; i++) h += '<div class="cd pad"></div>';
+  for (var n = 1; n <= last; n++) {
+    var key = ym + '-' + ('0' + n).slice(-2), d = by[key], x = key > ME.today ? { c: 'fut', t: '' } : calDay(d);
+    var tt = d && d.in ? esc(d.in) + '–' + esc(d.out || '…') : '';
+    h += '<div class="cd ' + x.c + (key <= ME.today && d && d.st ? ' tap' : '') + '"' + (key <= ME.today && d && d.st ? ' onclick="eDay(\'' + key + '\')"' : '') + '><div class="dn">' + n + '<small>' + DN[new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, n).getDay()] + '</small></div>' +
+      (tt ? '<div class="tt">' + tt + '</div>' : '') + '<div class="lb">' + esc(x.t) + '</div></div>';
+  }
+  h += '</div><div class="cleg"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:#ECC94B"></i>опоздал / ушёл раньше</span><span><i style="background:var(--red)"></i>не был</span><span><i style="background:#4A4640"></i>выходной, праздник, отпуск</span></div>' +
+    '<div class="help" style="margin-top:10px">Нажмите на день, чтобы оспорить.</div>';
+  $('main').innerHTML = h;
+}
+function eDay(k) {
+  var d = ME.days.filter(function (x) { return x.d === k; })[0] || {};
+  var f = ME.fines.filter(function (x) { return x.d === k; })[0];
+  sheet('<h3>' + dayName(k) + '</h3><div class="msg">' + esc(String(d.st || '').replace(/ \(.*\)$/, '')) + (d.in ? ' · ' + esc(d.in) + '–' + esc(d.out || '…') : '') + (d.note ? '<br><small>' + esc(d.note) + '</small>' : '') + (f ? '<br><b class="red">штраф ' + money(f.sum) + ' сум</b>' : '') + '</div>' +
+    '<button class="btn line wide" onclick="eDisp(\'' + k + '\',\'' + (f ? 'штраф' : 'день') + '\')">Оспорить</button><button class="btn ghost wide" style="margin-top:8px" onclick="closeSheet()">Закрыть</button>');
+}
+function eDisp(k, what) {
+  var R = ['я был, терминал не сработал', 'отпросился', 'другое'];
+  sheet('<h3>Оспорить ' + (what === 'штраф' ? 'штраф' : 'день') + ' · ' + ru(k) + '</h3><div id="dM"></div><div class="help" style="margin-bottom:10px">Заявка уйдёт администратору. Ответ придёт в Telegram.</div>' +
+    R.map(function (r, i) { return '<label class="chk" style="margin:8px 0"><input type="radio" name="dWhy" value="' + i + '"' + (i ? '' : ' checked') + ' onchange="$(\'dOwn\').style.display=this.value===\'2\'?\'block\':\'none\'"> ' + esc(r) + '</label>'; }).join('') +
+    '<label class="f" id="dOwn" style="display:none"><span>Своё</span><input class="inp" id="dTxt" maxlength="200"></label>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="dGo" onclick="eDispGo(\'' + k + '\',\'' + what + '\')">Отправить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function eDispGo(k, what) {
+  var i = (document.querySelector('input[name=dWhy]:checked') || {}).value, why = i === '2' ? val('dTxt') : ['я был, терминал не сработал', 'отпросился'][+i];
+  if (!why) return ($('dM').innerHTML = '<div class="msg bad">Напишите причину.</div>');
+  $('dGo').disabled = true;
+  eRun('empDispute', [ru(k), what, why], function (r) {
+    if (!r.ok) { $('dGo').disabled = false; return ($('dM').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
+    closeSheet(); toast(r.msg); ME = null; eGo(ETAB);
+  });
+}
+function eMoney() {
+  var m = ME.money, row = function (a, b, c) { return '<div class="br"><span>' + a + '</span><b class="' + (c || '') + '">' + b + '</b></div>'; };
+  var h = eHead('Зарплата · ' + MONI[+ME.ym.slice(5, 7) - 1]) + '<div class="board">' +
+    (m.oklad != null ? row('Оклад', money(m.oklad)) : '') + row('Штрафы', m.shtrafy ? '−' + money(m.shtrafy) : '0', m.shtrafy ? 'red' : '') + (m.vychet ? row('Вычеты за пропуски', '−' + money(m.vychet), 'red') : '') +
+    row('Премии', m.premii ? '+' + money(m.premii) : '0') + row('Выдано', money(m.vydano)) + (m.ostatok != null ? row('Остаток', money(m.ostatok), 'gold') : '') + '</div>' +
+    (m.oklad == null ? '<div class="help">Сумму оклада и остаток магазин не показывает.</div>' : '');
+  h += '<h2>Штрафы</h2>' + (ME.fines.length ? '<div class="list">' + ME.fines.map(function (f) {
+    return '<div class="li" onclick="eDisp(\'' + f.d + '\',\'штраф\')"><div class="t"><b>' + ru(f.d) + '</b><small>' + esc(f.note || '') + '</small></div><div class="r red">−' + money(f.sum) + '<small>оспорить</small></div></div>'; }).join('') + '</div>' : '<div class="msg good">Штрафов нет 👍</div>');
+  h += '<h2>Свободные выходные</h2><div class="msg">Осталось ' + ME.free.left + ' из ' + ME.free.allowed + ' в этом месяце.</div>';
+  $('main').innerHTML = h;
+}
+function eMore() {
+  var h = eHead('Ещё') + '<div class="list">' +
+    '<div class="li" onclick="eAdv()"><div class="av">₊</div><div class="t"><b>Попросить аванс</b><small>решение придёт в Telegram</small></div></div></div>';
+  if (ME.adv.length) h += '<h2>Мои авансы</h2><div class="list">' + ME.adv.map(function (a) { return '<div class="li" style="cursor:default"><div class="t"><b>' + money(a.sum) + '</b><small>' + esc(a.at) + (a.note ? ' · ' + esc(a.note) : '') + '</small></div><div class="r"><small>' + esc(a.st) + '</small></div></div>'; }).join('') + '</div>';
+  if (ME.disp.length) h += '<h2>Мои споры</h2><div class="list">' + ME.disp.map(function (x) { return '<div class="li" style="cursor:default"><div class="t"><b>' + ru(x.d) + ' · ' + esc(x.what) + '</b><small>' + esc(x.why) + (x.ans ? ' → ' + esc(x.ans) : '') + '</small></div><div class="r"><small class="' + (x.st === 'подтверждено' ? 'okc' : x.st === 'отклонено' ? 'red' : '') + '">' + esc(x.st) + '</small></div></div>'; }).join('') + '</div>';
+  h += '<div class="set" style="margin-top:18px"><div class="h">Язык</div><label class="f">' + langSel('eLang') + '</label></div>' +
+    '<div class="list"><div class="li" onclick="empLogout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>войти снова — по коду из Telegram</small></div></div></div>';
+  $('main').innerHTML = h;
+}
+function eAdv() {
+  sheet('<h3>Попросить аванс</h3><div id="aM"></div><label class="f"><span>Сумма, сум</span><input class="inp" id="aSum" inputmode="numeric"></label><label class="f"><span>Зачем (по желанию)</span><input class="inp" id="aNote" maxlength="200"></label>' +
+    '<div class="row"><button class="btn" id="aGo" onclick="eAdvGo()">Отправить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function eAdvGo() {
+  $('aGo').disabled = true;
+  eRun('empAdv', [val('aSum').replace(/\s/g, ''), val('aNote')], function (r) {
+    if (!r.ok) { $('aGo').disabled = false; return ($('aM').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
+    closeSheet(); toast(r.msg || 'Отправлено'); ME = null; eGo('more');
+  });
+}
+
+/* ── «Отметиться»: камера в приложении → QR → место → (селфи) → итог на весь экран ── */
+var QS = null;
+function libLoad(url, test, cb) { if (test()) return cb(); var s = document.createElement('script'); s.src = url; s.onload = function () { cb(); }; s.onerror = function () { cb('Нет связи: не загрузилась часть окошка. Проверьте интернет.'); }; document.head.appendChild(s); }
+function qrOver(html) { var o = $('qro'); if (!o) { o = document.createElement('div'); o.id = 'qro'; o.className = 'qro'; document.body.appendChild(o); } o.innerHTML = html; return o; }
+function qrClose() { if (QS) { try { QS.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} QS.stop = 1; QS = null; } var o = $('qro'); if (o) o.remove(); }
+function qrResult(ok, text, sub) {
+  qrClose();
+  var o = qrOver('<div class="qres ' + (ok ? ok : 'bad') + '"><div class="qi">' + (ok ? (ok === 'late' ? '⏰' : '✓') : '✕') + '</div><div class="qt">' + esc(text) + '</div>' + (sub ? '<div class="qs">' + esc(sub) + '</div>' : '') +
+    '<button class="btn wide" onclick="qrClose();ME=null;eGo(\'today\')">Готово</button></div>');
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 80 : [80, 60, 80]); } catch (e) {}
+  return o;
+}
+function qrScan() {
+  qrOver('<div class="qcam"><video id="qv" playsinline muted></video><div class="qframe"></div><div class="qhint">Наведите камеру на QR магазина</div><button class="btn ghost qx" onclick="qrClose()">Отмена</button></div>');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return qrResult('', 'Камера недоступна', 'Откройте Vaqtida в Chrome или Safari и разрешите камеру.');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (st) {
+    QS = { stream: st }; var v = $('qv'); v.srcObject = st; v.play();
+    var det = 'BarcodeDetector' in window ? new BarcodeDetector({ formats: ['qr_code'] }) : null, cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    var found = function (txt) { if (!QS || QS.stop) return; QS.stop = 1; qrGot(txt); };
+    var tick = function () {
+      if (!QS || QS.stop) return;
+      if (v.readyState < 2) return setTimeout(tick, 150);
+      if (det) det.detect(v).then(function (c) { if (c && c[0]) found(c[0].rawValue); else setTimeout(tick, 200); }).catch(function () { det = null; tick(); });
+      else libLoad('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', function () { return !!window.jsQR; }, function (err) {
+        if (err) return qrResult('', err);
+        var w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h);
+        var c = jsQR(cx.getImageData(0, 0, w, h).data, w, h); if (c && c.data) found(c.data); else setTimeout(tick, 200);
+      });
+    };
+    tick();
+  }).catch(function () { qrResult('', 'Нет доступа к камере', 'Разрешите камеру для этого сайта (значок 🔒 в адресной строке) и нажмите «Отметиться» снова.'); });
+}
+function qrParse(t) { var m = /[?&]s=([\w-]+)/.exec(t || ''), q = /[?&]q=([0-9a-f]{20})/.exec(t || ''); return m && q ? { s: m[1], q: q[1] } : null; }
+function qrGot(txt) {
+  var p = qrParse(txt);
+  if (!p) return qrResult('', 'Это не QR Vaqtida', 'Сканируйте QR, который висит в магазине.');
+  if (p.s !== SID) return qrResult('', 'Это QR другого магазина', 'Вы вошли в «' + (ME ? ME.store : storeName(SID)) + '».');
+  qrOver('<div class="qres wait"><div class="spin"></div><div class="qt">Проверяю место…</div></div>');
+  if (!navigator.geolocation) return qrResult('', 'Без местоположения отметка не принимается', 'Этот браузер не даёт местоположение.');
+  navigator.geolocation.getCurrentPosition(function (pos) { qrSend(p.q, pos.coords, '', ''); }, function (e) {
+    qrResult('', 'Без местоположения отметка не принимается', e && e.code === 1 ? 'Разрешите доступ к местоположению для этого сайта (значок 🔒 в адресной строке → Местоположение → Разрешить) и включите геолокацию в телефоне.' : 'Телефон не смог определить место. Включите геолокацию и попробуйте снова.');
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+}
+function qrSend(q, c, nonce, photo) {
+  qrOver('<div class="qres wait"><div class="spin"></div><div class="qt">' + (photo ? 'Отправляю снимок…' : 'Проверяю место…') + '</div></div>');
+  eRun('empMark', [q, c.latitude, c.longitude, c.accuracy, nonce, photo], function (r) {
+    if (!r.ok) return qrResult('', /не в магазине/.test(r.error || '') ? 'Вы не в магазине, отметка не принята' : r.error, /не в магазине/.test(r.error || '') ? r.error.replace(/^Вы не в магазине, отметка не принята \(?/, '').replace(/\)\.?$/, '') : '');
+    if (r.needSelfie) return selfieTake(function (img) { qrSend(q, c, r.nonce, img); });
+    qrResult(r.cls === 'late' ? 'late' : 'ok', r.text);
+  });
+}
+// селфи: фронтальная камера, только живой кадр (выбора из галереи нет), JPEG ≤ 150 КБ
+function selfieTake(cb) {
+  qrOver('<div class="qcam"><video id="sv" playsinline muted style="transform:scaleX(-1)"></video><div class="qoval"></div><div class="qhint">Проверка: сделайте снимок лица</div>' +
+    '<button class="btn qshot" id="sGo" disabled>Сделать снимок</button><button class="btn ghost qx" onclick="qrClose()">Отмена</button></div>');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } }, audio: false }).then(function (st) {
+    QS = { stream: st }; var v = $('sv'); v.srcObject = st; v.play();
+    v.onplaying = function () { $('sGo').disabled = false; };
+    $('sGo').onclick = function () {
+      var w = 480, h = Math.round(v.videoHeight * w / v.videoWidth) || 640, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(v, 0, 0, w, h);
+      var qv = 0.8, img = cv.toDataURL('image/jpeg', qv);
+      while (img.length * 0.75 > 148000 && qv > 0.3) { qv -= 0.1; img = cv.toDataURL('image/jpeg', qv); }
+      try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      QS = null; cb(img);
+    };
+  }).catch(function () { qrResult('', 'Нет доступа к камере', 'Для отметки нужен снимок лица. Разрешите камеру и отметьтесь снова.'); });
+}
+
+/* ── владелец/администратор: «Отметка по QR» в «Настройках», QR на печать ── */
+function qrUrl() { return location.origin + location.pathname + '?s=' + SID + '&q=' + D.qr; }
+function qrSvg(txt, cb) {
+  libLoad('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', function () { return !!window.qrcode; }, function (err) {
+    if (err) return cb('', err);
+    var q = qrcode(0, 'M'); q.addData(txt); q.make(); cb(q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }));
+  });
+}
+function qrSetHtml() {
+  var by = {}; D.set.forEach(function (x) { by[x.k] = x; });
+  var v = function (k) { return by[k] ? by[k].v : ''; }, sp = v('sposob');
+  return '<h2 id="qrS">Отметка по QR</h2>' +
+    '<div class="set"><div class="h">Способ отметки</div><div class="help">«QR» — сотрудник нажимает «Отметиться» в Vaqtida и сканирует QR магазина; проверяются место (геолокация) и его телефон. Wi-Fi магазина пока не проверяется.</div>' +
+      '<label class="f"><select class="inp" id="s_sposob">' + [['', '— не задано (терминал) —'], ['Терминал', 'Терминал'], ['QR', 'QR'], ['Оба', 'Оба']].map(function (o) { return '<option value="' + o[0] + '"' + (sp === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="set"><div class="h">Место магазина</div><div class="help">Нажмите, стоя в магазине, с телефона (геолокация включена). Сейчас: <b id="qpT">' + esc(v('qrPoint') || 'не отмечено') + '</b></div>' +
+      '<input type="hidden" id="s_qrPoint" value="' + esc(v('qrPoint')) + '"><button class="btn line" onclick="qrPointGo()">Отметить место магазина</button><div id="qpM"></div></div>' +
+    '<div class="f2"><div class="set"><div class="h">Радиус, м</div><div class="help">Пусто — 100 м.</div><label class="f"><input class="inp" id="s_qrRadius" inputmode="numeric" value="' + esc(v('qrRadius')) + '" placeholder="100"></label></div>' +
+      '<div class="set"><div class="h">Селфи при отметке, %</div><div class="help">Пусто — 20 %, 0 — никогда.</div><label class="f"><input class="inp" id="s_selfie" inputmode="numeric" value="' + esc(v('selfie')) + '" placeholder="20"></label></div></div>' +
+    '<div class="set"><div class="h">Сотруднику видны оклад и остаток</div><label class="f"><select class="inp" id="s_zpShow">' + [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']].map(function (o) { return '<option value="' + o[0] + '"' + (v('zpShow') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="set"><div class="h">QR магазина</div><div class="help">Повесьте у входа. QR постоянный; «Сменить QR» — старый перестанет работать (распечатайте новый).</div><div class="qrbox" id="qrBox"><div class="load">QR…</div></div>' +
+      '<div class="row"><button class="btn line" onclick="qrPrint()">Распечатать (A4)</button><button class="btn red" onclick="qrNewGo()">Сменить QR</button></div></div>' +
+    '<div class="set"><div class="h">Вход сотрудников</div><div class="help">' + (D.empOn ? 'Включён: сотрудник входит по номеру телефона, код — от бота @' + esc(D.bot) + '.' : 'Пока выключен — включает владелец (нужен бот Vaqtida). До этого сотрудники в Vaqtida не входят.') + '</div></div>';
+}
+function qrSetDraw() { if (!$('qrBox')) return; qrSvg(qrUrl(), function (svg, err) { if ($('qrBox')) $('qrBox').innerHTML = svg || '<div class="msg bad">' + esc(err) + '</div>'; }); }
+function qrPointGo() {
+  var m = function (t, bad) { $('qpM').innerHTML = '<div class="msg' + (bad ? ' bad' : ' good') + '" style="margin-top:8px">' + esc(t) + '</div>'; };
+  if (!navigator.geolocation) return m('Этот браузер не даёт местоположение.', 1);
+  m('Определяю место…');
+  navigator.geolocation.getCurrentPosition(function (p) {
+    var c = p.coords, s = c.latitude.toFixed(6) + ', ' + c.longitude.toFixed(6);
+    $('s_qrPoint').value = s; $('qpT').textContent = s;
+    m('Место отмечено (точность ±' + Math.round(c.accuracy) + ' м). Нажмите «Сохранить настройки».' + (c.accuracy > 50 ? ' Точность слабая — лучше нажать ещё раз у окна или на улице у входа.' : ''));
+  }, function (e) { m(e && e.code === 1 ? 'Разрешите доступ к местоположению для этого сайта и нажмите ещё раз.' : 'Не получилось определить место. Включите геолокацию и попробуйте снова.', 1); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+}
+function qrNewGo() {
+  if (!confirm('Сменить QR? Старый перестанет работать — повесьте новый.')) return;
+  run('qrNew', function (r) { if (!r.ok) return toast(r.error); D.qr = r.qr; if (CACHE['init|[]']) CACHE['init|[]'].qr = r.qr; keep(); qrSetDraw(); toast(r.msg); });
+}
+function qrPrint() {
+  qrSvg(qrUrl(), function (svg, err) {
+    if (err) return toast(err);
+    var w = window.open('', '_blank'); if (!w) return toast('Разрешите всплывающие окна');
+    var logo = document.getElementById('logo').outerHTML.replace('<symbol', '<svg').replace(/<\/symbol>$/, '</svg>');
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vaqtida — QR ' + esc(D.store) + '</title><style>@page{size:A4;margin:16mm}body{font-family:system-ui,Arial,sans-serif;text-align:center;color:#111;margin:0}' +
+      '.l{width:260px;margin:10mm auto 6mm}.l svg{width:100%;height:auto}h1{font-size:34px;margin:4mm 0 2mm}h2{font-size:24px;font-weight:600;margin:0 0 8mm;color:#444}.q{width:130mm;margin:0 auto}.q svg{width:100%;height:auto}p{font-size:16px;color:#555;margin-top:8mm}</style></head><body>' +
+      '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C99A3E"/><stop offset=".5" stop-color="#A67A2E"/><stop offset="1" stop-color="#7A5520"/></linearGradient></defs></svg>' +
+      '<div class="l">' + logo + '</div><h1>Отметьтесь в Vaqtida</h1><h2>Vaqtida ilovasida belgilaning · ' + esc(D.store) + '</h2><div class="q">' + svg + '</div>' +
+      '<p>Откройте Vaqtida → «Отметиться» → наведите камеру. Обычная камера телефона не отмечает.<br>Vaqtida → «Belgilanish» → kamerani QR ga qarating.</p><script>setTimeout(function(){print()},400)<\/script></body></html>');
+    w.document.close();
+  });
+}
+// QR открыт обычной камерой телефона — подсказать, отметки нет
+function qrOutside() {
+  var p = qrParse(location.search); if (!p) return false;
+  try { history.replaceState(null, '', location.pathname + '?s=' + p.s); } catch (e) {}
+  setTimeout(function () { toast('Чтобы отметиться: откройте Vaqtida и нажмите «Отметиться» — обычная камера телефона не отмечает.'); }, 600);
+  return true;
+}
+/* ── «Споры» и «Новые телефоны» (в «Авансах») ── */
+function reqHtml(r) {
+  var wait = (r.disp || []).filter(function (x) { return x.st === 'ждёт'; }), done = (r.disp || []).filter(function (x) { return x.st !== 'ждёт'; }).slice(0, 10);
+  var h = '<h2>Споры сотрудников</h2>' + (wait.length ? '<div class="list">' + wait.map(function (x) {
+    return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="av">' + esc(initials(x.emp)) + '</div><div class="t"><b>' + esc(x.emp) + ' · ' + ru(x.d) + ' · ' + esc(x.what) + '</b><small>' + esc(x.at) + ' · «' + esc(x.why) + '»</small></div>' +
+      '<div class="row" style="width:100%;justify-content:flex-end"><button class="btn sm" onclick="dispForm(\'' + x.key + '\',\'' + esc(x.emp).replace(/'/g, '') + '\',\'' + x.d + '\')">Подтвердить</button><button class="btn red sm" onclick="dispNo(\'' + x.key + '\')">Отклонить</button></div></div>'; }).join('') + '</div>' : '<div class="msg">Споров нет.</div>');
+  if (done.length) h += '<div class="list" style="margin-top:8px">' + done.map(function (x) { return '<div class="li" style="cursor:default"><div class="t"><b>' + esc(x.emp) + ' · ' + ru(x.d) + '</b><small>«' + esc(x.why) + '» → ' + esc(x.ans || '') + ' · ' + esc(x.who) + '</small></div><div class="r"><small class="' + (x.st === 'подтверждено' ? 'okc' : 'red') + '">' + esc(x.st) + '</small></div></div>'; }).join('') + '</div>';
+  if ((r.dev || []).length) h += '<h2>Новые телефоны</h2><div class="list">' + r.dev.map(function (x) {
+    return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="t"><b>' + esc(x.name) + '</b><small>хочет войти с нового телефона · ' + esc(x.at) + '. Подтвердите, только если это точно он.</small></div>' +
+      '<div class="row" style="width:100%;justify-content:flex-end"><button class="btn sm" onclick="save(\'devDecide\',[\'' + x.id + '\',true],{keepSheet:true})">Подтвердить</button><button class="btn red sm" onclick="save(\'devDecide\',[\'' + x.id + '\',false],{keepSheet:true})">Отклонить</button></div></div>'; }).join('') + '</div>';
+  return h;
+}
+function dispForm(key, name, d) {
+  sheet('<h3>Подтвердить: ' + esc(name) + ', ' + ru(d) + '</h3><div class="help" style="margin-bottom:12px">Что исправить. Всё — в журнал правок; сотруднику — ответ в Telegram.</div>' +
+    '<label class="chk"><input type="checkbox" id="dfNo" checked> Снять штраф за этот день</label>' +
+    '<div class="f2" style="margin-top:12px"><label class="f"><span>Пришёл (если не отметился)</span><input class="inp" id="dfIn" placeholder="9:00" inputmode="numeric"></label><label class="f"><span>Ушёл</span><input class="inp" id="dfOut" placeholder="18:00" inputmode="numeric"></label></div>' +
+    '<div class="row"><button class="btn" onclick="save(\'dispDecide\',[\'' + key + '\',true,{noFine:$(\'dfNo\').checked,inT:val(\'dfIn\'),outT:val(\'dfOut\')}])">Подтвердить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function dispNo(key) {
+  sheet('<h3>Отклонить спор</h3><label class="f"><span>Причина (её увидит сотрудник)</span><input class="inp" id="dnWhy" maxlength="200"></label>' +
+    '<div class="row"><button class="btn red" onclick="if(!val(\'dnWhy\'))return toast(\'Напишите причину.\');save(\'dispDecide\',[\'' + key + '\',false,{why:val(\'dnWhy\')}])">Отклонить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function selfieShow(row) {
+  sheet('<h3>Селфи при отметке</h3><div id="sfB"><div class="load">Загружаю…</div></div><button class="btn ghost wide" style="margin-top:12px" onclick="closeSheet()">Закрыть</button>');
+  run('selfie', row, function (r) { if ($('sfB')) $('sfB').innerHTML = r.ok ? '<img src="' + r.img + '" style="width:100%;border-radius:14px">' : '<div class="msg bad">' + esc(r.error) + '</div>'; });
+}
+
 (function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.dataset.v = 'more'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ещё'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f);
   var sb = document.createElement('div'); sb.className = 'sub-b hid'; sb.id = 'subS'; sb.style.marginTop = 'auto'; b.style.marginTop = '6px'; f.parentNode.insertBefore(sb, b); f.style.marginTop = '8px'; } })();
 
-if (CACHE['init|[]'] && (KEY || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
+qrOutside();
+if (isEmp()) empBoot();
+else if (CACHE['init|[]'] && (KEY || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
 else go('today');
 </script>
 </body>
