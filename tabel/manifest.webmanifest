@@ -1,7 +1,7 @@
 {
-  "name": "Табель Бинокор",
-  "short_name": "Табель",
-  "description": "Табель сотрудников магазинов Бинокор",
+  "name": "Vaqtida",
+  "short_name": "Vaqtida",
+  "description": "Vaqtida — учёт прихода и ухода сотрудников / xodimlar davomati",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Табель Бинокор</title>
+<title>Vaqtida</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -11,14 +11,299 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Табель">
-<!-- Окошко табеля (05.12.2026). Источник — tabel/tbapp.html; на сайте — binokor-alisher.github.io/tabel/index.html.
+<meta name="apple-mobile-web-app-title" content="Vaqtida">
+<!-- Vaqtida — табель сотрудников (05.12.2026; до 05.12 — «Табель Бинокор»; магазины Бинокор — клиенты внутри). Окошко табеля. Источник — tabel/tbapp.html; на сайте — binokor-alisher.github.io/tabel/index.html.
      Сервер — веб-приложение скрипта табеля: ?s=<ID развёртывания>. Вход — ключ владельца из Гулдана (#k=…, после «#» на сайт
      не уходит); сервер сверяет его у Гулдана. Без ключа данных нет. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <script>
+/* ═══════════ ЯЗЫКИ (05.12.2026). Все тексты окошка — здесь, в одном словаре. ═══════════
+   Окошко пишет по-русски; на другом языке каждая надпись на экране переводится по словарю этого языка:
+     exact — фраза целиком (как видна на экране, без пробелов по краям);
+     re    — шаблоны для фраз с числами, датами и именами ($1… — что совпало; имена и данные таблиц не переводятся);
+     parts — кусочки для составных строк («опоздал 12 мин, ушёл раньше 5 мин»); берутся, только если переведено всё.
+   Новый язык: строка в TB_LANGS + словарь I18N.<код> такого же вида. Данные таблиц (имена, должности, листы) не переводятся. */
+var TB_LANGS = [['ru', 'Русский'], ['uz', "O'zbekcha"]];
+var I18N = { uz: {
+  title: 'Vaqtida',
+  months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
+  exact: {
+    // меню
+    'Сегодня': 'Bugun', 'Сотрудники': 'Xodimlar', 'Исправить отметку': 'Belgini tuzatish', 'Итоги месяца': 'Oy yakunlari', 'Авансы': 'Avanslar',
+    'Настройки': 'Sozlamalar', 'Ещё': 'Yana', 'Люди': 'Xodimlar', 'Отметки': 'Belgilar', 'Итоги': 'Yakunlar',
+    // подписка
+    'Без ограничений': 'Cheklovsiz', 'Подписка закончилась': 'Obuna tugadi', 'Подписка': 'Obuna',
+    // язык
+    'Язык': 'Til', 'Язык окошка на этом устройстве. Данные таблиц не переводятся.': "Shu qurilmadagi oyna tili. Jadvaldagi ma'lumotlar tarjima qilinmaydi.",
+    // общее
+    'Загружаю…': 'Yuklanmoqda…', 'Загружаю…': 'Yuklanmoqda…', 'Считаю…': 'Hisoblanmoqda…', 'Проверяю…': 'Tekshirilmoqda…', 'Проверяю магазин…': "Do'kon tekshirilmoqda…",
+    'Сохраняю…': 'Saqlanmoqda…', '✓ Сохранено': '✓ Saqlandi', 'Сохранено': 'Saqlandi', 'Без изменений': "O'zgarish yo'q", 'Записано.': 'Yozildi.',
+    'Ошибка': 'Xato', 'исправить': 'tuzatish', 'Закрыть': 'Yopish', 'Назад': 'Orqaga', 'Сохранить': 'Saqlash', 'Отмена': 'Bekor qilish', 'Добавить': "Qo'shish",
+    'Изменить': "O'zgartirish", 'Убрать': 'Olib tashlash', 'удалить': "o'chirish", 'Записать': 'Yozish', 'Исправить': 'Tuzatish', 'Пусто': "Bo'sh", 'Здесь пусто.': "Bu yerda bo'sh.",
+    'Никого': "Hech kim yo'q", 'Пока нет': "Hozircha yo'q", 'нет': "yo'q", 'да': 'ha', 'вы': 'siz', 'сейчас': 'hozir', 'Ссылка скопирована': 'Havola nusxalandi', 'Адрес скопирован': 'Manzil nusxalandi',
+    'посмотреть': "ko'rish", 'Открыть настройки →': 'Sozlamalarni ochish →', 'не задано': "berilmagan", 'как в общих': 'umumiydagidek', 'как в настройках': 'sozlamalardagidek',
+    '— не задано —': '— berilmagan —', '— не задано (да) —': '— berilmagan (ha) —', '— не задано (на проверку) —': '— berilmagan (tekshiruvga) —',
+    'дд.мм.гггг': 'kk.oo.yyyy', 'Нет такой команды': "Bunday buyruq yo'q", 'нет такой команды': "bunday buyruq yo'q",
+    // «Сегодня»
+    'Все сотрудники': 'Barcha xodimlar', 'Опоздали': 'Kechikkanlar', 'Отсутствуют': 'Kelmaganlar', 'ещё не пришёл': 'hali kelmadi', 'не пришёл': 'kelmadi',
+    'Лучшие месяца': 'Oyning eng yaxshilari', '· без опозданий': '· kechikishsiz', 'Неделя': 'Hafta', 'вовремя': "o'z vaqtida", 'опоздали, не было': 'kechikdi, kelmadi',
+    'Больше всего опозданий': "Eng ko'p kechikkanlar", 'Опозданий нет': "Kechikish yo'q", 'Добавьте первого сотрудника': "Birinchi xodimni qo'shing",
+    'Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход.': "Ism — ХОДИМЛАРdagi kabi, harfma-harf. Keyin — maosh, kelish va ketish vaqti.",
+    '+ Добавить через терминал': "+ Terminal orqali qo'shish", '+ Добавить через приложение (с фото)': "+ Ilova orqali qo'shish (rasm bilan)",
+    'выходной по графику': "jadval bo'yicha dam olish", 'выходной': 'dam olish', 'новый': 'yangi', 'на работе': 'ishda',
+    // календарь
+    'Вся карточка': "To'liq kartochka", 'опоздал / ушёл раньше': 'kechikdi / erta ketdi', 'выходной, праздник, отпуск': "dam olish, bayram, ta'til", 'не был': 'kelmagan',
+    'пропусков': 'kelmagan kun', 'ранних уходов': 'erta ketish', 'штрафы и вычеты, сум': "jarima va ushlanmalar, so'm", 'праздник': 'bayram', 'отпуск': "ta'til", 'больничный': 'kasallik varaqasi',
+    'проверить отметки': 'belgilarni tekshiring', 'проверить': 'tekshirish', 'свой выходной': "o'z dam olish kuni", 'свободный выходной': 'erkin dam olish kuni', 'сотрудник': 'xodim',
+    'пн': 'Du', 'вт': 'Se', 'ср': 'Ch', 'чт': 'Pa', 'пт': 'Ju', 'сб': 'Sh', 'вс': 'Ya',
+    // сотрудники
+    'Работают': 'Ishlayapti', 'Уволены': "Bo'shatilgan", 'Все': 'Hammasi', 'работает': 'ishlayapti', 'уволен': "bo'shatilgan", 'Пока никого': "Hozircha hech kim yo'q",
+    'Добавьте первого сотрудника — имя как в ХОДИМЛАР.': "Birinchi xodimni qo'shing — ism ХОДИМЛАРdagi kabi.",
+    'Новый сотрудник': 'Yangi xodim', 'Как его записать в терминал?': 'Uni terminalga qanday yozamiz?', 'Имя — как в ХОДИМЛАР, буква в букву': 'Ism — ХОДИМЛАРdagi kabi, harfma-harf',
+    'Должность': 'Lavozim', 'Оклад, сум': "Maosh, so'm", 'Телефон 1': 'Telefon 1', 'Телефон 2': 'Telefon 2', 'Дата приёма': 'Ishga olingan sana',
+    'Допуск, мин — только на приход (свой)': 'Ruxsat, daq — faqat kelishga (shaxsiy)', 'Приход и уход (свои)': 'Kelish va ketish (shaxsiy)', 'убрать день': 'kunni olib tashlash', '+ день': '+ kun',
+    'Пусто — как в настройках. По кругу — пара на каждый день круга («+ день»); «-» — выходной.': "Bo'sh — sozlamalardagidek. Navbat bilan — har bir kunga juftlik («+ kun»); «-» — dam olish.",
+    'Примечание': 'Izoh', 'Фото для терминала': 'Terminal uchun rasm', '📷 Камера': '📷 Kamera', 'Файл': 'Fayl', '№ в терминале': 'Terminaldagi №', '№ в терминале:': 'Terminaldagi №:',
+    'Номер даёт табель сам. На терминале:': "Raqamni dastur o'zi beradi. Terminalda:",
+    '(сотрудник смотрит в камеру). Статус — «ждёт регистрации»; станет «в терминале» с первой отметкой или кнопкой.': "(xodim kameraga qaraydi). Holati — «ro'yxatni kutmoqda»; birinchi belgi yoki tugma bilan «terminalda» bo'ladi.",
+    'Новый оклад — с даты': 'Yangi maosh — sanadan', 'Месяц посчитается частями: до даты — старый оклад, с даты — новый.': 'Oy qismlarga boʻlib hisoblanadi: sanagacha — eski maosh, sanadan — yangi.',
+    'Уволить': "Bo'shatish", 'Вернуть': 'Qaytarish', 'Вернуть на работу': 'Ishga qaytarish', 'Сотрудник не удаляется — история остаётся навсегда. Вернуть можно в любой момент.': "Xodim o'chirilmaydi — tarix doim saqlanadi. Istalgan vaqtda qaytarish mumkin.",
+    'Оклад и свободные выходные посчитаются с этой даты.': 'Maosh va erkin dam olish kunlari shu sanadan hisoblanadi.', 'Последний рабочий день': 'Oxirgi ish kuni', 'С какого дня работает': 'Qaysi kundan ishlaydi',
+    'Нужно фото для терминала — «Камера» или «Файл».': 'Terminal uchun rasm kerak — «Kamera» yoki «Fayl».', 'Фото больше 200 КБ — приблизьте лицо.': 'Rasm 200 KB dan katta — yuzni yaqinlashtiring.',
+    'Впишите имя.': 'Ismni yozing.', 'Приблизить': 'Yaqinlashtirish', 'Отметить: в терминале': 'Belgilash: terminalda', 'Удалён на терминале': "Terminalda o'chirildi",
+    'через терминал': 'terminal orqali', 'через приложение': 'ilova orqali', 'ждёт регистрации': "ro'yxatni kutmoqda", 'ждёт': 'kutmoqda', 'в терминале': 'terminalda',
+    'удалить из терминала': "terminaldan o'chirish", 'удалён': "o'chirilgan", 'Удалить из терминала': "Terminaldan o'chirish",
+    // сотрудник
+    'Отпустил': "Ruxsat berdim", 'Премия': 'Mukofot', 'Аванс': 'Avans', 'Этот месяц': 'Shu oy', 'Прошлый': "O'tgan", 'С начала года': 'Yil boshidan', 'Даты…': 'Sanalar…',
+    'оклад': 'maosh', 'штрафы и вычеты': 'jarima va ushlanmalar', 'выдано': 'berildi', 'остаток': 'qoldiq', 'Положено на сегодня:': 'Bugungacha hisoblangan:',
+    '(оклад за прошедшие дни − штрафы − вычеты + премии − выдано)': "(o'tgan kunlar maoshi − jarimalar − ushlanmalar + mukofotlar − berilgan)", 'Календарь': 'Taqvim',
+    'пришёл': 'keldi', 'опоздал': 'kechikdi', 'пропуск': 'kelmagan', 'выходной / праздник / отпуск': "dam olish / bayram / ta'til", 'штраф': 'jarima',
+    'По месяцам': "Oylar bo'yicha", 'Месяц': 'Oy', 'Оклад': 'Maosh', 'Опозд.': 'Kech.', 'Пропуски': 'Kelmagan', 'Штрафы': 'Jarimalar', 'Вычет': 'Ushlanma', 'Премии': 'Mukofotlar',
+    'Положено': 'Hisoblangan', 'Выдано': 'Berildi', 'Остаток': 'Qoldiq', 'По дням': "Kunlar bo'yicha", 'Дата': 'Sana', 'Приход–уход': 'Kelish–ketish', 'Пришёл': 'Keldi', 'Ушёл': 'Ketdi',
+    'Часы': 'Soat', 'Обед': 'Tushlik', 'Отпросился': "Ruxsat so'radi", 'Статус': 'Holat', 'Штраф': 'Jarima',
+    'Красным: опоздание (+мин), ранний уход (−мин), опоздание с обеда и с отпроса (+мин). Серым +мин у «Ушёл» — переработка (для сведения).': "Qizil: kechikish (+daq), erta ketish (−daq), tushlik va ruxsatdan kechikish (+daq). Kulrang +daq «Ketdi»da — ortiqcha ish (ma'lumot uchun).",
+    'Отпускали': 'Ruxsat berilgan', 'История зарплаты': 'Maosh tarixi', 'приём': 'ishga olish', 'Ни разу не опоздал': 'Bir marta ham kechikmagan', 'владелец': 'egasi', 'увольнение': "bo'shatish", 'возврат': 'qaytarish', 'Свои настройки': 'Shaxsiy sozlamalar',
+    'Пусто — как в общих настройках. Приход, уход и допуск — в «Изменить».': "Bo'sh — umumiy sozlamalardagidek. Kelish, ketish va ruxsat — «O'zgartirish»da.", 'Сохранить свои настройки': 'Shaxsiy sozlamalarni saqlash',
+    'контакты не указаны': "kontaktlar ko'rsatilmagan", 'Приход и уход не заданы': 'Kelish va ketish berilmagan', 'за период': 'davr uchun', 'дней': 'kun', '+ премия': '+ mukofot',
+    'Приход — уход:': 'Kelish — ketish:',
+    // премия, аванс, отпустил
+    'Сумма, сум (минус — отменить)': "Summa, so'm (minus — bekor qilish)", 'За месяц': 'Qaysi oy uchun', 'За что': 'Nima uchun', 'Сумма, сум': "Summa, so'm",
+    'Запись просьбы. Выдаёт касса — выдача придёт в журнал из «Кассы».': "So'rovni yozish. Pulni kassa beradi — berilgani «Kassa»dan jurnalga keladi.",
+    'Сотрудник отмечается на терминале на выход и на вход. Вернулся вовремя — без штрафа; позже — лишнее время будет «Опоздание с отпроса».': "Xodim terminalda chiqish va kirishni belgilaydi. Vaqtida qaytsa — jarimasiz; kechroq — ortiqcha vaqt «Ruxsatdan kechikish» bo'ladi.",
+    'С какого времени': 'Qaysi vaqtdan', 'На сколько': 'Qancha vaqtga', 'например 1:30 или 45 мин': 'masalan 1:30 yoki 45 daq', 'Причина': 'Sabab', 'например: к врачу': 'masalan: shifokorga', 'Отпустить': 'Ruxsat berish',
+    'Укажите, с какого времени и на сколько.': "Qaysi vaqtdan va qancha vaqtga ekanini ko'rsating.", 'Убрать «Отпустил»? В листе запись останется с пометкой «удалено».': "«Ruxsat berdim» olib tashlansinmi? Varaqda yozuv «o'chirildi» belgisi bilan qoladi.",
+    // отметки
+    'Пришёл / ушёл по дням. Терминал пишет сюда же; ручная правка — с пометкой и в журнал правок.': "Kunlar bo'yicha keldi / ketdi. Terminal ham shu yerga yozadi; qo'lda tuzatish — belgi bilan va tuzatishlar jurnaliga.",
+    'Сделать праздником': 'Bayram qilish', '★ Праздник — убрать': '★ Bayram — olib tashlash', 'обычный день': 'oddiy kun', 'выходной (разрешён)': 'dam olish (ruxsat berilgan)',
+    'Время': 'Vaqt', 'Вход': 'Kirish', 'Выход': 'Chiqish', 'Не знаю': 'Bilmayman', 'Укажите время.': "Vaqtni ko'rsating.", 'вручную': "qo'lda", 'терминал': 'terminal',
+    // итоги
+    'оклады': 'maoshlar', 'остаток к выдаче': 'berilishi kerak', 'Сотрудник': 'Xodim', 'Ранний уход': 'Erta ketish', 'Опозд. с обеда': 'Tushlikdan kech.', 'Опозд. с отпроса': 'Ruxsatdan kech.',
+    'Итого': 'Jami', 'Рейтинг дисциплины': 'Intizom reytingi', 'без нарушений': 'qoidabuzarliksiz', 'Нет сотрудников': "Xodimlar yo'q", 'Сначала добавьте сотрудников.': "Avval xodimlarni qo'shing.",
+    // авансы
+    'Просьбы сотрудников и решения. Выдаёт касса.': "Xodimlar so'rovlari va qarorlar. Pulni kassa beradi.", 'Ждут решения': 'Qaror kutmoqda', 'Новых просьб нет.': "Yangi so'rov yo'q.", 'Решено': 'Hal qilingan',
+    'Одобрить': "Ma'qullash", 'Отказать': 'Rad etish', '+ Записать аванс': '+ Avansni yozish', 'одобрено': "ma'qullandi", 'отказано': 'rad etildi',
+    // настройки
+    'Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.': "Hamma uchun umumiy. Xodimda istalganini o'zgartirish mumkin — uning kartochkasida. Bo'sh — qoida ishlamaydi; jarima summalarini siz yozasiz.",
+    'Учёт': 'Hisob', 'ID «Кассы» магазина': "Do'kon «Kassa»sining ID si", 'Одна ячейка: ID или ссылка на «Кассу» этого магазина. Табель её только читает.': "Bitta katak: shu do'kon «Kassa»sining ID si yoki havolasi. Dastur uni faqat o'qiydi.",
+    'Считать с даты': 'Qaysi sanadan hisoblash', 'До этой даты пропуски и штрафы не считаются (только отметки). Пусто — ничего не считается.': "Bu sanagacha kelmaslik va jarimalar hisoblanmaydi (faqat belgilar). Bo'sh — hech narsa hisoblanmaydi.",
+    'Приход и уход': 'Kelish va ketish', 'Приход и уход (время)': 'Kelish va ketish (vaqt)',
+    'Например 8:00 — 18:00 каждый день. По кругу — пара на каждый день круга («+ день»): 8:00—18:00, 9:00—19:00, 9:00—19:00; «-» в обоих — выходной. Опоздание — позже «Прихода» (с допуском); ранний уход — раньше «Ухода» (без допуска).': "Masalan har kuni 8:00 — 18:00. Navbat bilan — har bir kunga juftlik («+ kun»): 8:00—18:00, 9:00—19:00, 9:00—19:00; ikkalasida «-» — dam olish. Kechikish — «Kelish»dan keyin (ruxsat bilan); erta ketish — «Ketish»dan oldin (ruxsatsiz).",
+    'Начало круга (дата)': 'Navbat boshi (sana)', 'С этого дня идёт первый день круга «Прихода»/«Ухода». Пусто — 1-е число месяца.': "Shu kundan «Kelish»/«Ketish» navbatining birinchi kuni boshlanadi. Bo'sh — oyning 1-sanasi.",
+    'Допуск опоздания (мин)': 'Kechikishga ruxsat (daq)', 'Только на приход: например 10 — пришёл в 8:10 при «Приходе» 8:00 — не опоздание. На уход допуска нет.': "Faqat kelishga: masalan 10 — «Kelish» 8:00 bo'lsa, 8:10 da kelish kechikish emas. Ketishga ruxsat yo'q.",
+    'Пришёл раньше — может уйти раньше': 'Erta kelsa — erta ketishi mumkin',
+    '«да» (пусто — тоже да): пришёл на 20 мин раньше «Прихода» — может уйти на 20 мин раньше «Ухода». «нет» — уходить не раньше «Ухода».': "«ha» (bo'sh — ham ha): «Kelish»dan 20 daq oldin kelsa — «Ketish»dan 20 daq oldin ketishi mumkin. «yo'q» — «Ketish»dan oldin ketmaydi.",
+    'Обед (мин)': 'Tushlik (daq)', 'Например 30. На обед — выход и вход на терминале. Вернулся позже — лишние минуты = «Опоздание с обеда». Не отметился — обед не считается. Пусто — не считается.': "Masalan 30. Tushlikka — terminalda chiqish va kirish. Kech qaytsa — ortiqcha daqiqalar = «Tushlikdan kechikish». Belgilanmasa — tushlik hisoblanmaydi. Bo'sh — hisoblanmaydi.",
+    'Штрафы': 'Jarimalar', 'Штраф за опоздание (за раз)': 'Kechikish uchun jarima (har safar)', 'Сумма за одно опоздание. Пусто — без штрафа.': "Bitta kechikish uchun summa. Bo'sh — jarimasiz.",
+    'Нарастающий штраф за опоздание': 'Kechikish uchun ortib boruvchi jarima', 'Например «0, 20000, 50000»: 1-е платное — 0, 2-е — 20 000, дальше — 50 000. Если заполнено — вместо суммы выше.': "Masalan «0, 20000, 50000»: 1-pullik — 0, 2- — 20 000, keyin — 50 000. To'ldirilgan bo'lsa — yuqoridagi summa o'rniga.",
+    'Прощается опозданий в месяц': 'Oyiga kechiriladigan kechikishlar', 'Столько первых опозданий месяца — без штрафа.': 'Oyning shuncha birinchi kechikishi — jarimasiz.',
+    'Штраф за ранний уход (за раз)': 'Erta ketish uchun jarima (har safar)', 'Ранний уход — ушёл раньше «Ухода» (без допуска: 17:59 при 18:00 — ранний уход).': "Erta ketish — «Ketish»dan oldin ketdi (ruxsatsiz: 18:00 bo'lsa 17:59 — erta ketish).",
+    'Штраф за опоздание с обеда (за раз)': 'Tushlikdan kechikish uchun jarima (har safar)', 'Вернулся с обеда позже «Обеда (мин)». Пусто — без штрафа.': "Tushlikdan «Tushlik (daq)»dan kech qaytdi. Bo'sh — jarimasiz.",
+    'Штраф за опоздание с отпроса (за раз)': 'Ruxsatdan kechikish uchun jarima (har safar)', 'Отпустили («Отпустил» в окошке) — вернулся позже, чем отпустили. Пусто — без штрафа.': "Ruxsat berildi (oynada «Ruxsat berdim») — ruxsatdan kech qaytdi. Bo'sh — jarimasiz.",
+    'Выходные и пропуски': 'Dam olish va kelmaslik', 'Свободных выходных в месяц': 'Oyiga erkin dam olish kunlari',
+    'Например 2. Первые пропуски месяца — свободные выходные; дальше вычет за день = оклад ÷ (дней в месяце − свободных). Пусто — пропуски без вычета.': "Masalan 2. Oyning birinchi kelmagan kunlari — erkin dam olish; keyin bir kun uchun ushlanma = maosh ÷ (oydagi kunlar − erkin kunlar). Bo'sh — ushlanmasiz.",
+    'Забыл отметить уход': 'Ketishni belgilashni unutdi', '«полный день» (ушёл в «Уход») или «на проверку». Пусто — на проверку.': "«to'liq kun» («Ketish»da ketgan) yoki «tekshiruvga». Bo'sh — tekshiruvga.",
+    'на проверку': 'tekshiruvga', 'полный день': "to'liq kun", 'Доступ и сводка': 'Kirish va hisobot', 'Доступ Бобура': 'Boburga kirish',
+    '«да» — Бобур открывает этот табель (BOBJOHN). Только для BINOKOR M.': '«ha» — Bobur bu dasturni ochadi (BOBJOHN). Faqat BINOKOR M uchun.',
+    'Утренняя сводка владельцу (время)': 'Egasiga ertalabki hisobot (vaqt)', 'Например «10:00» — кто опоздал / не пришёл, в Гулдан. Пусто — не присылать.': "Masalan «10:00» — kim kechikdi / kelmadi, Guldanga. Bo'sh — yuborilmaydi.",
+    'Администратор магазина (меняет только владелец)': "Do'kon administratori (faqat egasi o'zgartiradi)", 'Администратор: имя': 'Administrator: ism',
+    'Входит в окошко по паролю магазина и может всё в этом табеле (кроме этих строк и пароля). В журнале правок — это имя.': "Do'kon paroli bilan kiradi va bu yerda hamma narsani qila oladi (bu qatorlar va paroldan tashqari). Tuzatishlar jurnalida — shu ism.",
+    'Администратор: телефон': 'Administrator: telefon', 'В виде +998 XX XXX XX XX.': "+998 XX XXX XX XX ko'rinishida.", 'Администратор: Telegram ID': 'Administrator: Telegram ID',
+    'Тогда Гулдан даст ему кнопку «Табель» (включает владелец).': "Shunda Guldan unga «Табель» tugmasini beradi (egasi yoqadi).", 'Администратору утренняя сводка': 'Administratorga ertalabki hisobot',
+    '«да» — та же сводка «кто опоздал / не пришёл» и ему в Телеграм (включает владелец).': "«ha» — «kim kechikdi / kelmadi» hisoboti unga ham Telegramga (egasi yoqadi).",
+    'Подписка (меняет только владелец)': "Obuna (faqat egasi o'zgartiradi)", 'Оплачено до': "To'langan sana (gacha)", 'Дата, до которой оплачен этот магазин. Пусто — без ограничений.': "Shu do'kon qaysi sanagacha to'langan. Bo'sh — cheklovsiz.",
+    'Терминал': 'Terminal', 'Терминал: модель': 'Terminal: model', 'Например «Hikvision DS-K1T343MWX». Пусто — терминала ещё нет.': "Masalan «Hikvision DS-K1T343MWX». Bo'sh — terminal hali yo'q.",
+    'Терминал: серийный №': 'Terminal: seriya №', 'С наклейки или из меню терминала («Система → Об устройстве»).': "Yorliqdan yoki terminal menyusidan («Tizim → Qurilma haqida»).",
+    'Hik-Connect: аккаунт': 'Hik-Connect: akkaunt', 'Телефон или почта аккаунта Hik-Connect, к которому привязан терминал. Ключи облака — отдельно (хранятся в скрипте, не в таблице).': "Terminal bog'langan Hik-Connect akkauntining telefoni yoki pochtasi. Bulut kalitlari — alohida (skriptda saqlanadi, jadvalda emas).",
+    'Добавить сотрудника': "Xodim qo'shish", '), лицо записываете на самом терминале. «Через приложение» — с фото, через облако Hik-Connect.': "), yuzni terminalning o'zida yozasiz. «Ilova orqali» — rasm bilan, Hik-Connect bulutidan.",
+    'Облако Hik-Connect: ключи': 'Hik-Connect buluti: kalitlar', 'App Key и Secret хранятся в скрипте, в таблице их нет и назад они не показываются. Сейчас:': "App Key va Secret skriptda saqlanadi, jadvalda yo'q va qayta ko'rsatilmaydi. Hozir:",
+    'вписаны': 'yozilgan', 'не вписаны': 'yozilmagan', 'Сохранить ключи': 'Kalitlarni saqlash', 'Проверить связь': "Aloqani tekshirish", 'Адрес для отметок с терминала': 'Terminal belgilari uchun manzil',
+    'Вписать в терминал:': 'Terminalga yozing:', 'Конфигурация → Сеть → Расширенные → HTTP Listening': 'Konfiguratsiya → Tarmoq → Kengaytirilgan → HTTP Listening',
+    '(или «Тревоги/события → HTTP»). Повторы не дублируются. Отметок от терминала ещё не было.': "(yoki «Signallar/hodisalar → HTTP»). Takrorlar ikki marta yozilmaydi. Terminaldan hali belgi kelmagan.",
+    'Скопировать адрес': 'Manzilni nusxalash', 'Время на терминале': 'Terminaldagi vaqt', '⏰ Проверьте:': '⏰ Tekshiring:', 'Система → Время': 'Tizim → Vaqt', '— часовой пояс': '— vaqt mintaqasi',
+    '(GMT+05:00) Ташкент / Asia/Tashkent': '(GMT+05:00) Toshkent / Asia/Tashkent', ', синхронизация по NTP. Иначе опоздания посчитаются неверно.': ", NTP orqali sinxronlash. Aks holda kechikishlar noto'g'ri hisoblanadi.",
+    'Очередь терминала': 'Terminal navbati', 'Отправится, когда подключим терминал. Сделали на терминале руками — «Сделано вручную».': "Terminal ulanganda yuboriladi. Terminalda qo'lda qilgan bo'lsangiz — «Qo'lda qilindi».",
+    'Сделано вручную': "Qo'lda qilindi", 'Уволенные. На терминале: Меню → Пользователи → № → Удалить.': "Bo'shatilganlar. Terminalda: Menyu → Foydalanuvchilar → № → O'chirish.",
+    'отправится, когда подключим терминал': 'terminal ulanganda yuboriladi', 'добавить с фото': "rasm bilan qo'shish", 'заменить фото': 'rasmni almashtirish',
+    'Пароль магазина': "Do'kon paroli", 'Поставить пароль': "Parol qo'yish", 'Сменить пароль': "Parolni o'zgartirish", 'Новый пароль': 'Yangi parol', 'Ещё раз': 'Yana bir marta', 'Показать пароль': "Parolni ko'rsatish",
+    'Пароль поставлен. Не короче 8 знаков. После смены все прежние входы по паролю закроются (кроме вашего); владелец из Гулдана входит всегда, ему придёт сообщение.': "Parol qo'yilgan. Kamida 8 belgi. O'zgartirilgach, parol bilan barcha oldingi kirishlar yopiladi (siznikidan tashqari); egasi Guldandan doim kiradi, unga xabar boradi.",
+    'Пароля пока нет — по общей ссылке в этот магазин не войти. Не короче 8 знаков. После смены все прежние входы по паролю закроются (кроме вашего); владелец из Гулдана входит всегда, ему придёт сообщение.': "Hozircha parol yo'q — umumiy havola orqali bu do'konga kirib bo'lmaydi. Kamida 8 belgi. O'zgartirilgach, parol bilan barcha oldingi kirishlar yopiladi (siznikidan tashqari); egasi Guldandan doim kiradi, unga xabar boradi.",
+    'Не короче 8 знаков.': 'Kamida 8 belgi.', 'Сохранить настройки': 'Sozlamalarni saqlash',
+    // ещё
+    'просьбы и решения': "so'rovlar va qarorlar", 'приход и уход, штрафы, терминал, пароль': 'kelish va ketish, jarimalar, terminal, parol', 'Сменить магазин': "Do'konni almashtirish",
+    'Выйти': 'Chiqish', 'забыть вход из Гулдана в этой вкладке': 'shu oynadagi Guldan kirishini unutish', 'на этом устройстве понадобится пароль': 'bu qurilmada parol kerak boʻladi',
+    'Скопировать ссылку для компьютера': 'Kompyuter uchun havolani nusxalash', 'со входом владельца, действует 7 дней — никому не пересылайте': "egasi kirishi bilan, 7 kun amal qiladi — hech kimga yubormang",
+    'по ней спросит пароль магазина': "u orqali do'kon paroli so'raladi", 'открыть': 'ochish', 'сейчас открыт': 'hozir ochiq',
+    // вход
+    'Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.': "Do'konni tanlang va uning parolini kiriting. Egasi — Guldandagi «Табель» tugmasi bilan oching.",
+    'Магазин': "Do'kon", '— выберите магазин —': "— do'konni tanlang —", 'Пароль': 'Parol', 'Войти': 'Kirish', 'Значок на телефон': 'Telefonga belgi',
+    'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).': "Android (Chrome): yuqori o'ngdagi ⋮ menyu → «Bosh ekranga qo'shish» (yoki «Ilovani o'rnatish»).",
+    'iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».': "iPhone (Safari): «Ulashish» ⬆ → «Bosh ekranga».",
+    'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».': "iPhone (Safari): pastdagi «Ulashish» ⬆ tugmasi → «Bosh ekranga» → «Qo'shish».",
+    'Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.': "Kompyuter (Chrome): manzil qatoridagi ⊕ «O'rnatish» belgisi — ish stolida yorliq paydo bo'ladi.",
+    'Придумайте пароль': "Parol o'ylab toping", 'У этого магазина пароля ещё нет. Придумайте его — дальше вход только по нему. Не короче 8 знаков.': "Bu do'konda hali parol yo'q. O'ylab toping — keyin kirish faqat u bilan. Kamida 8 belgi.",
+    'Сохранить и войти': 'Saqlash va kirish', 'Выберите магазин.': "Do'konni tanlang.", 'Введите пароль.': 'Parolni kiriting.',
+    'В этот магазин вы уже входили на этом устройстве — можно без пароля.': "Bu do'konga shu qurilmadan kirgansiz — parolsiz kirish mumkin.",
+    'этот магазин (по ссылке)': "shu do'kon (havola bo'yicha)",
+    'Табель этого магазина не отвечает: ещё не подключён или нет связи. Попробуйте позже.': "Bu do'kon javob bermayapti: hali ulanmagan yoki aloqa yo'q. Keyinroq urinib ko'ring.",
+    'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.': "Manzil yo'q. Guldandagi «Табель» tugmasi bilan oching.",
+    // ошибки и ответы сервера
+    'Пароль не подходит.': "Parol to'g'ri kelmadi.", 'Пароль — не короче 8 знаков.': "Parol — kamida 8 belgi.", 'Пароль — не короче 6 знаков.': 'Parol — kamida 6 belgi.',
+    'Пароли не совпадают — введите одинаково два раза.': "Parollar mos emas — ikki marta bir xil kiriting.", 'Не короче 8 знаков.': 'Kamida 8 belgi.', 'Без пробелов в начале и в конце.': "Boshida va oxirida bo'sh joy bo'lmasin.",
+    'У этого магазина пароль уже есть — войдите им.': "Bu do'konda parol allaqachon bor — u bilan kiring.", 'Пароль изменён. Прежние входы закрыты.': "Parol o'zgartirildi. Oldingi kirishlar yopildi.", 'Пароль поставлен.': "Parol qo'yildi.",
+    'Вход по паролю закончился — войдите снова.': 'Parol bilan kirish muddati tugadi — qaytadan kiring.', 'Слишком много неверных попыток — вход закрыт на час.': "Juda ko'p noto'g'ri urinish — kirish bir soatga yopildi.",
+    'Слишком много неверных ключей — вход закрыт на час.': "Juda ko'p noto'g'ri kalit — kirish bir soatga yopildi.", 'Только владелец из Гулдана.': 'Faqat Guldandagi egasi.', 'Это может только владелец.': 'Buni faqat egasi qila oladi.',
+    'Табель занят — попробуйте через минуту.': "Band — bir daqiqadan keyin urinib ko'ring.", 'Такая отметка уже есть.': 'Bunday belgi allaqachon bor.', 'Нет такого сотрудника.': "Bunday xodim yo'q.",
+    'Отметка не найдена (обновите экран).': 'Belgi topilmadi (ekranni yangilang).', 'Запись не найдена (обновите экран).': 'Yozuv topilmadi (ekranni yangilang).', 'Просьба не найдена.': "So'rov topilmadi.",
+    'Дата в будущем.': 'Sana kelajakda.', 'Дата — например 01.12.2026.': 'Sana — masalan 01.12.2026.', 'Нет даты.': "Sana yo'q.", 'Время — например 9:05.': 'Vaqt — masalan 9:05.', 'Оклад — число.': "Maosh — son.",
+    'Допуск — число минут.': 'Ruxsat — daqiqalar soni.', 'Сумма аванса — число.': "Avans summasi — son.", 'Сумма премии — число (минус — отменить).': 'Mukofot summasi — son (minus — bekor qilish).',
+    'С какого времени — например 12:00.': 'Qaysi vaqtdan — masalan 12:00.', 'На сколько — например «2 ч», «30 мин», «1:30».': 'Qancha vaqtga — masalan «2 soat», «30 daq», «1:30».',
+    'Впишите имя (как в ХОДИМЛАР, буква в букву).': 'Ismni yozing (ХОДИМЛАРdagi kabi, harfma-harf).', 'Нужно фото для терминала (камера или файл).': 'Terminal uchun rasm kerak (kamera yoki fayl).',
+    'Фото больше 200 КБ — уменьшите.': 'Rasm 200 KB dan katta — kichraytiring.', 'Фото слишком маленькое.': 'Rasm juda kichik.', 'Фото — снимок JPEG (камера или файл).': 'Rasm — JPEG surat (kamera yoki fayl).',
+    'Нужны оба: ключ (App Key) и секрет (Secret).': 'Ikkalasi kerak: kalit (App Key) va sir (Secret).', 'Ключи облака сохранены (в таблице их нет).': "Bulut kalitlari saqlandi (jadvalda yo'q).", 'Ключи облака убраны.': 'Bulut kalitlari olib tashlandi.',
+    'Отмечено: сделано': 'Belgilandi: bajarildi', 'Нет такой записи очереди.': "Navbatda bunday yozuv yo'q.", 'Статус: в терминале / ждёт регистрации / удалён.': "Holat: terminalda / ro'yxatni kutmoqda / o'chirilgan.",
+    'Отметка убрана (в листе осталась с пометкой «удалено»).': "Belgi olib tashlandi (varaqda «o'chirildi» belgisi bilan qoldi).", 'Запись «Отпустил» убрана (в листе осталась с пометкой «удалено»).': "«Ruxsat berdim» yozuvi olib tashlandi (varaqda «o'chirildi» belgisi bilan qoldi).",
+    'ID «Кассы»: вставьте ссылку или ID таблицы.': "«Kassa» ID si: jadval havolasi yoki ID sini qo'ying.", 'Telegram ID — только цифры.': 'Telegram ID — faqat raqamlar.', '«полный день» или «на проверку».': "«to'liq kun» yoki «tekshiruvga».",
+    'Время сводки — например 10:00.': 'Hisobot vaqti — masalan 10:00.', 'Нарастающий штраф: суммы через запятую.': "Ortib boruvchi jarima: summalar vergul bilan.", 'Листы обновлены': 'Varaqlar yangilandi',
+    'Вход по паролю не включён. Пароль ставят в «Настройках → Пароль магазина» (или владелец в Гулдане).': "Parol bilan kirish yoqilmagan. Parol «Sozlamalar → Do'kon paroli»da qo'yiladi (yoki egasi Guldanda).",
+    '«Считать с даты» — пока пропуски и штрафы не считаются': '«Qaysi sanadan hisoblash» — hozircha kelmaslik va jarimalar hisoblanmaydi',
+    '«Приход» и «Уход» — без них нет опозданий и ранних уходов': "«Kelish» va «Ketish» — ularsiz kechikish va erta ketish yo'q"
+  },
+  re: [
+    [/^Табель · (.+)$/, 'Vaqtida · $1'], [/^Vaqtida · (.+)$/, 'Vaqtida · $1'],
+    [/^Обновлено (.+)$/, 'Yangilandi $1'], [/^Сейчас (.+)$/, 'Hozir $1'], [/^Сегодня, (.+)$/, 'Bugun, $1'],
+    [/^Просьбы об авансе: (\d+) —$/, "Avans so'rovlari: $1 —"],
+    [/^(\d{2}\.\d{2}\.\d{4}): вовремя (\d+), опоздали (\d+), не было (\d+)$/, "$1: o'z vaqtida $2, kechikdi $3, kelmadi $4"],
+    [/^Подписка до (.+) · осталось (\d+) (?:день|дня|дней)$/, 'Obuna $1gacha · $2 kun qoldi'], [/^Подписка до (.+) · последний день$/, 'Obuna $1gacha · oxirgi kun'],
+    [/^Настройки ещё не заполнены: (.+)\.$/, function (a, x) { return "Sozlamalar hali to'ldirilmagan: " + x.split(/, (?=«)/).map(TR).join(', ') + '.'; }],
+    [/^приход (\d+:\d+)$/, 'kelish $1'], [/^Сохранено: (\d+)$/, 'Saqlandi: $1'], [/^(.+) · уволен (.+)$/, "$1 · bo'shatilgan $2"],
+    [/^отпущен с (\d+:\d+) до (\d+:\d+)(.*)$/, function (a, f, u, r) { return 'ruxsat ' + f + ' dan ' + u + ' gacha' + r.replace('(владелец)', '(egasi)'); }],
+    [/^⚑ (.+) — график не считается, пока не исправите \(«Изменить»\)\.$/, function (a, x) { return '⚑ ' + TR(x) + " — jadval hisoblanmayapti, tuzating («O'zgartirish»)."; }],
+    [/^«Приход»: непонятное время «(.*)»$/, "«Kelish»: tushunarsiz vaqt «$1»"], [/^«Уход»: непонятное время «(.*)»$/, "«Ketish»: tushunarsiz vaqt «$1»"], [/^уход (\d+:\d+)$/, 'ketish $1'],
+    [/^(.+): проверить отметки — (\d+) дн\.$/, '$1: belgilarni tekshiring — $2 kun'], [/^(.+): (.+) — график не считается, исправьте$/, "$1: $2 — jadval hisoblanmayapti, tuzating"],
+    [/^«Настройки»: (.+) — график не считается, исправьте$/, "«Sozlamalar»: $1 — jadval hisoblanmayapti, tuzating"],
+    [/^Уволить: (.+)$/, "Bo'shatish: $1"], [/^Вернуть: (.+)$/, 'Qaytarish: $1'], [/^Премия: (.+)$/, 'Mukofot: $1'], [/^Аванс: (.+)$/, 'Avans: $1'], [/^Отпустил: (.+)$/, 'Ruxsat berdim: $1'],
+    [/^Меню → Пользователи → Добавить → № (\d+) → Лицо\.?$/, "Menyu → Foydalanuvchilar → Qo'shish → № $1 → Yuz"],
+    [/^На терминале: Меню → Пользователи → Добавить → № (\d+) → Лицо\.$/, "Terminalda: Menyu → Foydalanuvchilar → Qo'shish → № $1 → Yuz."],
+    [/^Уволен — удалите его на терминале: Меню → Пользователи → № (\d+) → Удалить\.$/, "Bo'shatilgan — uni terminalda o'chiring: Menyu → Foydalanuvchilar → № $1 → O'chirish."],
+    [/^Сотрудник — на Hik-Connect \(облако терминала\)\. Пока терминал не подключён, запись ждёт в «Очереди терминала» — отправится, когда подключим\. № в терминале: (\d+)\. Лицо прямо, без очков и шапки, светлый фон\. Хранится на Диске владельца \(«Табель — фото»\)\.$/,
+      "Xodim — Hik-Connect'ga (terminal buluti). Terminal ulanmaguncha yozuv «Terminal navbati»da kutadi — ulanganda yuboriladi. Terminaldagi №: $1. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, och fon. Egasining Diskida saqlanadi («Табель — фото»)."],
+    [/^Новое фото уйдёт в очередь терминала\. Лицо прямо, без очков и шапки, светлый фон\. Хранится на Диске владельца \(«Табель — фото»\)\.$/, "Yangi rasm terminal navbatiga ketadi. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, och fon. Egasining Diskida saqlanadi («Табель — фото»)."],
+    [/^Заменить фото$/, 'Rasmni almashtirish'], [/^Терминал: (.*)$/, 'Terminal: $1'],
+    [/^Будет: 480×480, (\d+) КБ \(можно до 200 КБ\)$/, "Bo'ladi: 480×480, $1 KB (200 KB gacha mumkin)"],
+    [/^«Через терминал» — любая модель: табель даёт следующий № \(сейчас$/, "«Terminal orqali» — har qanday model: dastur keyingi № ni beradi (hozir"],
+    [/^№ в терминале (\d+)$/, 'Terminaldagi № $1'], [/^Общее: (.+)$/, 'Umumiy: $1'], [/^с (\d{2}\.\d{2}\.\d{4})$/, '$1 dan'], [/^уволен (\d{2}\.\d{2}\.\d{4})$/, "$1 bo'shatilgan"],
+    [/^(.+) · (\d{2}\.\d{2}\.\d{4})$/, '$1 · $2'],
+    [/^(\d{2}\.\d{2}\.\d{4}) · с (\d+:\d+) до (\d+:\d+)$/, '$1 · $2 dan $3 gacha'], [/^на (\d+:\d+) · (.*) · отпустил: (.+)$/, '$1 ga · $2 · ruxsat berdi: $3'],
+    [/^оклад · (.+)$/, 'maosh · $1'], [/^(\d{2}\.\d{2}\.\d{4}) · владелец$/, '$1 · egasi'],
+    [/^Не сохранено: (.+)$/, 'Saqlanmadi: $1'], [/^Нет связи: (.*)$/, "Aloqa yo'q: $1"], [/^Нет связи с табелем: (.*)$/, "Aloqa yo'q: $1"],
+    [/^сейчас: (.+)$/, 'hozir: $1'], [/^Табель · (.+)$/, 'Vaqtida · $1'], [/^Здравствуйте, (.+)!$/, 'Assalomu alaykum, $1!'], [/^Здравствуйте!$/, 'Assalomu alaykum!'],
+    [/^Добавлен: (.+?) — № в терминале (\d+), ждёт регистрации на терминале$/, "Qo'shildi: $1 — terminaldagi № $2, terminalda ro'yxatni kutmoqda"], [/^Добавлен: (.+?) — фото в очереди терминала$/, "Qo'shildi: $1 — rasm terminal navbatida"], [/^Добавлен: (.+)$/, "Qo'shildi: $1"],
+    [/^Отметка добавлена: (.+)$/, "Belgi qo'shildi: $1"], [/^Исправлено: (.+)$/, 'Tuzatildi: $1'], [/^Аванс (.+) — ждёт решения\.$/, 'Avans $1 — qaror kutmoqda.'], [/^Премия (.+?) — (.+)$/, 'Mukofot $1 — $2'],
+    [/^(.+): (в терминале|ждёт регистрации|удалён)$/, '$1: $2'],
+    [/^Связи с терминалом пока нет: (.+)$/, "Terminal bilan aloqa hozircha yo'q: $1"],
+    [/^Пароль табеля (.+) задан\. Прежние входы по паролю закрыты\.$/, "$1 paroli qo'yildi. Parol bilan oldingi kirishlar yopildi."],
+    [/^Нужно число: (.+)$/, 'Son kerak: $1'], [/^«(.+)» меняет только владелец\.$/, "«$1»ni faqat egasi o'zgartiradi."], [/^Уже решено: (.+)$/, 'Allaqachon hal qilingan: $1'],
+    [/^Сотрудник «(.+)» уже есть\.?$/, '«$1» xodimi allaqachon bor.'], [/^№ в терминале (.+) уже у (.+)\.?$/, 'Terminaldagi № $1 allaqachon $2 da.'],
+    [/^Приход\/Уход: (.+)$/, 'Kelish/Ketish: $1'],
+    [/^(\d+)-е — прощено$/, '$1- — kechirildi'],
+    [/^опозданий · (.+)$/, 'kechikish · $1'], [/^(\d+) раз$/, '$1 marta'], [/^(\d+) мин$/, '$1 daq'], [/^\+(\d+) мин$/, '+$1 daq'], [/^(\d+) ч$/, '$1 soat'],
+    [/^(\d+) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)$/, function (a, d, m) { return d + '-' + TR_MON(m); }],
+    [/^(январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь) (\d{4})$/, function (a, m, y) { var x = TR_MON(m); return x.charAt(0).toUpperCase() + x.slice(1) + ' ' + y; }],
+    [/^(январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь)$/, function (a, m) { var x = TR_MON(m); return x.charAt(0).toUpperCase() + x.slice(1); }]
+  ],
+  parts: [
+    [/раньше пришёл — раньше не уходит/g, 'erta kelsa ham erta ketmaydi'],
+    [/опозданий/g, 'kechikish'], [/пропусков/g, 'kelmagan kun'], [/ранних уходов/g, 'erta ketish'], [/с обеда/g, 'tushlikdan'], [/с отпроса/g, 'ruxsatdan'],
+    [/Приход — уход:/g, 'Kelish — ketish:'], [/\(только на приход\)/g, '(faqat kelishga)'], [/допуск/g, 'ruxsat'], [/обед/g, 'tushlik'],
+    [/опоздание с обеда/g, 'tushlikdan kechikish'], [/опоздание с отпроса/g, 'ruxsatdan kechikish'], [/опоздание/g, 'kechikish'], [/опоздал/g, 'kechikdi'], [/опозд\./g, 'kech.'],
+    [/ушёл раньше/g, 'erta ketdi'], [/ранний уход/g, 'erta ketish'], [/ушёл в/g, 'ketdi'], [/раньше/g, 'erta'], [/отпросился/g, "ruxsat so'radi"], [/отпрос/g, 'ruxsat'], [/вернулся/g, 'qaytdi'],
+    [/\(отпустили до (\d+:\d+)\)/g, '($1 gacha ruxsat berilgan)'], [/отпустили до/g, 'ruxsat berilgan:'], [/с обеда/g, 'tushlikdan'], [/с отпроса/g, 'ruxsatdan'],
+    [/забыл отметить уход — засчитан до/g, "ketishni belgilamagan — hisoblangan:"], [/забыл отметить уход — проверьте/g, 'ketishni belgilamagan — tekshiring'], [/нет отметки прихода — проверьте/g, "kelish belgisi yo'q — tekshiring"],
+    [/пропуск \(вычет не задан\)/g, 'kelmagan (ushlanma berilmagan)'], [/вычет за пропуск/g, 'kelmaslik uchun ushlanma'], [/до начала учёта/g, 'hisob boshlanishidan oldin'], [/не работал/g, 'ishlamagan'],
+    [/\(были отметки\)/g, '(belgilar bor edi)'], [/\(есть отметки\)/g, '(belgilar bor)'], [/\(вышел\)/g, '(chiqdi)'],
+    [/ещё не пришёл/g, 'hali kelmadi'], [/не пришёл/g, 'kelmadi'], [/пришёл/g, 'keldi'], [/вовремя/g, "o'z vaqtida"], [/не был/g, 'kelmagan'], [/проверить отметки/g, 'belgilarni tekshiring'], [/проверить/g, 'tekshirish'],
+    [/свободный выходной/g, 'erkin dam olish kuni'], [/свой выходной/g, "o'z dam olish kuni"], [/выходной по графику/g, "jadval bo'yicha dam olish"], [/выходной \(разрешён\)/g, 'dam olish (ruxsat berilgan)'], [/выходной/g, 'dam olish'],
+    [/праздник/g, 'bayram'], [/больничный/g, 'kasallik varaqasi'], [/отпуск/g, "ta'til"], [/пропуск/g, 'kelmagan'], [/на работе/g, 'ishda'],
+    [/вход/g, 'kirish'], [/выход/g, 'chiqish'], [/терм\./g, 'term.'], [/вручную/g, "qo'lda"], [/удалено/g, "o'chirildi"],
+    [/(\d) мин(?![а-яё])/g, '$1 daq'], [/(\d) ч(?![а-яё])/g, '$1 soat'], [/(\d) дн\./g, '$1 kun'],
+    [/(\d+) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)/g, function (a, d, m) { return d + '-' + TR_MON(m); }]
+  ]
+} };
+var TR_MON_RU_ = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
+function TR_MON(m) { var L = I18N[LANG] || I18N.uz; for (var i = 11; i >= 0; i--) if (m.indexOf(TR_MON_RU_[i]) === 0 && !(i === 4 && /^мар/.test(m))) return L.months[i]; return m; }
+// язык: ?lang= в адресе → выбор на этом устройстве → язык телефона/браузера (uz → O'zbekcha, иначе Русский)
+var LANG = (function () {
+  var m = /[?&]lang=([a-z]{2})/.exec(location.search), ok = function (l) { return l === 'ru' || !!I18N[l]; };
+  try { if (m && ok(m[1])) { localStorage.setItem('tblang', m[1]); return m[1]; } var s = localStorage.getItem('tblang'); if (s && ok(s)) return s; } catch (e) {}
+  var n = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+  return /(^|,)uz/.test(n) && I18N.uz ? 'uz' : 'ru';
+})();
+function setLang(l) { try { localStorage.setItem('tblang', l); } catch (e) {} location.href = location.href.replace(/([?&])lang=[a-z]{2}&?/, '$1').replace(/[?&]$/, ''); }
+// перевод одной надписи (без языка — как есть)
+var TR_MEMO_ = {};
+function TR(s) {
+  if (LANG === 'ru' || s == null) return s;
+  var str = String(s), t = str.trim();
+  if (!t || !/[А-Яа-яЁё]/.test(t)) return str;
+  if (TR_MEMO_.hasOwnProperty(t)) return TR_MEMO_[t] === null ? str : str.replace(t, TR_MEMO_[t]);
+  var L = I18N[LANG], r = null;
+  if (L.exact.hasOwnProperty(t)) r = L.exact[t];
+  else {
+    for (var i = 0; i < L.re.length && r === null; i++) {
+      var p = L.re[i];
+      if (p[0].test(t)) r = t.replace(p[0], typeof p[1] === 'function' ? p[1] : function () {
+        var g = Array.prototype.slice.call(arguments, 1, -2);
+        return p[1].replace(/\$(\d)/g, function (a, n) { var v = g[n - 1] == null ? '' : g[n - 1]; var x = TR(v); return x; });
+      });
+    }
+    if (r === null) {
+      var x = t; L.parts.forEach(function (q) { x = x.replace(q[0], q[1]); });
+      if (!/[А-Яа-яЁё]/.test(x)) r = x;
+    }
+  }
+  TR_MEMO_[t] = r;
+  return r === null ? str : str.replace(t, r);
+}
+// всё, что появляется на экране, переводится сразу (до отрисовки): текст, подсказки полей, всплывающие надписи
+function TR_NODE(n) {
+  if (n.nodeType === 3) { if (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) return; var v = TR(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName) || n.hasAttribute('data-notr')) return;
+  ['placeholder', 'title', 'aria-label'].forEach(function (a) { var v = n.getAttribute(a); if (v) { var x = TR(v); if (x !== v) n.setAttribute(a, x); } });
+  for (var c = n.firstChild; c; c = c.nextSibling) TR_NODE(c);
+}
+if (LANG !== 'ru') {
+  document.documentElement.lang = LANG;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'characterData') TR_NODE(m.target);
+      else for (var i = 0; i < m.addedNodes.length; i++) TR_NODE(m.addedNodes[i]);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  var _cf = window.confirm; window.confirm = function (t) { return _cf.call(window, TR(t)); };
+}
+
 var KEY = (function () {
   var m = /[#&]k=(\d{8}(?:\.\d{5,15})?\.[0-9a-f]{32})/.exec(location.hash || '');
   if (m) { try { sessionStorage.setItem('tbk', m[1]); } catch (e) {} return m[1]; }
@@ -51,7 +336,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hid { display: none !important; }
 .svst { position: fixed; z-index: 31; right: 16px; top: 14px; padding: 9px 15px; border-radius: 12px; font-weight: 700; font-size: 13px; background: #2A2723; color: var(--tx); box-shadow: 0 8px 30px rgba(0, 0, 0, .4); max-width: min(420px, 86vw); }
 .svst.ok { color: var(--ok); } .svst.bad { background: #5A231C; color: #fff; cursor: pointer; top: 58px; }
-.pairs { counter-reset: dn; } .pairs .pn::before { counter-increment: dn; content: 'день ' counter(dn); } .pairs .inp { flex: 1; }
+.pairs { counter-reset: dn; } .pairs .pn::before { counter-increment: dn; content: 'день ' counter(dn); } html[lang=uz] .pairs .pn::before { content: counter(dn) '-kun'; } .pairs .inp { flex: 1; }
 body.out .tabs, body.out .side, body.out .top .store { display: none !important; } body.out .main { margin-left: 0; }
 .gold { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -195,6 +480,11 @@ h2 { font-size: 20px; font-weight: 700; margin: 34px 0 14px; }
 .pho { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 34% 44% at 50% 46%, transparent 98%, rgba(0,0,0,.45) 100%); }
 label.chk { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mut2); }
 .mut { color: var(--mut2); }
+.sub-b { font-size: 11.5px; line-height: 1.35; color: var(--g2); padding: 8px 12px; border-radius: 12px; background: rgba(212,169,84,.07); border: 1px solid rgba(212,169,84,.16); }
+.sub-b.bad { color: #E0948A; background: rgba(180,87,76,.12); border-color: rgba(180,87,76,.3); }
+#subS { margin: 0 8px; }
+.sub-m { margin: 14px 0 0; } .sub-m .sub-b { display: inline-block; font-size: 12.5px; }
+select.lang { width: auto; min-width: 150px; padding: 8px 12px; font-size: 13px; }
 .lnkc { margin: 34px 0 10px; text-align: center; } .lnkc small { display: block; font-size: 11px; color: var(--mut2); margin-top: 2px; }
 .lnkb { background: none; border: 0; color: var(--mut); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px; }
 #lnk { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -272,8 +562,8 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
 <body>
 <svg width="0" height="0" style="position:absolute">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DC93"/><stop offset=".5" stop-color="#D4A954"/><stop offset="1" stop-color="#A67A2E"/></linearGradient></defs>
-  <symbol id="logo" viewBox="0 0 760 200"><g fill="none" stroke="url(#g)" stroke-width="15"><path d="M44 7.5 H38 A30.5 30.5 0 0 0 7.5 38 V162 A30.5 30.5 0 0 0 38 192.5 H134"/><path d="M60 7.5 H162 A30.5 30.5 0 0 1 192.5 38 V162 A30.5 30.5 0 0 1 162 192.5 H152"/></g><path fill="url(#g)" d="M 38.1 34.0 L 129.3 34.0 C 149.8 34.0 161.2 45.9 161.2 63.7 C 161.2 78.5 153.6 90.4 139.9 97.0 C 158.1 103.7 168.0 115.6 168.0 130.4 C 168.0 151.2 153.6 166.0 130.8 166.0 L 41.9 166.0 L 41.9 71.1 L 46.4 67.4 L 80.6 67.4 L 80.6 142.3 L 114.1 142.3 C 123.2 142.3 127.7 136.3 127.7 128.2 C 127.7 118.5 121.7 111.9 109.5 108.2 L 87.5 97.8 L 89.7 92.6 L 106.5 87.4 C 115.6 84.4 120.1 78.5 120.1 71.1 C 120.1 63.7 114.1 58.5 105.7 58.5 L 34.3 58.5 L 32.0 54.8 Z"/><text x="240" y="132" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="96" letter-spacing="6" fill="url(#g)">BINOKOR</text></symbol>
-  <symbol id="znak" viewBox="0 0 200 200"><g fill="none" stroke="url(#g)" stroke-width="15"><path d="M44 7.5 H38 A30.5 30.5 0 0 0 7.5 38 V162 A30.5 30.5 0 0 0 38 192.5 H134"/><path d="M60 7.5 H162 A30.5 30.5 0 0 1 192.5 38 V162 A30.5 30.5 0 0 1 162 192.5 H152"/></g><path fill="url(#g)" d="M 38.1 34.0 L 129.3 34.0 C 149.8 34.0 161.2 45.9 161.2 63.7 C 161.2 78.5 153.6 90.4 139.9 97.0 C 158.1 103.7 168.0 115.6 168.0 130.4 C 168.0 151.2 153.6 166.0 130.8 166.0 L 41.9 166.0 L 41.9 71.1 L 46.4 67.4 L 80.6 67.4 L 80.6 142.3 L 114.1 142.3 C 123.2 142.3 127.7 136.3 127.7 128.2 C 127.7 118.5 121.7 111.9 109.5 108.2 L 87.5 97.8 L 89.7 92.6 L 106.5 87.4 C 115.6 84.4 120.1 78.5 120.1 71.1 C 120.1 63.7 114.1 58.5 105.7 58.5 L 34.3 58.5 L 32.0 54.8 Z"/></symbol>
+  <symbol id="logo" viewBox="0 0 760 200"><g fill="none" stroke="url(#g)" stroke-width="15"><path d="M50 17 H47 A30 30 0 0 0 17 47 V153 A30 30 0 0 0 47 183 H132"/><path d="M63 17 H153 A30 30 0 0 1 183 47 V153 A30 30 0 0 1 153 183 H146"/></g><path fill="url(#g)" d="M38 34 H86 L84 56 H42 Z"/><path fill="url(#g)" fill-rule="evenodd" d="M46 64 H86 L100 120 L118 34 H166 L126 166 H76 Z"/><text x="240" y="132" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="96" letter-spacing="6" fill="url(#g)">VAQTIDA</text></symbol>
+  <symbol id="znak" viewBox="0 0 200 200"><g fill="none" stroke="url(#g)" stroke-width="15"><path d="M50 17 H47 A30 30 0 0 0 17 47 V153 A30 30 0 0 0 47 183 H132"/><path d="M63 17 H153 A30 30 0 0 1 183 47 V153 A30 30 0 0 1 153 183 H146"/></g><path fill="url(#g)" d="M38 34 H86 L84 56 H42 Z"/><path fill="url(#g)" fill-rule="evenodd" d="M46 64 H86 L100 120 L118 34 H166 L126 166 H76 Z"/></symbol>
   <symbol id="i-today" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
   <symbol id="i-marks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8.5 15l2.3 2.3L15.5 13"/></symbol>
@@ -285,7 +575,7 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
 
 <aside class="side">
   <svg class="logo"><use href="#logo"/></svg>
-  <div class="store" id="storeS">Табель</div>
+  <div class="store" id="storeS">Vaqtida</div>
   <button class="nav" data-v="today"><svg><use href="#i-today"/></svg>Сегодня</button>
   <button class="nav" data-v="people"><svg><use href="#i-people"/></svg>Сотрудники</button>
   <button class="nav" data-v="marks"><svg><use href="#i-marks"/></svg>Исправить отметку</button>
@@ -294,7 +584,7 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
   <button class="nav" data-v="set"><svg><use href="#i-set"/></svg>Настройки</button>
   <div class="foot" id="footS"></div>
 </aside>
-<header class="top"><svg class="logo" viewBox="0 0 760 200" style="width:96px"><use href="#logo"/></svg><div class="store" id="storeT">Табель</div></header>
+<header class="top"><svg class="logo" viewBox="0 0 760 200" style="width:96px"><use href="#logo"/></svg><div class="store" id="storeT">Vaqtida</div></header>
 <nav class="tabs">
   <button class="nav" data-v="today"><svg><use href="#i-today"/></svg>Сегодня</button>
   <button class="nav" data-v="people"><svg><use href="#i-people"/></svg>Люди</button>
@@ -302,7 +592,7 @@ select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2)
   <button class="nav" data-v="month"><svg><use href="#i-sum"/></svg>Итоги</button>
   <button class="nav" data-v="more"><svg><use href="#i-more"/></svg>Ещё<span class="dot hid" id="advDotT"></span></button>
 </nav>
-<main class="main" id="main"><div class="load">Загружаю табель…</div></main>
+<main class="main" id="main"><div class="load">Загружаю…</div></main>
 <div id="sheet"></div>
 
 <script>
@@ -358,7 +648,7 @@ function login(why) {
   var cur = SID || (L.length === 1 ? L[0].s : '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('main').innerHTML = '<div style="max-width:420px;margin:6vh auto 0"><svg style="width:64px;height:64px;margin-bottom:18px"><use href="#znak"/></svg>' +
-    '<div class="eyebrow">Табель Бинокор</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
+    '<div class="row sp" style="align-items:center"><div class="eyebrow" style="margin:0">Vaqtida</div>' + langSel('lLang') + '</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Выберите магазин и введите его пароль. Владелец — откройте кнопкой «Табель» в Гулдане.</div>' +
     (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
     '<label class="f"><span>Магазин</span><select class="inp" id="lStore">' + (cur ? '' : '<option value="">— выберите магазин —</option>') +
       L.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === cur ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label>' +
@@ -371,7 +661,7 @@ function login(why) {
   var hello = function (sid, r) {
     useSid(sid); SESS(r.sess);
     $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
-      '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Табель · ' + esc(r.store) + '</div></div>';
+      '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Vaqtida · ' + esc(r.store) + '</div></div>';
     setTimeout(function () { go('today'); }, 1200);
   };
   // обычный вход: пароль магазина
@@ -439,6 +729,11 @@ function devName() {
   var o = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : '';
   if (/Android/.test(u)) { var m = /Android [\d.]+; ([^;)]+)/.exec(u); if (m && !/^K$/.test(m[1])) o += ' ' + m[1].trim(); }
   return b + (o ? ', ' + o : '') + (matchMedia('(display-mode: standalone)').matches ? ', значок' : '');
+}
+// выбор языка (на этом устройстве)
+function langSel(id) {
+  return '<select class="inp lang" id="' + id + '" onchange="setLang(this.value)" aria-label="Язык">' +
+    TB_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === LANG ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>';
 }
 function logout() {
   SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {}
@@ -612,13 +907,13 @@ function go(v, opt) {
 Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { go(b.dataset.v); }); });
 function setD(r) {
   D = r; document.body.classList.remove('out');
-  $('storeS').textContent = 'Табель · ' + r.store; $('storeT').textContent = r.store;
+  $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store;
   $('footS').textContent = 'Обновлено ' + r.now;
   ['advDotS', 'advDotT'].forEach(function (id) { $(id).textContent = r.adv; $(id).classList.toggle('hid', !r.adv); });
 }
 function loadInit(then) {
   if (!CACHE['init|[]'] && !BOOTED) {                                  // первый вход: всё одним запросом
-    BOOTED = 1; $('main').innerHTML = '<div class="load">Загружаю табель…</div>';
+    BOOTED = 1; $('main').innerHTML = '<div class="load">Загружаю…</div>';
     return loadAll(function () { loadInit(then); });
   }
   get('init', function (r) { if (!r.ok) return fail(r); setD(r); then(); });
@@ -1087,10 +1382,11 @@ function advDo(key, yes) { save('advDecide', [key, yes], { keepSheet: true }); }
 
 /* ── Настройки ── */
 function drawSet() {
-  var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Настройки</h1><div class="sub">Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.</div><div id="sm"></div>';
+  var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Настройки</h1>' +
+    '<div class="set"><div class="h">Язык</div><div class="help">Язык окошка на этом устройстве. Данные таблиц не переводятся.</div><label class="f">' + langSel('sLang') + '</label></div>' + '<div class="sub">Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.</div><div id="sm"></div>';
   var grp = [['Учёт', ['kassa', 'schitat']], ['Приход и уход', ['prihod', 'grafikStart', 'dopusk', 'ranshe', 'obed']],
     ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafObed', 'shtrafOtp']],
-    ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']], ['Терминал', ['termModel', 'termSerial', 'hikAccount']]];
+    ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']], ['Подписка (меняет только владелец)', ['oplacheno']], ['Терминал', ['termModel', 'termSerial', 'hikAccount']]];
   var by = {}; D.set.forEach(function (x) { by[x.k] = x; });
   grp.forEach(function (g) {
     h += '<h2>' + g[0] + '</h2>';
@@ -1105,7 +1401,7 @@ function drawSet() {
       var yn = k === 'ranshe' ? [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']] : [['', '— не задано —'], ['да', 'да'], ['нет', 'нет']];
       var inp = k === 'zabyl' ? '<select class="inp" id="s_' + k + '">' + ['', 'на проверку', 'полный день'].map(function (o) { return '<option' + (x.v === o ? ' selected' : '') + ' value="' + o + '">' + (o || '— не задано (на проверку) —') + '</option>'; }).join('') + '</select>'
         : k === 'ranshe' || k === 'bobur' || k === 'admSvodka' ? '<select class="inp" id="s_' + k + '"' + lock + '>' + yn.map(function (o) { return '<option' + (x.v === o[0] ? ' selected' : '') + ' value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
-        : '<input class="inp" id="s_' + k + '"' + lock + ' value="' + esc(x.v) + '"' + (/^(schitat|grafikStart)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
+        : '<input class="inp" id="s_' + k + '"' + lock + ' value="' + esc(x.v) + '"' + (/^(schitat|grafikStart|oplacheno)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
@@ -1161,10 +1457,28 @@ function setSave() {
 }
 
 /* ── Ещё (телефон) ── */
+/* ── подписка: «Оплачено до» в «Настройках» (меняет только владелец). Пусто — без ограничений. Вход по окончании пока не закрывается. ── */
+function subInfo() {
+  var x = D && D.set ? D.set.filter(function (q) { return q.k === 'oplacheno'; })[0] : null, v = x ? String(x.v || '').trim() : '';
+  var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v), k = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+  if (!m && k) m = [v, k[3], k[2], k[1]];
+  if (!m) return { cls: '', t: 'Без ограничений' };
+  var end = new Date(+m[3], +m[2] - 1, +m[1]), p = (D.today || ymd(new Date())).split('-'), now = new Date(+p[0], +p[1] - 1, +p[2]);
+  var n = Math.round((end - now) / 864e5), d = +m[1] + ' ' + MON_[+m[2] - 1];
+  if (n < 0) return { cls: 'bad', t: 'Подписка закончилась' };
+  if (n === 0) return { cls: 'bad', t: 'Подписка до ' + d + ' · последний день' };
+  var w = n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дня' : 'дней';
+  return { cls: n < 7 ? 'bad' : '', t: 'Подписка до ' + d + ' · осталось ' + n + ' ' + w };
+}
+function subHtml() { var x = subInfo(); return '<div class="sub-b' + (x.cls ? ' ' + x.cls : '') + '" id="subB">' + esc(x.t) + '</div>'; }
+function subDraw() {
+  var b = $('subS'); if (!b) return;
+  var x = subInfo(); b.className = 'sub-b' + (x.cls ? ' ' + x.cls : ''); b.textContent = x.t;
+}
 function drawMore() {
   var link = location.origin + location.pathname + (SID ? '?s=' + SID : '') + (KEY ? '#k=' + KEY : '');
   var ic = function (i) { return '<div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#' + i + '"/></svg></div>'; };
-  $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1><div class="list" style="margin-top:18px">' +
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1>' + (D ? '<div class="sub-m">' + subHtml() + '</div>' : '') + '<div class="list" style="margin-top:18px">' +
     '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>' +
     '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
     '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
@@ -1175,7 +1489,8 @@ function drawMore() {
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
 // на компьютере «Ещё» — внизу левого меню (на телефоне оно в нижнем ряду)
-(function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.dataset.v = 'more'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ещё'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f); f.style.marginTop = '8px'; } })();
+(function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.dataset.v = 'more'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ещё'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f);
+  var sb = document.createElement('div'); sb.className = 'sub-b hid'; sb.id = 'subS'; sb.style.marginTop = 'auto'; b.style.marginTop = '6px'; f.parentNode.insertBefore(sb, b); f.style.marginTop = '8px'; } })();
 
 if (CACHE['init|[]'] && (KEY || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
 else go('today');
