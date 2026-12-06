@@ -367,6 +367,18 @@ Object.assign(I18N.uz.exact, {
   'Заявка отправлена владельцу программы. Он свяжется с вами.': "Ariza dastur egasiga yuborildi. U siz bilan bog'lanadi.",
   'Табель': 'Tabel', 'Отметка по QR': "QR orqali belgilash", 'Терминал': 'Terminal', 'Опоздания и штрафы': 'Kechikishlar va jarimalar', 'Экран сотрудника': 'Xodim ekrani',
   'Авансы': 'Avanslar', 'Споры': 'Nizolar', 'Связь с кассой': 'Kassa bilan bog\'lanish', 'Отчёты через бота': 'Bot orqali hisobotlar',
+  'Бот сотрудников: вход, отметка, напоминание об уходе': "Xodimlar boti: kirish, belgilash, ketish haqida eslatma", 'Короткие отчёты в боте: кто опоздал, кто не пришёл': "Botda qisqa hisobotlar: kim kechikdi, kim kelmadi",
+  'Экран сотрудника: месяц и зарплата': "Xodim ekrani: oy va maosh", 'Полные отчёты по зарплате и штрафам': "Maosh va jarimalar bo'yicha to'liq hisobotlar",
+  'Я владелец': 'Men egasiman', 'Вход владельца': 'Egasi sifatida kirish', 'Загружаю Google…': 'Google yuklanmoqda…', 'Проверяю…': 'Tekshiryapman…',
+  'Войдите Google-аккаунтом владельца программы. Другой аккаунт не пустит — попытка запишется в журнал.': "Dastur egasining Google akkaunti bilan kiring. Boshqa akkaunt kiritilmaydi — urinish jurnalga yoziladi.",
+  'Вход через Google ещё не настроен.': "Google orqali kirish hali sozlanmagan.", 'Google не загрузился — проверьте интернет.': "Google yuklanmadi — internetni tekshiring.",
+  'Вход не удался.': "Kirish amalga oshmadi.", 'Вы вошли как владелец': 'Siz egasi sifatida kirdingiz',
+  'Этот Google-аккаунт — не владельца программы. Вход не пущен.': "Bu Google akkaunt dastur egasiniki emas. Kirish rad etildi.",
+  'Google не подтвердил вход — попробуйте ещё раз.': "Google kirishni tasdiqlamadi — yana urinib ko'ring.",
+  'Вход владельца через Google закончился — войдите снова.': "Egasining Google orqali kirishi tugadi — qaytadan kiring.",
+  'Слишком много попыток чужими аккаунтами — попробуйте через час.': "Begona akkauntlar bilan urinishlar juda ko'p — bir soatdan keyin urinib ko'ring.",
+  'забыть вход владельца (Google) на этом устройстве': "bu qurilmada egasining (Google) kirishini unutish",
+  'на компьютере — кнопка «Я владелец» на экране входа': "kompyuterda — kirish ekranidagi «Men egasiman» tugmasi",
   'Продлить +1 мес': '+1 oy uzaytirish', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
   'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
   'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
@@ -474,6 +486,9 @@ var KEY = (function () {
   if (m) { try { sessionStorage.setItem('tbk', m[1]); } catch (e) {} return m[1]; }
   try { return sessionStorage.getItem('tbk') || ''; } catch (e) { return ''; }
 })();
+// владелец, вошедший кнопкой «Я владелец» через Google (06.12): сеанс o.день.подпись — на этом устройстве, для всех магазинов; «Выйти» — забыть
+function OSESS(v) { try { if (v === undefined) return localStorage.getItem('tbo') || ''; if (v) localStorage.setItem('tbo', v); else localStorage.removeItem('tbo'); } catch (e) {} return ''; }
+function OWN() { return !!(KEY || OSESS()); }
 // Магазины для входа по общей ссылке. Новый магазин — одной строкой: { name: 'НАЗВАНИЕ', s: 'адрес развёртывания AKfy…' }
 var TB_STORES = [
   { name: 'B KAFEL', s: 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1' },
@@ -848,18 +863,19 @@ function vqBlock(t) {
   $('main').innerHTML = '<div style="max-width:440px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
     '<h1 style="margin-top:18px">' + esc(t.replace(/ — .*$/, '')) + '</h1><div class="sub" style="margin-top:10px">Обратитесь к владельцу программы. Данные, отметки и сотрудники сохранены.</div>' +
     '<button class="btn ghost" style="margin-top:22px" onclick="location.reload()">Проверить снова</button>' +
-    (!KEY ? '<div style="margin-top:14px"><a href="#" class="lnkb" onclick="SESS(\'\');ESESS(\'\');login();return false">Войти в другую фирму</a></div>' : '') + '</div>';
+    (!OWN() ? '<div style="margin-top:14px"><a href="#" class="lnkb" onclick="SESS(\'\');ESESS(\'\');login();return false">Войти в другую фирму</a></div>' : '') + '</div>';
 }
 function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop(); post({ fn: fn, args: args }, cb); }
 function post(body, cb) {
   var cb0 = cb; cb = function (r) { if (vqStop(r)) return; cb0(r); };     // подписка закончилась / закрыто — окошко
   if (window.TB_FAKE) return TB_FAKE(body.fn, body.args, cb);
   if (!EXEC) return KEY ? cb({ ok: false, error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' }) : login();
-  var who = KEY ? { k: KEY } : SESS() ? { p: SESS() } : ESESS() ? { e: ESESS(), dev: DEV } : null;
+  var who = KEY ? { k: KEY } : OSESS() ? { g: OSESS() } : SESS() ? { p: SESS() } : ESESS() ? { e: ESESS(), dev: DEV } : null;
   if (!who) return login();
   fetch(sidUrl(SID), { method: 'POST', body: sidBody(SID, Object.assign({}, body, who)) })
     .then(function (r) { return r.json(); })
-    .then(function (r) { if (!r.ok && who.p && /войдите снова/.test(r.error || '')) { SESS(''); return login(r.error); } if (!r.ok && who.e && /войдите снова|закончился|Нет доступа/.test(r.error || '')) { ESESS(''); ME = null; document.body.classList.remove('emp'); return login(r.error); } cb(r); })
+    .then(function (r) { if (!r.ok && who.g && /Google закончился/.test(r.error || '')) { OSESS(''); D = null; return login(r.error); }
+      if (!r.ok && who.p && /войдите снова/.test(r.error || '')) { SESS(''); return login(r.error); } if (!r.ok && who.e && /войдите снова|закончился|Нет доступа/.test(r.error || '')) { ESESS(''); ME = null; document.body.classList.remove('emp'); return login(r.error); } cb(r); })
     .catch(function (e) { cb({ ok: false, error: 'Нет связи с табелем: ' + (e && e.message || e) }); });
 }
 /* вход по паролю магазина (открыто не из Гулдана): сеанс — 30 дней, в этом браузере */
@@ -897,6 +913,7 @@ function login(why) {
     '<label class="f"><span>Код фирмы</span><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="lFirm" value="' + esc(code0) + '" autocapitalize="characters" autocomplete="organization" spellcheck="false" style="text-transform:uppercase;letter-spacing:2px;min-width:0">' +
       '<button class="btn line" id="lFirmGo" type="button">Дальше</button></div><small class="help" id="lFirmN"></small></label>' +
     '<div id="lStoreBox"></div><div id="lBody"></div><button class="btn ghost wide hid" id="lEmp" style="margin-top:12px">Я сотрудник — войти по номеру телефона</button>' +
+    (TG && TG.platform && TG.platform !== 'unknown' ? '' : '<div style="margin-top:16px;text-align:center"><button class="lnkb" id="lOwn" type="button" onclick="ownerLogin()">Я владелец</button></div>') +
     (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
@@ -974,6 +991,57 @@ function login(why) {
   $('lEmp').onclick = function () { if (!cur) return msg('Сначала код фирмы.'); this.classList.add('hid'); msg(''); empLogin(cur); };
   if (code0) findFirm(); else $('lFirm').focus();
 }
+/* ── «Я владелец»: вход Google-аккаунтом владельца (Google Identity Services); токен проверяет сервер B KAFEL ── */
+function ownPost(b, cb) {
+  if (window.TB_FAKE_OWN) return TB_FAKE_OWN(b, cb);
+  fetch(sidUrl(TB_HOST), { method: 'POST', body: JSON.stringify(b) })
+    .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
+}
+function gsiLoad(cb) {
+  if (window.TB_FAKE_GSI) return TB_FAKE_GSI(cb);
+  if (window.google && google.accounts && google.accounts.id) return cb();
+  var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = function () { cb(); }; s.onerror = function () { cb('Google не загрузился — проверьте интернет.'); };
+  document.head.appendChild(s);
+}
+function ownerLogin() {
+  sheet('<h3>Вход владельца</h3><div class="help" style="margin-bottom:12px">Войдите Google-аккаунтом владельца программы. Другой аккаунт не пустит — попытка запишется в журнал.</div>' +
+    '<div id="gsiM"></div><div id="gsiB" style="min-height:44px;display:flex;justify-content:center;align-items:center"><div class="load">Загружаю Google…</div></div>' +
+    '<button class="btn ghost wide" style="margin-top:14px" onclick="closeSheet()">Отмена</button>');
+  var m = function (t) { if ($('gsiM')) $('gsiM').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
+  var box = function (h) { if ($('gsiB')) $('gsiB').innerHTML = h; };
+  ownPost({ fn: 'ownCfg' }, function (c) {
+    if (!c.ok) { box(''); return m(c.error); }
+    if (!c.client) { box(''); return m('Вход через Google ещё не настроен.'); }
+    gsiLoad(function (err) {
+      if (err) { box(''); return m(err); }
+      var draw = function () {
+        box(''); if (!$('gsiB')) return;
+        google.accounts.id.renderButton($('gsiB'), { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: LANG === 'uz' ? 'uz' : 'ru' });
+      };
+      google.accounts.id.initialize({ client_id: c.client, auto_select: false, cancel_on_tap_outside: true, callback: function (resp) {
+        m(''); box('<div class="load">Проверяю…</div>');
+        ownPost({ fn: 'ownGoogle', idt: resp && resp.credential, dev: devName() }, function (r) {
+          if (!r.ok || !r.osess) { m(r.error || 'Вход не удался.'); return draw(); }
+          OSESS(r.osess); closeSheet();
+          useSid(SID || TB_STORES[0].s);
+          toast('Вы вошли как владелец'); go('today');
+        });
+      } });
+      draw();
+    });
+  });
+}
+// сеанс владельца старше 3 дней — заменить свежим (вход живёт, пока им пользуются)
+function ownRenew() {
+  var g = OSESS(), m = /^o\.(\d{4})(\d\d)(\d\d)\./.exec(g);
+  if (!m || KEY) return;
+  if (Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime() < 3 * 864e5) return;
+  ownPost({ fn: 'ownRenew', g: g }, function (r) {
+    if (r.ok && r.osess) return OSESS(r.osess);
+    if (/Google закончился/.test(r.error || '')) { OSESS(''); D = null; login(r.error); }
+  });
+}
 function infoPost(sid, cb) {
   if (window.TB_FAKE_INFO) return TB_FAKE_INFO(sid, cb);
   fetch(sidUrl(sid), { method: 'POST', body: sidBody(sid, { fn: 'loginInfo' }) })
@@ -1000,11 +1068,12 @@ function langSel(id) {
 function logout() {
   SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {}
   if (KEY) { KEY = ''; try { sessionStorage.removeItem('tbk'); } catch (e) {} }        // вход из Гулдана — забыть ключ этой вкладки
+  OSESS('');                                                                             // вход владельца через Google — забыть на этом устройстве
   login();
 }
 function changeStore() {
-  if (!KEY) { D = null; return login(); }
-  // владелец из Гулдана: ключ годен для любого магазина — просто выбрать
+  if (!OWN()) { D = null; return login(); }
+  // владелец (ключ Гулдана или вход через Google): годен для любого магазина — просто выбрать
   sheet('<h3>Сменить магазин</h3><div class="list">' + TB_STORES.map(function (t) {
     return '<div class="li" onclick="closeSheet();useSid(\'' + t.s + '\');go(\'today\')"><div class="av' + (t.s === SID ? '' : ' off') + '">' + esc(initials(t.name)) + '</div><div class="t"><b>' + esc(t.name) + '</b><small>' + (t.s === SID ? 'сейчас открыт' : 'открыть') + '</small></div></div>';
   }).join('') + '</div><button class="btn ghost wide" style="margin-top:12px" onclick="closeSheet()">Отмена</button>');
@@ -1750,7 +1819,7 @@ function drawSet() {
           pairsHtml('sPr', x.v, (by.uhod || {}).v, '', '') + '</div>';
         return;
       }
-      var tl = k === 'kassa' && !feat('kassa') ? 'kassa' : (k === 'svodka' || k === 'admSvodka') && !feat('bot') ? 'bot' : '';
+      var tl = k === 'kassa' && !feat('kassa') ? 'kassa' : (k === 'svodka' || k === 'admSvodka') && !feat('brief') ? 'brief' : '';
       var lock = (x.own && D.role !== 'owner') || tl ? ' disabled' : '';
       if (tl) x = Object.assign({}, x, { help: '🔒 ' + lockTxt(tl) + '. ' + x.help });
       var yn = k === 'ranshe' ? [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']] : [['', '— не задано —'], ['да', 'да'], ['нет', 'нет']];
@@ -1796,7 +1865,7 @@ function passGo() {
   run('passChange', a, b, function (r) {
     if (!$('pwGo')) return; $('pwGo').disabled = false;
     if (!r.ok) return m(r.error, 1);
-    if (r.sess && !KEY) SESS(r.sess);
+    if (r.sess && !OWN()) SESS(r.sess);
     D.passOn = true; $('pw1').value = $('pw2').value = ''; m(r.msg); toast(r.msg);
   });
 }
@@ -1816,7 +1885,7 @@ function setSave() {
 /* ── подписка: «Оплачено до» в «Настройках» (меняет только владелец). Пусто — без ограничений. Вход по окончании пока не закрывается. ── */
 function vqPh() { return D && D.vq ? D.vq : null; }
 function feat(f) { var v = (D && D.vq) || (ME && ME.vq); return !v || !v.feat || v.feat.indexOf(f) >= 0; }
-var FEAT_TAR = { emp: 'Бизнес/Про', adv: 'Бизнес/Про', disp: 'Бизнес/Про', kassa: 'Про', bot: 'Про' };
+var FEAT_TAR = { emp: 'Бизнес/Про', adv: 'Бизнес/Про', disp: 'Бизнес/Про', kassa: 'Про', bot: 'Про' };   // ebot, brief — во всех тарифах (06.12)
 function lockTxt(f) { return 'в тарифе ' + (FEAT_TAR[f] || 'Про'); }
 // предупреждение о подписке: ≤5 дней до конца или 3 дня после
 function subWarn() {
@@ -1851,12 +1920,12 @@ function drawMore() {
     (feat('adv') ? '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>'
       : '<div class="li lock" onclick="go(\'sub\')">' + ic('i-adv') + '<div class="t"><b>Авансы и споры</b><small>🔒 ' + lockTxt('adv') + '</small></div></div>') +
     '<div class="li" onclick="go(\'sub\')"><div class="av">💳</div><div class="t"><b>Подписка</b><small>' + esc(subInfo().t) + (D && D.vq ? ' · тариф «' + esc(D.vq.tarif) + '»' : '') + '</small></div></div>' +
-    (KEY ? '<div class="li" onclick="go(\'dev\')"><div class="av">⚙</div><div class="t"><b>Панель разработчика</b><small>фирмы-клиенты, тарифы, продление</small></div></div>' : '') +
+    (OWN() ? '<div class="li" onclick="go(\'dev\')"><div class="av">⚙</div><div class="t"><b>Панель разработчика</b><small>фирмы-клиенты, тарифы, продление</small></div></div>' : '') +
     '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
     '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
-    '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
+    '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : OSESS() ? 'забыть вход владельца (Google) на этом устройстве' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
     '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
-    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : 'по ней спросит пароль магазина') + '</small>' +
+    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : OSESS() ? 'на компьютере — кнопка «Я владелец» на экране входа' : 'по ней спросит пароль магазина') + '</small>' +
     '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
 }
 function drawSub() {
@@ -1884,13 +1953,13 @@ function tarGo(n) { $('fSave').disabled = true; run('tarifWant', n, val('fNote')
 /* ── панель разработчика: только владелец (ключ Гулдана), запросы — на сервер Vaqtida ── */
 function hostRun(fn, args, cb) {
   if (window.TB_FAKE_HOST) return TB_FAKE_HOST(fn, args, cb);
-  fetch(sidUrl(TB_HOST), { method: 'POST', body: JSON.stringify({ fn: fn, args: args || [], k: KEY }) })
+  fetch(sidUrl(TB_HOST), { method: 'POST', body: JSON.stringify(Object.assign({ fn: fn, args: args || [] }, KEY ? { k: KEY } : { g: OSESS() })) })
     .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
 }
 var DEVL = null;
 var PH_TXT = { none: 'без срока', ok: 'активна', soon: 'скоро конец', grace: 'льготные дни', end: 'закрыта (подписка)', blok: 'заблокирована' };
 function drawDev() {
-  if (!KEY) return go('more');
+  if (!OWN()) return go('more');
   $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».</div><div id="devB"><div class="load">Загружаю фирмы…</div></div>';
   hostRun('devList', [], function (r) {
     if (VIEW !== 'dev') return;
@@ -1939,7 +2008,7 @@ function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.wr
 /* ══ Vaqtida: сотрудник входит сам (номер → код в Telegram), видит только своё; отметка по QR (камера в приложении + место + случайное селфи) ══ */
 var DEV = (function () { try { var d = localStorage.getItem('tbdev'); if (!/^[0-9a-f]{32}$/.test(d || '')) { d = ''; var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < 16; i++) d += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem('tbdev', d); } return d; } catch (e) { return 'f'.repeat(32); } })();
 function ESESS(v) { var k = 'tbe_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
-function isEmp() { return !KEY && !SESS() && !!ESESS(); }
+function isEmp() { return !OWN() && !SESS() && !!ESESS(); }
 var ME = null, ETAB = 'today', EYM = '';
 function empPost(sid, body, cb) {
   if (window.TB_FAKE_EMP) return TB_FAKE_EMP(sid, body, cb);
@@ -2271,8 +2340,9 @@ function selfieShow(row) {
   var sb = document.createElement('div'); sb.className = 'sub-b hid'; sb.id = 'subS'; sb.style.marginTop = 'auto'; b.style.marginTop = '6px'; f.parentNode.insertBefore(sb, b); f.style.marginTop = '8px'; } })();
 
 qrOutside();
+if (OSESS() && !KEY) { if (!SID) useSid(TB_STORES[0].s); ownRenew(); }
 if (isEmp()) empBoot();
-else if (CACHE['init|[]'] && (KEY || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
+else if (CACHE['init|[]'] && (OWN() || SESS())) { BOOTED = 1; setD(CACHE['init|[]']); go('today'); loadAll(function (r, ch) { if (ch) redraw(); }); }
 else go('today');
 </script>
 </body>
