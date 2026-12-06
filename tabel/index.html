@@ -383,7 +383,7 @@ Object.assign(I18N.uz.exact, {
   'Слишком много попыток чужими аккаунтами — попробуйте через час.': "Begona akkauntlar bilan urinishlar juda ko'p — bir soatdan keyin urinib ko'ring.",
   'забыть вход владельца (Google) на этом устройстве': "bu qurilmada egasining (Google) kirishini unutish",
   'на компьютере — кнопка «Я владелец» на экране входа': "kompyuterda — kirish ekranidagi «Men egasiman» tugmasi",
-  'Продлить +1 мес': '+1 oy uzaytirish', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
+  'Продлить +1 мес': '+1 oy uzaytirish', 'Сменить логин': 'Loginni almashtirish', 'Новый логин': 'Yangi login', 'Логин — 3–15 латинских букв и цифр': 'Login — 3–15 lotin harfi va raqam', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
   'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
   'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
   'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента ЛОГИН Бизнес|Про [nomi]».",
@@ -582,9 +582,9 @@ var TB_STORES = [
 // сервер Vaqtida (B KAFEL): реестр фирм, тарифы, панель разработчика; фирма-клиент на нём — SID «адрес~КОД»
 var TB_HOST = 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1';
 // логин фирмы из ссылки: ?l=ЛОГИН (ссылка клиенту от владельца программы) или ?f=ЛОГИН (ссылка для компьютера) — подставляется и запоминается
-var FIRMQ = (function () { var m = /[?&][lf]=([A-Za-z0-9]{3,12})(?:&|$)/.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
+var FIRMQ = (function () { var m = /[?&][lf]=([A-Za-z0-9]{3,15})(?:&|$)/.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
 var SID = (function () {
-  var m = /[?&]s=(AKfy[\w-]{20,120}(?:~[A-Z0-9]{3,12}(?:\.\d{1,2})?)?)/.exec(location.search);
+  var m = /[?&]s=(AKfy[\w-]{20,120}(?:~[A-Z0-9]{3,15}(?:\.\d{1,2})?)?)/.exec(location.search);
   if (m && FIRMQ && m[1].indexOf('~') < 0 && m[1] === TB_HOST) m[1] += '~' + FIRMQ;
   try { if (m) localStorage.setItem('tbsid', m[1]); return m ? m[1] : localStorage.getItem('tbsid') || ''; } catch (e) { return m ? m[1] : ''; }
 })();
@@ -1138,18 +1138,26 @@ function logins(v) {
       if (old && was) a.push({ l: old, n: '', s: '' });
       localStorage.setItem('tblogins', JSON.stringify(a));
     }
-    return a.filter(function (x) { return x && /^[A-Z0-9]{3,12}$/.test(x.l); });
+    return a.filter(function (x) { return x && /^[A-Z0-9]{3,15}$/.test(x.l); });
   } catch (e) { return []; }
 }
 function loginOf(l) { return logins().filter(function (x) { return x.l === l; })[0] || null; }
 function loginRemember(l, n, s, one) {
-  if (!/^[A-Z0-9]{3,12}$/.test(l || '')) return;
+  if (!/^[A-Z0-9]{3,15}$/.test(l || '')) return;
   var a = logins(), o = loginOf(l) || {};
   a = a.filter(function (x) { return x.l !== l; });
   a.unshift({ l: l, n: n || o.n || '', s: s || o.s || '', one: one === undefined ? !!o.one : !!one });
   logins(a.slice(0, 20)); firmMem(l);
 }
 function loginForget(l) { logins(logins().filter(function (x) { return x.l !== l; })); if (firmMem() === l) firmMem(''); }
+// логин фирмы сменили (06.12): сервер знает новый — запись этого магазина на устройстве переименовать (вход не сбрасывается)
+function loginSync(l) {
+  if (!/^[A-Z0-9]{3,15}$/.test(l || '')) return;
+  var a = logins(), ch = false;
+  a.forEach(function (x) { if (x.s === SID && x.l !== l) { if (firmMem() === x.l) firmMem(l); x.l = l; ch = true; } });
+  if (!ch) return;
+  var seen = {}; logins(a.filter(function (x) { if (seen[x.l]) return false; seen[x.l] = 1; return true; }));
+}
 if (FIRMQ) loginRemember(FIRMQ);                                    // открыли ссылку с логином — запомнить на этом устройстве
 /* ── глазок в полях пароля и кодов: глаз перечёркнут — точки, открыт — видно ── */
 function eyeSvg(open) {
@@ -1246,8 +1254,13 @@ function login(why) {
     if (!s) return msg('Выберите магазин.');
     cb(s, f);
   };
+  var remember = function (c, f, sid) {                         // вошли старым логином — запомнить новый (сервер прислал f.login)
+    var l = f.login && /^[A-Z0-9]{3,15}$/.test(f.login) ? f.login : c;
+    if (l !== c) loginForget(c);
+    loginRemember(l, f.name, sid, f.stores.length === 1);
+  };
   var hello = function (sid, r, c, f) {
-    loginRemember(c, f.name, sid, f.stores.length === 1);
+    remember(c, f, sid);
     useSid(sid); SESS(r.sess);
     $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;padding:0 16px;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
       '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Vaqtida · ' + esc(r.store) + '</div></div>';
@@ -1275,10 +1288,10 @@ function login(why) {
   // одна кнопка «Войти»: логин + пароль; пароль пустой — вход, сохранённый на устройстве, или «Придумайте пароль» (первый вход)
   var doLogin = function () {
     var c = code(); msg('');
-    if (!/^[A-Z0-9]{3,12}$/.test(c)) return msg('Логин — латинские буквы и цифры, его даёт владелец программы.');
+    if (!/^[A-Z0-9]{3,15}$/.test(c)) return msg('Логин — латинские буквы и цифры, его даёт владелец программы.');
     resolve(c, function (sid, f) {
       var pass = $('lPass').value;
-      if (!pass && sessOf(sid)) { loginRemember(c, f.name, sid, f.stores.length === 1); useSid(sid); return go('today'); }
+      if (!pass && sessOf(sid)) { remember(c, f, sid); useSid(sid); return go('today'); }
       busy(true);
       if (!pass) return infoPost(sid, function (r) {
         busy(false); if (!$('lPass')) return;
@@ -1299,7 +1312,7 @@ function login(why) {
   $('lPass').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
   $('lEmp').onclick = function () {
     var c = code(); msg('');
-    if (!/^[A-Z0-9]{3,12}$/.test(c)) return msg('Сначала логин фирмы — его даёт администратор.');
+    if (!/^[A-Z0-9]{3,15}$/.test(c)) return msg('Сначала логин фирмы — его даёт администратор.');
     resolve(c, function (sid) { empLogin(sid); });
   };
   if ($('lFirm') && !$('lFirm').value) $('lFirm').focus(); else if (!sessOf((loginOf(code()) || {}).s || '')) $('lPass').focus();
@@ -1382,7 +1395,7 @@ function langSel(id) {
     TB_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === LANG ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>';
 }
 // логин этого магазина в памяти устройства (для «Выйти и забыть эту фирму»)
-function loginHere() { var f = D && D.firm; return logins().filter(function (x) { return x.s === SID || (f && x.l === f); })[0] || null; }
+function loginHere() { var f = D && (D.login || D.firm); return logins().filter(function (x) { return x.s === SID || (f && x.l === f); })[0] || null; }
 // «Ещё → Выйти»: вход по паролю — можно ещё и забыть фирму на этом устройстве (логин пропадёт из списка)
 function logout() {
   var o = !KEY && !OSESS() ? loginHere() : null;
@@ -1573,7 +1586,7 @@ function go(v, opt) {
 var NARROW_ = { set: 1, more: 1, sub: 1, dev: 1, adv: 1, marks: 1, emp: 1, req: 1 };
 Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { if (b.dataset.a) return window[b.dataset.a](); go(b.dataset.v); }); });
 function setD(r) {
-  D = r; document.body.classList.remove('out');
+  D = r; document.body.classList.remove('out'); if (r.login && !KEY) loginSync(r.login);
   $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store; $('navDev').classList.toggle('hid', !OWN());
   $('footS').textContent = 'Обновлено ' + r.now;
   var nq = (r.adv || 0) + (r.req || 0); $('advDotS').textContent = nq; $('advDotS').classList.toggle('hid', !nq);
@@ -2520,7 +2533,7 @@ function drawMore() {
 }
 function drawSub() {
   var v = D.vq || {}, x = subInfo();
-  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · логин ' + esc(D.firm) : '') + '</div><h1>Подписка</h1><div class="sub-dup">' + subWarn() + '</div>' +
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.login || D.firm ? ' · логин ' + esc(D.login || D.firm) : '') + '</div><h1>Подписка</h1><div class="sub-dup">' + subWarn() + '</div>' +
     '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b sub-dup' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
     (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') +
     (v.paid && v.paid.till ? '<div class="msg ok" style="margin-top:10px">✅ Оплата получена, подписка до ' + esc(ru(v.paid.till)) + '</div>' : '') +
@@ -2572,12 +2585,13 @@ function drawDevB() {
         (m.sub && m.sub.till ? ' · до ' + esc(ru(m.sub.till)) + (m.sub.left != null ? ' (' + (m.sub.left >= 0 ? 'осталось ' + m.sub.left : 'прошло ' + (-m.sub.left)) + ' дн.)' : '') : '') : '<span class="red">⚠ ' + esc(m.error) + '</span>') +
         (m.hosted ? ' <a href="#" class="lnkb" onclick="useSid(\'' + esc(m.s) + '\');go(\'today\');return false">Открыть</a>' : '') + '</div>';
     }).join('');
-    return '<div class="set dev"><div class="row sp"><div><div class="h">' + esc(x.name) + ' <span class="pill">' + esc(x.code) + '</span></div>' + st + '</div>' +
+    return '<div class="set dev"><div class="row sp"><div><div class="h">' + esc(x.name) + ' <span class="pill">' + esc(x.login || x.code) + '</span>' + (x.old && Object.keys(x.old).length ? ' <span class="help" style="display:inline">старый ' + Object.keys(x.old).map(function (k) { return esc(k) + ' — до ' + esc(ru(x.old[k])); }).join(', ') + '</span>' : '') + '</div>' + st + '</div>' +
       '<select class="inp" style="width:auto" onchange="devSet(\'' + x.code + '\',\'tarif\',this.value)">' + r.tarifs.map(function (t) { return '<option' + (t.name === x.tarif ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></div>' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="devSet(\'' + x.code + '\',\'plus\',1)">Продлить +1 мес</button>' +
       '<button class="btn line sm" onclick="devTill(\'' + x.code + '\',\'' + esc(x.till) + '\')">До даты…</button>' +
-      '<button class="btn ' + (x.blok ? 'line' : 'red') + ' sm" onclick="if(confirm(\'' + (x.blok ? 'Разблокировать' : 'Заблокировать') + ' ' + esc(x.code) + '?\'))devSet(\'' + x.code + '\',\'blok\',' + (!x.blok) + ')">' + (x.blok ? 'Разблокировать' : 'Заблокировать') + '</button>' +
-      '<button class="btn ghost sm" onclick="devInv(\'' + x.code + '\')">Новый разовый код</button></div></div>';
+      '<button class="btn ' + (x.blok ? 'line' : 'red') + ' sm" onclick="if(confirm(\'' + (x.blok ? 'Разблокировать' : 'Заблокировать') + ' ' + esc(x.login || x.code) + '?\'))devSet(\'' + x.code + '\',\'blok\',' + (!x.blok) + ')">' + (x.blok ? 'Разблокировать' : 'Заблокировать') + '</button>' +
+      '<button class="btn ghost sm" onclick="devInv(\'' + x.code + '\')">Новый разовый код</button>' +
+      '<button class="btn ghost sm" onclick="devLogin(\'' + x.code + '\',\'' + esc(x.login || x.code) + '\')">Сменить логин</button></div></div>';
   }).join('') + '</div>';
   h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Тарифов два. Бизнес (до 3 магазинов, до 30 сотрудников) — табель, QR и терминал, опоздания и штрафы, бот сотрудников и короткие отчёты, экран сотрудника, авансы, споры, переработки, график смен, отгулы, премия без опозданий; Про (без ограничений) — всё это + связь с кассой и полные отчёты по зарплате и штрафам.</div>' +
     r.tarifs.map(function (t, i) {
@@ -2603,7 +2617,7 @@ function drawPays(code) {
     if (!r.ok) return ($('payB').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
     PAYL = r;
     var sel = '<label class="f"><span>Клиент</span><select class="inp" onchange="drawPays(this.value)"><option value="">— все клиенты —</option>' +
-      r.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.code) + '</option>'; }).join('') + '</select></label>';
+      r.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + (f.login || f.code)) + '</option>'; }).join('') + '</select></label>';
     var sum = r.rows.filter(function (x) { return x.st === 'проведено'; }).reduce(function (a, x) { return a + x.sum; }, 0);
     $('payB').innerHTML = sel + '<div class="help" style="margin-bottom:10px">Оплат: ' + r.rows.length + ' · проведено на ' + mnlFmt(String(sum)) + ' сум</div>' + (r.rows.length ? '<div class="list">' + r.rows.map(function (x) {
       return '<div class="set"><div class="row sp"><div><div class="h">' + esc(x.name) + ' <span class="pill">' + esc(x.code) + '</span></div>' +
@@ -2620,7 +2634,7 @@ function payCancel(tx, name) {
 function payForm() {
   var go_ = function (L) {
     sheet('<h3>Записать оплату</h3><div id="fm"></div>' +
-      '<label class="f"><span>Клиент</span><select class="inp" id="pyF">' + L.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.code + ' · ' + (f.tarif || '')) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f"><span>Клиент</span><select class="inp" id="pyF">' + L.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + (f.login || f.code) + ' · ' + (f.tarif || '')) + '</option>'; }).join('') + '</select></label>' +
       '<div class="f2">' + fld('pyM', 'Месяцев', '1', { mode: 'numeric' }) + fld('pyS', 'Сумма, сум (пусто — цена тарифа × месяцы)', '', { cls: 'mnl' }) + '</div>' +
       '<label class="f"><span>Способ</span><select class="inp" id="pyW"><option>наличные</option><option>карта</option></select></label>' +
       '<div id="pyP" class="help" style="margin-bottom:12px"></div>' +
@@ -2651,6 +2665,15 @@ function payGo() {
 function devSet(code, what, v) {
   toast('Сохраняю…');
   hostRun('devSet', [code, what, v], function (r) { if (!r.ok) return toast(r.error); toast(r.msg || 'Сохранено'); drawDev(); });
+}
+function devLogin(code, cur) {
+  sheet('<h3>Сменить логин</h3><div class="help">Только латиница и цифры, 3–15 знаков, понятный (например ALIMARKET). Регистр и пробелы не важны. Старый логин ещё 30 дней тоже пускает, на устройствах сразу запомнится новый. Вам в Гулдан — «логин старый → новый».</div>' +
+    fld('fLog', 'Новый логин', cur || '') + '<div class="row"><button class="btn" onclick="devLoginGo(\'' + code + '\')">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function devLoginGo(code) {
+  var v = String(val('fLog') || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[A-Z0-9]{3,15}$/.test(v)) return toast(TR('Логин — 3–15 латинских букв и цифр'));
+  closeSheet(); devSet(code, 'login', v);
 }
 function devTill(code, till) {
   sheet('<h3>Оплачено до</h3><div id="fm"></div>' + fld('fTill', 'Дата', till || (D && D.today) || '', { type: 'date' }) +
