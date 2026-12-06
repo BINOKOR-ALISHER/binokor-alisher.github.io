@@ -369,6 +369,10 @@ Object.assign(I18N.uz.exact, {
   'Авансы': 'Avanslar', 'Споры': 'Nizolar', 'Связь с кассой': 'Kassa bilan bog\'lanish', 'Отчёты через бота': 'Bot orqali hisobotlar',
   'Бот сотрудников: вход, отметка, напоминание об уходе': "Xodimlar boti: kirish, belgilash, ketish haqida eslatma", 'Короткие отчёты в боте: кто опоздал, кто не пришёл': "Botda qisqa hisobotlar: kim kechikdi, kim kelmadi",
   'Экран сотрудника: месяц и зарплата': "Xodim ekrani: oy va maosh", 'Полные отчёты по зарплате и штрафам': "Maosh va jarimalar bo'yicha to'liq hisobotlar",
+  'Оплатить': "To'lash", 'Оплата картой скоро — пока оплатите владельцу программы.': "Karta orqali to'lov tez orada — hozircha dastur egasiga to'lang.",
+  'Фирмы': 'Firmalar', 'Оплаты': "To'lovlar", 'Записать оплату': "To'lovni yozish", 'Загружаю оплаты…': "To'lovlar yuklanmoqda…", 'Оплат пока нет.': "Hozircha to'lovlar yo'q.",
+  '— все клиенты —': '— barcha mijozlar —', 'Клиент': 'Mijoz', 'Месяцев': 'Oylar', 'Сумма, сум (пусто — цена тарифа × месяцы)': "Summa, so'm (bo'sh — tarif narxi × oylar)", 'Способ': 'Usul',
+  'наличные': 'naqd', 'карта': 'karta', 'Считаю…': 'Hisoblayapman…', 'Отменяю…': 'Bekor qilyapman…',
   'Я владелец': 'Men egasiman', 'Вход владельца': 'Egasi sifatida kirish', 'Загружаю Google…': 'Google yuklanmoqda…', 'Проверяю…': 'Tekshiryapman…',
   'Войдите Google-аккаунтом владельца программы. Другой аккаунт не пустит — попытка запишется в журнал.': "Dastur egasining Google akkaunti bilan kiring. Boshqa akkaunt kiritilmaydi — urinish jurnalga yoziladi.",
   'Вход через Google ещё не настроен.': "Google orqali kirish hali sozlanmagan.", 'Google не загрузился — проверьте интернет.': "Google yuklanmadi — internetni tekshiring.",
@@ -383,8 +387,8 @@ Object.assign(I18N.uz.exact, {
   'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
   'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
   'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента КОД Старт|Бизнес|Про [nomi]».",
-  '0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и отчёты через бота.':
-    "0 — cheklovsiz. Imkoniyatlar: Start — tabel, QR va terminal, kechikishlar, jarimalar; Biznes — + xodim ekrani, avanslar, nizolar; Pro — + kassa bilan bog'lanish va bot orqali hisobotlar.",
+  '0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы, бот сотрудников, короткие отчёты; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и полные отчёты по зарплате и штрафам.':
+    "0 — cheklovsiz. Imkoniyatlar: Start — tabel, QR va terminal, kechikishlar, jarimalar, xodimlar boti, qisqa hisobotlar; Biznes — + xodim ekrani, avanslar, nizolar; Pro — + kassa bilan bog'lanish va maosh hamda jarimalar bo'yicha to'liq hisobotlar.",
   'Необязательно. Без фото — кружок с первыми буквами имени. Лицо прямо, без очков и шапки, светлый фон. Хранится на Диске владельца («Табель — фото»).': "Ixtiyoriy. Rasmsiz — ismning bosh harflari bilan doira. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, yorug' fon. Egasining Diskida saqlanadi («Табель — фото»)."
 });
 I18N.uz.re.unshift(
@@ -1932,7 +1936,11 @@ function drawSub() {
   var v = D.vq || {}, x = subInfo();
   $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · код фирмы ' + esc(D.firm) : '') + '</div><h1>Подписка</h1>' + subWarn() +
     '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
-    (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') + '</div><div id="tarL"><div class="load">Загружаю тарифы…</div></div>';
+    (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') +
+    (v.paid && v.paid.till ? '<div class="msg ok" style="margin-top:10px">✅ Оплата получена, подписка до ' + esc(ru(v.paid.till)) + '</div>' : '') +
+    // автооплата (Payme / Click): кнопка появится, когда владелец программы впишет ключи; счёт для оплаты = код фирмы
+    (v.payOn ? '<div class="row" style="margin-top:10px;align-items:center"><button class="btn" onclick="payStart()">Оплатить</button><span class="help">Счёт для оплаты: <b>' + esc(v.account || '') + '</b></span></div>' : '') +
+    '</div><div id="tarL"><div class="load">Загружаю тарифы…</div></div>';
   run('tarifs', function (r) {
     if (VIEW !== 'sub') return;
     if (!r.ok) return ($('tarL').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
@@ -1945,6 +1953,7 @@ function drawSub() {
     }).join('') + '</div>';
   });
 }
+function payStart() { toast('Оплата картой скоро — пока оплатите владельцу программы.'); }
 function tarWant(n) {
   sheet('<h3>Сменить тариф на «' + esc(n) + '»</h3><div id="fm"></div><div class="msg">Заявка уйдёт владельцу программы — он свяжется с вами.</div>' + fld('fNote', 'Комментарий (необязательно)', '') +
     '<div class="row"><button class="btn" id="fSave" onclick="tarGo(\'' + esc(n) + '\')">Отправить заявку</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
@@ -1960,7 +1969,8 @@ var DEVL = null;
 var PH_TXT = { none: 'без срока', ok: 'активна', soon: 'скоро конец', grace: 'льготные дни', end: 'закрыта (подписка)', blok: 'заблокирована' };
 function drawDev() {
   if (!OWN()) return go('more');
-  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».</div><div id="devB"><div class="load">Загружаю фирмы…</div></div>';
+  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».</div>' +
+    devTabs('f') + '<div id="devB"><div class="load">Загружаю фирмы…</div></div>';
   hostRun('devList', [], function (r) {
     if (VIEW !== 'dev') return;
     if (!r.ok) return ($('devB').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
@@ -1983,12 +1993,74 @@ function drawDevB() {
       '<button class="btn ' + (x.blok ? 'line' : 'red') + ' sm" onclick="if(confirm(\'' + (x.blok ? 'Разблокировать' : 'Заблокировать') + ' ' + esc(x.code) + '?\'))devSet(\'' + x.code + '\',\'blok\',' + (!x.blok) + ')">' + (x.blok ? 'Разблокировать' : 'Заблокировать') + '</button>' +
       '<button class="btn ghost sm" onclick="devInv(\'' + x.code + '\')">Новый разовый код</button></div></div>';
   }).join('') + '</div>';
-  h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и отчёты через бота.</div>' +
+  h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы, бот сотрудников, короткие отчёты; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и полные отчёты по зарплате и штрафам.</div>' +
     r.tarifs.map(function (t, i) {
       return '<div class="f2" style="grid-template-columns:90px 1fr 1fr 1fr;align-items:end"><b style="padding-bottom:12px">' + esc(t.name) + '</b>' + fld('tp' + i, 'Цена', t.price, { cls: 'mnl' }) +
         fld('ts' + i, 'Магазинов', t.stores, { mode: 'numeric' }) + fld('te' + i, 'Сотрудников', t.emps, { mode: 'numeric' }) + '</div>';
     }).join('') + '<button class="btn" onclick="devTar()">Сохранить тарифы</button></div>';
   $('devB').innerHTML = h;
+}
+function devTabs(on) {
+  return '<div class="row" style="gap:8px;margin:6px 0 14px"><button class="btn ' + (on === 'f' ? '' : 'line ') + 'sm" onclick="drawDev()">Фирмы</button><button class="btn ' + (on === 'p' ? '' : 'line ') + 'sm" onclick="drawPays()">Оплаты</button>' +
+    '<button class="btn ghost sm" onclick="payForm()">Записать оплату</button></div>';
+}
+/* ── «Оплаты»: журнал «Vaqtida — Оплаты» (фильтр по клиенту), «Записать оплату» / «Отменить» — та же vqPay_ на сервере ── */
+var PAYL = null, PAYF = '';
+var PAY_ST = { 'проведено': '', 'отменено': 'red' };
+function drawPays(code) {
+  if (!OWN()) return go('more');
+  if (code !== undefined) PAYF = code;
+  if (!$('payB')) $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Оплаты подписки — журнал «Vaqtida — Оплаты». Гулдан: «оплатил КОД N мес [сумма] [наличные|карта]».</div>' + devTabs('p') + '<div id="payB"></div>';
+  $('payB').innerHTML = '<div class="load">Загружаю оплаты…</div>';
+  hostRun('payList', [PAYF], function (r) {
+    if (!$('payB')) return;
+    if (!r.ok) return ($('payB').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>');
+    PAYL = r;
+    var sel = '<label class="f"><span>Клиент</span><select class="inp" onchange="drawPays(this.value)"><option value="">— все клиенты —</option>' +
+      r.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.code) + '</option>'; }).join('') + '</select></label>';
+    var sum = r.rows.filter(function (x) { return x.st === 'проведено'; }).reduce(function (a, x) { return a + x.sum; }, 0);
+    $('payB').innerHTML = sel + '<div class="help" style="margin-bottom:10px">Оплат: ' + r.rows.length + ' · проведено на ' + mnlFmt(String(sum)) + ' сум</div>' + (r.rows.length ? '<div class="list">' + r.rows.map(function (x) {
+      return '<div class="set"><div class="row sp"><div><div class="h">' + esc(x.name) + ' <span class="pill">' + esc(x.code) + '</span></div>' +
+        '<div class="help">' + esc(x.at) + ' · ' + x.mes + ' мес · <b>' + mnlFmt(String(x.sum)) + ' сум</b> · ' + esc(x.way) + ' · ' + esc(x.src) + '</div>' +
+        '<div class="help">Подписка: ' + esc(x.was || 'без даты') + ' → ' + esc(x.now) + ' · ID ' + esc(x.tx) + (x.who ? ' · ' + esc(x.who) : '') + '</div></div>' +
+        '<div style="text-align:right"><b class="' + (PAY_ST[x.st] || '') + '">' + esc(x.st) + '</b>' + (x.st === 'проведено' ? '<div><button class="btn ghost sm" style="margin-top:6px" onclick="payCancel(\'' + esc(x.tx) + '\',\'' + esc(x.name) + '\')">Отменить</button></div>' : '') + '</div></div></div>';
+    }).join('') + '</div>' : '<div class="msg">Оплат пока нет.</div>');
+  });
+}
+function payCancel(tx, name) {
+  if (!confirm('Отменить оплату ' + tx + ' (' + name + ')? Подписка вернётся назад.')) return;
+  toast('Отменяю…'); hostRun('payCancel', [tx], function (r) { toast(r.ok ? r.msg : r.error); drawPays(); });
+}
+function payForm() {
+  var go_ = function (L) {
+    sheet('<h3>Записать оплату</h3><div id="fm"></div>' +
+      '<label class="f"><span>Клиент</span><select class="inp" id="pyF">' + L.firms.map(function (f) { return '<option value="' + esc(f.code) + '"' + (f.code === PAYF ? ' selected' : '') + '>' + esc(f.name + ' · ' + f.code + ' · ' + (f.tarif || '')) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="f2">' + fld('pyM', 'Месяцев', '1', { mode: 'numeric' }) + fld('pyS', 'Сумма, сум (пусто — цена тарифа × месяцы)', '', { cls: 'mnl' }) + '</div>' +
+      '<label class="f"><span>Способ</span><select class="inp" id="pyW"><option>наличные</option><option>карта</option></select></label>' +
+      '<div id="pyP" class="help" style="margin-bottom:12px"></div>' +
+      '<div class="row"><button class="btn" id="pyGo" onclick="payGo()">Записать</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+    ['pyF', 'pyM', 'pyS'].forEach(function (i) { $(i).addEventListener('change', payPrev); });
+    payPrev();
+  };
+  if (PAYL) return go_(PAYL);
+  hostRun('payList', ['', 1], function (r) { if (!r.ok) return toast(r.error); PAYL = r; go_(r); });
+}
+function payVals() { return [$('pyF').value, Number(val('pyM')) || 0, String(val('pyS') || '').replace(/\s/g, '')]; }
+function payPrev() {
+  var a = payVals(); if (!$('pyP')) return;
+  $('pyP').textContent = 'Считаю…';
+  hostRun('payPreview', a, function (r) {
+    if (!$('pyP')) return;
+    $('pyP').innerHTML = r.ok ? esc(r.name) + ', тариф «' + esc(r.tarif) + '», ' + r.mes + ' мес — <b>' + mnlFmt(String(r.sum)) + ' сум</b>' + (r.auto ? ' (цена тарифа)' : '') + '<br>Подписка: ' + esc(r.wasRu || 'без даты') + ' → <b>' + esc(r.tillRu) + '</b>'
+      : '<span class="red">' + esc(r.error) + '</span>';
+  });
+}
+function payGo() {
+  var a = payVals(); $('pyGo').disabled = true;
+  hostRun('payAdd', a.concat([$('pyW').value, 'Панель']), function (r) {
+    if (!r.ok) { $('pyGo').disabled = false; return ($('fm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
+    closeSheet(); toast(r.msg); PAYF = r.code; drawPays();
+  });
 }
 function devSet(code, what, v) {
   toast('Сохраняю…');
