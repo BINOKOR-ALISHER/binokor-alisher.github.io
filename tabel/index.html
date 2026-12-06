@@ -362,7 +362,7 @@ Object.assign(I18N.uz.exact, {
   'Подписка закончилась': 'Obuna tugadi', 'Доступ закрыт': 'Kirish yopilgan', 'Обратитесь к владельцу программы. Данные, отметки и сотрудники сохранены.': "Dastur egasiga murojaat qiling. Ma'lumotlar, belgilar va xodimlar saqlangan.",
   'Проверить снова': 'Qayta tekshirish', 'Войти в другую фирму': 'Boshqa firmaga kirish',
   'Подписка': 'Obuna', 'Авансы и споры': 'Avanslar va nizolar', 'Панель разработчика': 'Dasturchi paneli', 'фирмы-клиенты, тарифы, продление': 'mijoz firmalar, tariflar, uzaytirish',
-  'Старт': 'Start', 'Бизнес': 'Biznes', 'Про': 'Pro', 'ваш тариф': 'sizning tarifingiz', 'цена — у владельца': 'narx — egasida', 'Хочу сменить тариф': 'Tarifni almashtirmoqchiman',
+  'Бизнес': 'Biznes', 'Про': 'Pro', 'ваш тариф': 'sizning tarifingiz', 'цена — у владельца': 'narx — egasida', 'Хочу сменить тариф': 'Tarifni almashtirmoqchiman',
   'Заявка уйдёт владельцу программы — он свяжется с вами.': "Ariza dastur egasiga yuboriladi — u siz bilan bog'lanadi.", 'Комментарий (необязательно)': 'Izoh (ixtiyoriy)', 'Отправить заявку': 'Ariza yuborish',
   'Заявка отправлена владельцу программы. Он свяжется с вами.': "Ariza dastur egasiga yuborildi. U siz bilan bog'lanadi.",
   'Табель': 'Tabel', 'Отметка по QR': "QR orqali belgilash", 'Терминал': 'Terminal', 'Опоздания и штрафы': 'Kechikishlar va jarimalar', 'Экран сотрудника': 'Xodim ekrani',
@@ -386,9 +386,9 @@ Object.assign(I18N.uz.exact, {
   'Продлить +1 мес': '+1 oy uzaytirish', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
   'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
   'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
-  'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Старт|Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента ЛОГИН Старт|Бизнес|Про [nomi]».",
-  '0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы, бот сотрудников, короткие отчёты; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и полные отчёты по зарплате и штрафам.':
-    "0 — cheklovsiz. Imkoniyatlar: Start — tabel, QR va terminal, kechikishlar, jarimalar, xodimlar boti, qisqa hisobotlar; Biznes — + xodim ekrani, avanslar, nizolar; Pro — + kassa bilan bog'lanish va maosh hamda jarimalar bo'yicha to'liq hisobotlar.",
+  'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента ЛОГИН Бизнес|Про [nomi]».",
+  '0 — без ограничений. Тарифов два. Бизнес (до 3 магазинов, до 30 сотрудников) — табель, QR и терминал, опоздания и штрафы, бот сотрудников и короткие отчёты, экран сотрудника, авансы, споры, переработки, график смен, отгулы, премия без опозданий; Про (без ограничений) — всё это + связь с кассой и полные отчёты по зарплате и штрафам.':
+    "0 — cheklovsiz. Tariflar ikkita. Biznes (3 tagacha do'kon, 30 tagacha xodim) — tabel, QR va terminal, kechikishlar va jarimalar, xodimlar boti va qisqa hisobotlar, xodim ekrani, avanslar, nizolar, qo'shimcha ish, smenalar jadvali, javob so'rash, kechikishsiz mukofot; Pro (cheklovsiz) — bularning hammasi + kassa bilan bog'lanish va maosh hamda jarimalar bo'yicha to'liq hisobotlar.",
   'Необязательно. Без фото — кружок с первыми буквами имени. Лицо прямо, без очков и шапки, светлый фон. Хранится на Диске владельца («Табель — фото»).': "Ixtiyoriy. Rasmsiz — ismning bosh harflari bilan doira. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, yorug' fon. Egasining Diskida saqlanadi («Табель — фото»)."
 });
 I18N.uz.re.unshift(
@@ -406,7 +406,7 @@ I18N.uz.re.unshift(
   [/^💳 Подписка до (.+) — осталось (\d+) (?:день|дня|дней)\. Продлить — у владельца программы\.$/, "💳 Obuna $1gacha — $2 kun qoldi. Uzaytirish — dastur egasida."],
   [/^💳 Подписка до (.+) — сегодня последний день\. Продлить — у владельца программы\.$/, "💳 Obuna $1gacha — bugun oxirgi kun. Uzaytirish — dastur egasida."],
   [/^Лимит тарифа «(.+)» — (\d+) сотрудников\. Чтобы добавить ещё, смените тариф: «Ещё → Подписка»\.$/, function (a, n, k) { return '«' + TR(n) + '» tarifi cheklovi — ' + k + " ta xodim. Yana qo'shish uchun tarifni almashtiring: «Yana → Obuna»."; }],
-  [/^«(.+)» — в тарифе (.+)\. Сменить тариф: «Ещё → Подписка»\.$/, function (a, f, t) { return '«' + TR(f) + '» — ' + t.replace('Бизнес', 'Biznes').replace('Про', 'Pro').replace('Старт', 'Start') + ' tarifida. Tarifni almashtirish: «Yana → Obuna».'; }]
+  [/^«(.+)» — в тарифе (.+)\. Сменить тариф: «Ещё → Подписка»\.$/, function (a, f, t) { return '«' + TR(f) + '» — ' + t.replace('Бизнес', 'Biznes').replace('Про', 'Pro') + ' tarifida. Tarifni almashtirish: «Yana → Obuna».'; }]
 );
 // команда 3 (05.12.2026): сотрудники Vaqtida ↔ ХОДИМЛАР «Кассы»
 Object.assign(I18N.uz.exact, {
@@ -431,6 +431,71 @@ I18N.uz.re.unshift(
   [/^В ХОДИМЛАР «Кассы» свободных строк: (\d+)\.$/, "«Kassa» XODIMLARida bo'sh qatorlar: $1."],
   [/^(.+) · нажмите — «Взять»$/, "$1 · bosing — «Olish»"],
   [/^В «Кассе» записан как «(.+)»\.$/, "«Kassa»da «$1» deb yozilgan."]
+);
+// 06.12.2026: «Табель» (Davomat), «График смен», «Заявки» (отгулы), переработки, премия без опозданий, два тарифа
+Object.assign(I18N.uz.exact, {
+  'Табель': 'Davomat', 'График': 'Grafik', 'Заявки': 'Arizalar', 'График смен': 'Smenalar jadvali', 'Заявки на отгул': "Javob so'rash arizalari",
+  'Поиск по имени': "Ism bo'yicha qidirish", 'все': 'hammasi', 'с опозданиями': 'kechikkanlar', 'с пропусками': 'kelmaganlar', 'метки': 'belgilar', 'часы': 'soatlar',
+  'Скачать Excel': 'Excelni yuklab olish', 'Готовлю Excel…': 'Excel tayyorlanmoqda…', 'Печать / PDF': 'Chop etish / PDF', 'Загружаю табель…': 'Davomat yuklanmoqda…', 'Загружаю график…': 'Grafik yuklanmoqda…',
+  'пришёл': 'keldi', 'опоздал, мин': 'kechikdi, daq', 'пропуск': 'kelmadi', 'выходной': 'dam olish', 'свободный выходной': "bo'sh dam olish kuni", 'отгул': "javob (otgul)", 'отпуск': "ta'til",
+  'праздник': 'bayram', 'больничный': 'kasallik', 'проверить': 'tekshirish', 'переработка': "qo'shimcha ish", 'день из «Графика» вручную': "«Grafik»dan qo'lda qo'yilgan kun",
+  '✓': '✓', 'О 15': 'K 15', 'Н': 'Y', 'В': 'D', 'ВС': 'BD', 'Отг': 'Jav', 'Отп': "Ta'", 'П': 'B', 'Б': 'Ks', '•': '•',
+  'Сотрудник': 'Xodim', 'Дней': 'Kun', 'Опозд.': 'Kechik.', 'Пропуски': 'Kelmagan', 'Отгулы': 'Javoblar', 'Часы': 'Soat', 'Перераб., ч': "Qo'sh. ish, s", 'Штрафы': 'Jarimalar', 'Вычет': 'Ushlab qolish',
+  'Доплата': "Qo'shimcha to'lov", 'Премия': 'Mukofot', 'Никого не нашлось': 'Hech kim topilmadi', 'Ответственный ______________________': "Mas'ul ______________________",
+  'Добавьте сотрудников — табель появится здесь': "Xodimlarni qo'shing — davomat shu yerda chiqadi", 'Табель появится, когда будут отметки.': 'Davomat belgilar paydo bolganda chiqadi.',
+  'Сотрудники, отметки и итоги месяца — в одной таблице.': 'Xodimlar, belgilar va oy yakunlari — bitta jadvalda.', 'Добавьте сотрудников — график появится здесь': "Xodimlarni qo'shing — grafik shu yerda chiqadi",
+  'График': 'Grafik', 'Приход': 'Kelish', 'Уход': 'Ketish', 'Опоздание': 'Kechikish', 'Ранний уход': 'Erta ketish', 'Переработка': "Qo'shimcha ish", 'Штраф': 'Jarima', 'Источник': 'Manba', 'Примечание': 'Izoh',
+  'Исправить': "To'g'rilash", 'Закрыть': 'Yopish', 'график вручную': "grafik qo'lda",
+  'Нажмите на день: работает, выходной или другое время. День, поставленный вручную, главнее круга «Прихода» и «Ухода» (в рамке). Изменился будущий день — сотруднику придёт сообщение в боте Vaqtida.':
+    "Kunni bosing: ishlaydi, dam oladi yoki boshqa vaqt. Qo'lda qo'yilgan kun «Kelish» va «Ketish» aylanasidan ustun (ramkada). Kelgusi kun o'zgarsa — xodimga Vaqtida botida xabar boradi.",
+  'Заполнить по графику сотрудника': "Xodim grafigi bo'yicha to'ldirish", 'Скопировать прошлый месяц': "O'tgan oydan nusxa olish", 'Работает': 'Ishlaydi', 'Выходной': 'Dam olish',
+  'Другое время — впишите своё. Пусто — время по кругу сотрудника.': "Boshqa vaqt — o'zingiz yozing. Bo'sh — xodim aylanasidagi vaqt.", 'По кругу': "Aylana bo'yicha",
+  'Время — ЧЧ:ММ, например 09:00.': 'Vaqt — SS:DD, masalan 09:00.',
+  'Отгулы, которые просят сотрудники в Vaqtida. Ответ сотруднику придёт в бот. Одобренный день в табеле — «Отг»: не пропуск, без штрафа.':
+    "Xodimlar Vaqtidada so'ragan javoblar (otgul). Javob xodimga botda boradi. Tasdiqlangan kun davomatda — «Jav»: kelmaslik emas, jarimasiz.",
+  'Ждут решения': 'Qaror kutmoqda', 'Новых заявок нет.': "Yangi arizalar yo'q.", 'Решено': 'Hal qilindi', 'Одобрить': 'Tasdiqlash', 'Отклонить': 'Rad etish', 'Отклонить отгул': 'Javobni rad etish',
+  'Причина отказа': 'Rad etish sababi', 'например: в эти дни ревизия': 'masalan: bu kunlarda reviziya', 'Напишите причину отказа.': 'Rad etish sababini yozing.',
+  'за свой счёт': "o'z hisobidan", 'в счёт свободного выходного': "bo'sh dam olish kuni hisobidan", 'ждёт': 'kutmoqda', 'одобрено': 'tasdiqlandi', 'отклонено': 'rad etildi', 'отменено': 'bekor qilindi',
+  'Как по отметкам': "Belgilar bo'yicha", 'Убрать': 'Olib tashlash', 'Впишите время или нажмите «Убрать».': "Vaqtni yozing yoki «Olib tashlash»ni bosing.",
+  'Отгулы': 'Javoblar', 'Доплата за перераб.': "Qo'sh. ish uchun to'lov", 'Премия без опозд.': 'Kechikishsiz mukofot', 'сгорела': 'kuydi',
+  'Переработки и премия': "Qo'shimcha ish va mukofot", 'и без пропусков': 'va kelmasliklarsiz',
+  'Переработка от, мин': "Qo'shimcha ish, daqiqadan", 'Доплата за час переработки, сум': "Qo'shimcha ish soati uchun to'lov, so'm",
+  'Премия за месяц без опозданий, сум': "Oyni kechikishsiz o'tkazgani uchun mukofot, so'm", 'Премия: и без пропусков': 'Mukofot: kelmasliklarsiz ham',
+  'Ушёл позже «Ухода» больше чем на столько минут — всё время после «Ухода» считается переработкой. Пусто — 15.': "«Ketish»dan shuncha daqiqadan ko'proq kech ketsa — «Ketish»dan keyingi butun vaqt qo'shimcha ish hisoblanadi. Bo'sh — 15.",
+  'Например 25 000. Пусто — не начислять (только показывать часы переработки).': "Masalan 25 000. Bo'sh — hisoblanmaydi (faqat qo'shimcha ish soatlari ko'rsatiladi).",
+  'Ни одного опоздания за месяц — эта премия (начисляется при закрытии месяца). Пусто — выключено.': "Oy davomida birorta kechikish yo'q — shu mukofot (oy yopilganda hisoblanadi). Bo'sh — o'chirilgan.",
+  'Галочка — премия только если ещё и ни одного пропуска.': "Belgi — mukofot faqat birorta ham kelmaslik bo'lmasa.",
+  'месяц одной таблицей, Excel, печать': 'oy bitta jadvalda, Excel, chop etish', 'кто когда работает': 'kim qachon ishlaydi', 'отгулы сотрудников': "xodimlarning javob so'rashlari",
+  // сотрудник
+  'Попросить отгул': "Javob so'rash", 'С': 'Dan', 'По (если несколько дней)': 'Gacha (bir necha kun bo‘lsa)', 'Причина': 'Sabab', 'например: семейные дела': 'masalan: oilaviy ishlar',
+  'за свой счёт (вычет как за пропуск, без штрафа)': "o'z hisobidan (kelmaslik kabi ushlab qolinadi, jarimasiz)", 'Отправить': 'Yuborish', 'Выберите дату.': 'Sanani tanlang.', 'Напишите причину.': 'Sababni yozing.',
+  'Отменить заявку?': 'Arizani bekor qilaymi?', 'отменить': 'bekor qilish', 'начислена': 'hisoblandi', 'Премия в этом месяце сгорела': 'Bu oy mukofot kuydi',
+  'если до конца месяца не опоздать': 'oy oxirigacha kechikmasangiz', 'если до конца месяца не опоздать и не пропустить': 'oy oxirigacha kechikmasangiz va kelmay qolmasangiz',
+  'было опоздание': "kechikish bo'ldi", 'было опоздание или пропуск': "kechikish yoki kelmaslik bo'ldi", 'Заявка отправлена': 'Ariza yuborildi', 'Отменено': 'Bekor qilindi'
+});
+I18N.uz.re.unshift(
+  [/^(.+) \((\d+) (?:день|дня|дней)\)$/, function (a, x, n) { return TR(x) + ' (' + n + ' kun)'; }], [/^Табель ·$/, 'Davomat ·'], [/^График смен ·$/, 'Smenalar jadvali ·'],
+  [/^Табель (.+) — (.+)$/, function (a, s, m) { return 'Davomat ' + s + ' — ' + TR(m); }],
+  [/^О (\d+)$/, 'K $1'], [/^(\d+)м$/, '$1d'],
+  [/^Итого · (\d+) (?:сотрудник|сотрудника|сотрудников)$/, 'Jami · $1 xodim'],
+  [/^(.+) · (\d+ (?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря))$/, function (a, n, d) { return n + ' · ' + TR(d); }],
+  [/^Переработка: (.+) · (.+)$/, "Qo'shimcha ish: $1 · $2"], [/^Переработка (\d+:\d+)$/, "Qo'shimcha ish $1"],
+  [/^Сейчас: (.+?) \((исправлено вручную|по отметкам)\)\. Впишите, сколько считать: «1:30», «45 мин», «2 ч»\.$/, function (a, v, w) { return 'Hozir: ' + TR(v) + ' (' + (w === 'по отметкам' ? "belgilar bo'yicha" : "qo'lda tuzatilgan") + "). Qancha hisoblashni yozing: «1:30», «45 daq», «2 s»."; }],
+  [/^Сейчас: (.+?) \((вручную|по кругу)\)$/, function (a, v, w) { return 'Hozir: ' + TR(v) + ' (' + (w === 'вручную' ? "qo'lda" : "aylana bo'yicha") + ')'; }],
+  [/^(.+) · (за свой счёт|в счёт свободного выходного) · «(.*)»(.*)$/, function (a, n, k, w, r) { return n + ' · ' + TR(k) + ' · «' + w + '»' + r; }],
+  [/^(за свой счёт|в счёт свободного выходного) · «(.*)»(.*)$/, function (a, k, w, r) { return TR(k) + ' · «' + w + '»' + r; }],
+  [/^свободных выходных осталось: (\d+)$/, "bo'sh dam olish kunlari qoldi: $1"],
+  [/^Свободных выходных осталось в этом месяце: (\d+)\.$/, "Bu oyda bo'sh dam olish kunlari qoldi: $1."],
+  [/^Свободных выходных осталось (\d+) — (\d+) (?:день|дня|дней) будут за свой счёт \(вычет как за пропуск, без штрафа\)\. Одобрить\?$/, "Bo'sh dam olish kunlari $1 ta qoldi — $2 kun o'z hisobidan bo'ladi (kelmaslik kabi ushlab qolinadi, jarimasiz). Tasdiqlaysizmi?"],
+  [/^(\d+) (?:день|дня|дней) без опозданий — премия (.+) сум$/, "$1 kun kechikishsiz — mukofot $2 so'm"],
+  [/^Премия за месяц без опозданий — (.+) сум$/, "Oyni kechikishsiz o'tkazgani uchun mukofot — $1 so'm"],
+  [/^(было опоздание(?: или пропуск)?) · в следующем месяце — снова (.+) сум$/, function (a, w, s) { return TR(w) + " · keyingi oyda — yana " + s + " so'm"; }],
+  [/^Нажмите на день, чтобы оспорить\. Будущие дни — ваш график смен; изменится — придёт сообщение в боте\.$/, "E'tiroz bildirish uchun kunni bosing. Kelgusi kunlar — smenalar jadvalingiz; o'zgarsa — botda xabar keladi."],
+  [/^Заполнить (.+) по кругу каждого сотрудника\? Дни, поставленные вручную в этом месяце, заменятся\.$/, function (a, m) { return TR(m) + " har bir xodim aylanasi bo'yicha to'ldirilsinmi? Shu oyda qo'lda qo'yilgan kunlar almashtiriladi."; }],
+  [/^Скопировать график прошлого месяца по числам в (.+)\? Дни этого месяца, поставленные вручную, заменятся\.$/, function (a, m) { return "O'tgan oy grafigi sanalar bo'yicha " + TR(m) + "ga ko'chirilsinmi? Shu oyda qo'lda qo'yilgan kunlar almashtiriladi."; }],
+  [/^🔒 (Табель|График смен|Заявки на отгул) — в тарифе (.+)\.$/, function (a, f, t) { return '🔒 ' + TR(f) + ' — ' + t.replace('Бизнес', 'Biznes').replace('Про', 'Pro') + ' tarifida.'; }],
+  [/^Excel скачан: (.+)$/, 'Excel yuklab olindi: $1'],
+  [/^Excel скачан\. Если в Telegram не открылся — попросите Гулдан: «табель за месяц»\.$/, "Excel yuklab olindi. Telegramda ochilmasa — Guldandan so'rang: «табель за месяц»."]
 );
 // 06.12.2026: экран входа — логин и пароль на одном экране, глазок, «Забыть эту фирму»
 Object.assign(I18N.uz.exact, {
@@ -850,6 +915,77 @@ body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { ma
 .qres .btn { margin-top: 36px; max-width: 420px; }
 .spin { width: 64px; height: 64px; border-radius: 50%; border: 5px solid rgba(212, 169, 84, .25); border-top-color: var(--g2); animation: sp 0.9s linear infinite; margin-bottom: 26px; } @keyframes sp { to { transform: rotate(360deg); } }
 .qrbox { background: #fff; border-radius: 16px; padding: 14px; width: 220px; margin: 12px 0; } .qrbox svg { width: 100%; height: auto; display: block; }
+/* ── 06.12: «Табель» (сетка месяца), «График смен», «Заявки» ── */
+.tabhd h1 .tmon { color: var(--g1); font-weight: 600; text-transform: capitalize; }
+.tctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 12px; }
+.tctl .inp { max-width: 240px; min-height: 40px; }
+.tctl .chips { margin: 0; }
+.tctl .sp1 { flex: 1; }
+.tleg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--mut); margin: 0 0 12px; }
+.tleg span { display: inline-flex; align-items: center; gap: 6px; }
+.tc { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 5px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: var(--offbg); color: var(--mut); }
+.tgw { overflow: auto; background: var(--card); border-radius: 18px; max-height: calc(100vh - 250px); position: relative; }
+.tg { border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.tg th, .tg td { padding: 0; border-bottom: 1px solid rgba(255, 255, 255, .05); white-space: nowrap; }
+.tg thead th { position: sticky; top: 0; z-index: 3; background: #22201E; color: var(--g2); font-size: 11px; font-weight: 700; height: 46px; border-bottom: 1px solid var(--line); }
+.tg thead th.d { width: 36px; min-width: 36px; text-align: center; }
+.tg thead th.d b { display: block; font-size: 13px; color: var(--tx); }
+.tg thead th.d small { display: block; font-size: 10px; color: var(--mut2); font-weight: 600; }
+.tg thead th.d.we b, .tg thead th.d.we small { color: var(--g1); }
+.tg thead th.d.hol { background: rgba(212, 169, 84, .22); }
+.tg thead th.d.td { box-shadow: inset 0 -3px 0 var(--g2); }
+.tg .nm { position: sticky; left: 0; z-index: 2; background: var(--card); min-width: 210px; max-width: 210px; text-align: left; padding: 6px 12px 6px 10px; box-shadow: 1px 0 0 var(--line); }
+.tg thead .nm { z-index: 4; background: #22201E; padding-left: 14px; }
+.tg .nm .rw { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.tg .nm .av { width: 30px; height: 30px; min-width: 30px; font-size: 11px; }
+.tg .nm b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.tg .nm small { display: block; color: var(--mut2); font-size: 11px; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.tg td.c { width: 36px; min-width: 36px; height: 44px; text-align: center; cursor: pointer; font-weight: 700; font-size: 12px; color: var(--mut); position: relative; line-height: 1.1; }
+.tg td.c i { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--g1); margin-top: 1px; }
+.tg td.c:hover { outline: 2px solid var(--g2); outline-offset: -2px; }
+.tg td.c.we, .tg td.c.hol0 { background: rgba(212, 169, 84, .05); }
+.tg td.c.ok { color: var(--ok); } .tg td.c.late { color: #F3D65E; background: rgba(236, 201, 75, .12); } .tg td.c.abs { color: #E09186; background: var(--redbg); }
+.tg td.c.off { color: var(--mut2); } .tg td.c.free { color: #C9B8E8; background: rgba(160, 130, 220, .10); } .tg td.c.lv { color: #9DC1F0; background: rgba(110, 160, 230, .12); }
+.tg td.c.vac, .tg td.c.sick, .tg td.c.hol { color: var(--g1); background: rgba(212, 169, 84, .10); } .tg td.c.check { color: #111; background: rgba(236, 160, 75, .75); }
+.tg td.c.wait { color: var(--mut2); } .tg td.c.na { cursor: default; background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255, 255, 255, .02) 5px 10px); }
+.tg td.c.man::after { content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--g2); }
+.tg td.c.tdc { box-shadow: inset 2px 0 0 rgba(212, 169, 84, .5), inset -2px 0 0 rgba(212, 169, 84, .5); }
+.tg .tt { text-align: right; padding: 0 6px; min-width: 44px; font-size: 12px; color: var(--tx); background: var(--card); }
+.tg thead .tt { white-space: normal; line-height: 1.15; text-align: right; background: #22201E; font-size: 10.5px; padding: 0 6px; }
+.tg .tt.m { min-width: 86px; }
+.tg .tt small { color: var(--mut2); font-size: 10.5px; margin-left: 3px; }
+.tg .tt.red { color: #E09186; } .tg .tt.gold { color: var(--g1); }
+.tg .tt.f0 { box-shadow: -1px 0 0 var(--line); }
+@media (min-width: 1600px) { .tg .tt.st { position: sticky; right: var(--r); z-index: 2; } .tg thead .tt.st { z-index: 4; } .tg tfoot .tt.st { z-index: 4; } }
+.tg tfoot td { position: sticky; bottom: 0; z-index: 2; background: #22201E; font-weight: 800; height: 40px; border-top: 1px solid var(--line); }
+.tg tfoot td.nm { z-index: 4; }
+.tg tfoot td.c { cursor: default; }
+.tg.hrs td.c { font-weight: 600; font-size: 11.5px; color: var(--tx); }
+.tg.gr td.c { font-size: 11px; font-weight: 600; color: var(--tx); }
+.tg.gr td.c.off { color: var(--mut2); }
+.tg.gr td.c.man { box-shadow: inset 0 0 0 1px rgba(212, 169, 84, .55); }
+.tdet { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; margin: 6px 0 16px; }
+.tdet span { color: var(--mut); } .tdet b { font-weight: 700; }
+.tprt { display: none; }
+@media (max-width: 899px) { .tgw { max-height: calc(100vh - 220px); } .tg .nm { min-width: 140px; max-width: 140px; } .tg .nm b, .tg .nm small { max-width: 96px; } .tg .nm .av { display: none; } }
+@page { size: A4 landscape; margin: 7mm; }
+@media print {
+  body.prt { background: #fff !important; color: #000; }
+  body.prt .side, body.prt .tabs, body.prt header.top, body.prt .tctl, body.prt .tabhd .row, body.prt #sheet, body.prt #svst, body.prt .eyebrow, body.prt .lsw, body.prt .tabhd, body.prt .toast { display: none !important; }
+  body.prt .main { margin: 0 !important; padding: 0 !important; }
+  body.prt .tprt { display: block; font: 700 13pt/1.2 Arial, sans-serif; margin: 0 0 3mm; color: #000; }
+  body.prt .tprt.sig { font: 400 10pt Arial, sans-serif; margin-top: 6mm; }
+  body.prt .tleg { color: #333; font-size: 7pt; margin: 0 0 2mm; gap: 2px 8px; } body.prt .tleg .tc { min-width: 0; height: auto; padding: 0 2px; background: none !important; color: #000 !important; }
+  body.prt .tgw { overflow: visible; max-height: none; background: none; border-radius: 0; }
+  body.prt .tg { width: 100%; table-layout: fixed; font: 6.6pt Arial, sans-serif; color: #000; }
+  body.prt .tg th, body.prt .tg td { position: static !important; background: none !important; color: #000 !important; box-shadow: none !important; border: .5pt solid #999; height: auto; padding: .4mm .3mm; min-width: 0; max-width: none; width: auto; outline: 0; }
+  body.prt .tg thead th { height: auto; } body.prt .tg thead th.d b { font-size: 7pt; color: #000; } body.prt .tg thead th.d small { font-size: 5.5pt; color: #444; }
+  body.prt .tg .nm { width: 33mm; white-space: normal; } body.prt .tg .nm .av, body.prt .tg .nm small { display: none; } body.prt .tg .nm b { max-width: none; font-size: 7pt; white-space: normal; }
+  body.prt .tg td.c { font-size: 6.5pt; } body.prt .tg td.c i { font-size: 5pt; color: #000; } body.prt .tg td.c.man::after { display: none; }
+  body.prt .tg td.c.late, body.prt .tg td.c.abs, body.prt .tg td.c.check { background: #e6e6e6 !important; } body.prt .tg thead th.d.we, body.prt .tg td.c.we { background: #f3f3f3 !important; }
+  body.prt .tg .tt { width: 10mm; white-space: normal; padding: .4mm .6mm; font-size: 6.3pt; } body.prt .tg .tt.m { width: 13mm; } body.prt .tg .tt small { display: none; }
+  body.prt .tg tr { page-break-inside: avoid; }
+}
 </style>
 </head>
 <body>
@@ -867,6 +1003,9 @@ body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { ma
   <symbol id="i-dev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
   <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M13 9v11M18 9v11"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-req" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
 </svg>
 
@@ -875,9 +1014,12 @@ body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { ma
   <div class="store" id="storeS">Vaqtida</div>
   <button class="nav" data-v="today"><svg><use href="#i-today"/></svg>Сегодня</button>
   <button class="nav" data-v="people"><svg><use href="#i-people"/></svg>Сотрудники</button>
+  <button class="nav" data-v="tab" id="navTab"><svg><use href="#i-grid"/></svg>Табель</button>
+  <button class="nav" data-v="graf" id="navGraf"><svg><use href="#i-cal"/></svg>График</button>
   <button class="nav" data-v="marks"><svg><use href="#i-marks"/></svg>Исправить отметку</button>
   <button class="nav" data-v="month"><svg><use href="#i-sum"/></svg>Итоги месяца</button>
   <button class="nav" data-v="adv"><svg><use href="#i-adv"/></svg>Авансы<span class="dot hid" id="advDotS"></span></button>
+  <button class="nav" data-v="req" id="navReq"><svg><use href="#i-req"/></svg>Заявки<span class="dot hid" id="reqDotS"></span></button>
   <button class="nav" data-v="set"><svg><use href="#i-set"/></svg>Настройки</button>
   <div class="sep"></div>
   <button class="nav rare" data-v="sub"><svg><use href="#i-card"/></svg>Подписка</button>
@@ -1409,7 +1551,7 @@ function fail(r) { $('main').innerHTML = '<div class="msg bad">' + esc(r.error |
 function go(v, opt) {
   VIEW = v; opt = opt || {}; SEQ++;
   Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) {
-    var on = b.dataset.v === v || (v === 'emp' && b.dataset.v === 'people') || (b.dataset.v === 'more' && (v === 'more' || (!b.closest('.side') && (v === 'adv' || v === 'set'))));
+    var on = b.dataset.v === v || (v === 'emp' && b.dataset.v === 'people') || (b.dataset.v === 'more' && (v === 'more' || (!b.closest('.side') && /^(adv|set|tab|graf|req|sub|dev)$/.test(v))));
     b.classList.toggle('on', on);
   });
   if (!opt.keep) window.scrollTo(0, 0);
@@ -1420,18 +1562,24 @@ function go(v, opt) {
   if (v === 'marks') { DAY = opt.d || DAY || (D && D.today); return drawMarks(); }
   if (v === 'month') { MON = opt.ym || MON || (D ? D.today.slice(0, 7) : ''); return drawMonth(); }
   if (v === 'adv') return drawAdv();
+  if (v === 'tab') return drawTab();
+  if (v === 'graf') return drawGraf();
+  if (v === 'req') return drawReq();
   if (v === 'set') return loadInit(drawSet);
   if (v === 'more') return drawMore();
   if (v === 'sub') return loadInit(drawSub);
   if (v === 'dev') return drawDev();
 }
-var NARROW_ = { set: 1, more: 1, sub: 1, dev: 1, adv: 1, marks: 1, emp: 1 };
+var NARROW_ = { set: 1, more: 1, sub: 1, dev: 1, adv: 1, marks: 1, emp: 1, req: 1 };
 Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { if (b.dataset.a) return window[b.dataset.a](); go(b.dataset.v); }); });
 function setD(r) {
   D = r; document.body.classList.remove('out');
   $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store; $('navDev').classList.toggle('hid', !OWN());
   $('footS').textContent = 'Обновлено ' + r.now;
-  var nq = (r.adv || 0) + (r.req || 0); ['advDotS', 'advDotT'].forEach(function (id) { $(id).textContent = nq; $(id).classList.toggle('hid', !nq); });
+  var nq = (r.adv || 0) + (r.req || 0); $('advDotS').textContent = nq; $('advDotS').classList.toggle('hid', !nq);
+  var nl = r.lv || 0; $('reqDotS').textContent = nl; $('reqDotS').classList.toggle('hid', !nl);
+  $('advDotT').textContent = nq + nl; $('advDotT').classList.toggle('hid', !(nq + nl));
+  $('navTab').classList.toggle('hid', !feat('tgrid')); $('navGraf').classList.toggle('hid', !feat('grafik')); $('navReq').classList.toggle('hid', !feat('otgul'));
 }
 function loadInit(then) {
   if (!CACHE['init|[]'] && !BOOTED) {                                  // первый вход: всё одним запросом
@@ -1900,6 +2048,7 @@ function drawMarks() {
         '<div class="row" style="gap:6px">' + e.marks.map(function (m) { return '<button class="mk' + (m.src === 'терминал' ? ' t' : '') + '" onclick="markForm(\'' + e.id + '\',' + m.row + ',\'' + m.t + '\',\'' + m.dir + '\')">' + esc(m.t) + ' <small>' + (m.dir === 'in' ? 'вход' : m.dir === 'out' ? 'выход' : '') + (m.src === 'терминал' ? ' · терм.' : m.src === 'QR' ? ' · QR' + (m.dist !== '' && m.dist != null ? ' ' + m.dist + ' м' : '') : m.who ? ' · ✎' : '') + '</small></button>' + (m.selfie ? '<button class="mk" title="Селфи" onclick="selfieShow(' + m.row + ')">📷</button>' : ''); }).join('') +
         '<button class="mk" style="color:var(--g1)" onclick="markForm(\'' + e.id + '\')">+</button>' +
         '<button class="mk" style="color:var(--g1)" onclick="otpForm(\'' + e.id + '\',DAY)">Отпустил</button>' +
+        (feat('pere') ? '<button class="mk" style="color:var(--g1)" onclick="pereForm(\'' + e.id + '\',' + (e.pere || 0) + ',' + (e.pereFix ? 1 : 0) + ')">' + (e.pere ? 'Переработка ' + hm(e.pere) : 'Переработка') + '</button>' : '') +
         '<select class="inp" style="width:auto;min-height:36px;padding:6px 30px 6px 10px;font-size:13px;background-position:calc(100% - 16px) 15px,calc(100% - 11px) 15px" onchange="specGo(\'' + e.id + '\',this.value)">' +
         ['', 'отпуск', 'больничный', 'выходной'].map(function (t) { return '<option value="' + t + '"' + ((own ? own.type : '') === t ? ' selected' : '') + '>' + (t ? (t === 'выходной' ? 'выходной (разрешён)' : t) : 'обычный день') + '</option>'; }).join('') + '</select></div></div>';
     }).join('') + '</div>';
@@ -1958,12 +2107,12 @@ function drawMonth() {
       var s = r.sum;
       h += '<div class="stats" style="margin-top:16px"><div class="stat big"><b>' + money(s.oklad) + '</b><span>оклады</span></div><div class="stat big red"><b>' + money(s.shtrafy + s.vychet) + '</b><span>штрафы и вычеты</span></div>' +
         '<div class="stat big"><b>' + money(s.vydano) + '</b><span>выдано</span></div><div class="stat big"><b class="gold">' + money(s.ostatok) + '</b><span>остаток к выдаче</span></div></div>';
-      h += '<h2>Сотрудники</h2><div class="scroll"><table class="tbl"><tr><th>Сотрудник</th><th class="n">Оклад</th><th class="n">Опозд.</th><th class="n">Ранний уход</th><th class="n">Опозд. с обеда</th><th class="n">Опозд. с отпроса</th><th class="n">Пропуски</th><th class="n">Штрафы</th><th class="n">Вычет</th><th class="n">Премии</th><th class="n">Положено</th><th class="n">Выдано</th><th class="n">Остаток</th><th></th></tr>' +
+      h += '<h2>Сотрудники</h2><div class="scroll"><table class="tbl"><tr><th>Сотрудник</th><th class="n">Оклад</th><th class="n">Опозд.</th><th class="n">Ранний уход</th><th class="n">Опозд. с обеда</th><th class="n">Опозд. с отпроса</th><th class="n">Пропуски</th><th class="n">Отгулы</th><th class="n">Штрафы</th><th class="n">Вычет</th><th class="n">Премии</th><th class="n">Доплата за перераб.</th><th class="n">Премия без опозд.</th><th class="n">Положено</th><th class="n">Выдано</th><th class="n">Остаток</th><th></th></tr>' +
         r.list.map(function (x) { return '<tr><td><a href="#" style="color:var(--tx);font-weight:700;text-decoration:none" onclick="go(\'emp\',{id:\'' + x.id + '\'});return false">' + esc(x.emp) + '</a>' + (x.check ? ' <span class="pill check">проверить ' + x.check + '</span>' : '') + '</td><td class="n">' + money(x.oklad) + '</td><td class="n' + (x.late ? ' red' : '') + '">' + x.late + '</td>' +
           '<td class="n' + (x.early ? ' red' : '') + '">' + x.early + (x.earlyMin ? ' <small>' + hm(x.earlyMin) + '</small>' : '') + '</td>' +
           '<td class="n' + (x.obedLate ? ' red' : '') + '">' + x.obedLate + (x.obedLateMin ? ' <small>' + x.obedLateMin + ' мин</small>' : '') + '</td>' +
-          '<td class="n' + (x.otpLate ? ' red' : '') + '">' + x.otpLate + (x.otpLateMin ? ' <small>' + x.otpLateMin + ' мин</small>' : '') + '</td><td class="n' + (x.abs ? ' red' : '') + '">' + x.abs + '</td><td class="n">' + money(x.shtrafy) + '</td><td class="n">' + money(x.vychet) + '</td><td class="n">' + money(x.premii) + '</td><td class="n">' + money(x.polozheno) + '</td><td class="n">' + money(x.vydano) + '</td><td class="n"><b>' + money(x.ostatok) + '</b></td><td><button class="btn line sm" onclick="premForm(\'' + x.id + '\')">+ премия</button></td></tr>'; }).join('') +
-        '<tr class="tot"><td>Итого</td><td class="n">' + money(s.oklad) + '</td><td></td><td></td><td></td><td></td><td></td><td class="n">' + money(s.shtrafy) + '</td><td class="n">' + money(s.vychet) + '</td><td class="n">' + money(s.premii) + '</td><td class="n">' + money(s.polozheno) + '</td><td class="n">' + money(s.vydano) + '</td><td class="n gold">' + money(s.ostatok) + '</td><td></td></tr></table></div>';
+          '<td class="n' + (x.otpLate ? ' red' : '') + '">' + x.otpLate + (x.otpLateMin ? ' <small>' + x.otpLateMin + ' мин</small>' : '') + '</td><td class="n' + (x.abs ? ' red' : '') + '">' + x.abs + '</td><td class="n">' + (x.otg || 0) + '</td><td class="n">' + money(x.shtrafy) + '</td><td class="n">' + money(x.vychet) + '</td><td class="n">' + money(x.premii) + '</td><td class="n">' + money(x.pereSum || 0) + '</td><td class="n' + (x.bonus ? ' gold' : '') + '">' + money(x.bonus || 0) + (x.bonusLost ? ' <small>сгорела</small>' : '') + '</td><td class="n">' + money(x.polozheno) + '</td><td class="n">' + money(x.vydano) + '</td><td class="n"><b>' + money(x.ostatok) + '</b></td><td><button class="btn line sm" onclick="premForm(\'' + x.id + '\')">+ премия</button></td></tr>'; }).join('') +
+        '<tr class="tot"><td>Итого</td><td class="n">' + money(s.oklad) + '</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">' + money(s.shtrafy) + '</td><td class="n">' + money(s.vychet) + '</td><td class="n">' + money(s.premii) + '</td><td class="n">' + money(s.pereSum || 0) + '</td><td class="n">' + money(s.bonus || 0) + '</td><td class="n">' + money(s.polozheno) + '</td><td class="n">' + money(s.vydano) + '</td><td class="n gold">' + money(s.ostatok) + '</td><td></td></tr></table></div>';
       if (q.ok && q.list.length) h += '<h2>Рейтинг дисциплины</h2><div class="list">' + q.list.map(function (x) {
         return '<div class="li" style="cursor:default"><div class="av' + (x.clean ? '' : ' off') + '">' + x.n + '</div><div class="t"><b>' + esc(x.name) + (x.clean ? ' <span class="pill ok" style="margin-left:6px">без нарушений</span>' : '') + '</b><small>опозданий ' + x.late + (x.lateMin ? ' (' + hm(x.lateMin) + ')' : '') + ' · пропусков ' + x.abs + ' · ранних уходов ' + x.early + (x.obedLate ? ' · с обеда ' + x.obedLate : '') + (x.otpLate ? ' · с отпроса ' + x.otpLate : '') + '</small></div><div class="r">' + x.rab + '<small>дней</small></div></div>';
       }).join('') + '</div>';
@@ -1996,7 +2145,7 @@ function drawSet() {
   var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Настройки</h1>' +
     '<div class="set"><div class="h">Язык</div><div class="help">Язык окошка на этом устройстве. Данные таблиц не переводятся.</div><label class="f">' + langSel('sLang') + '</label></div>' + '<div class="sub">Общие для всех. У сотрудника любую можно переопределить — в его карточке. Пусто — правило не действует; суммы штрафов вписываете вы.</div><div id="sm"></div>';
   var grp = [['Учёт', ['kassa', 'schitat']], ['Приход и уход', ['prihod', 'grafikStart', 'dopusk', 'ranshe', 'obed']],
-    ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafObed', 'shtrafOtp']],
+    ['Штрафы', ['shtrafOp', 'shtrafOpRost', 'proshaetsya', 'shtrafRan', 'shtrafObed', 'shtrafOtp']], ['Переработки и премия', ['pereOt', 'pereRate', 'bonus', 'bonusAbs']],
     ['Выходные и пропуски', ['svobodnyh', 'zabyl']], ['Доступ и сводка', ['bobur', 'svodka']], ['Администратор магазина (меняет только владелец)', ['admName', 'admTel', 'admTg', 'admSvodka']], ['Подписка (меняет только владелец)', ['oplacheno']], ['Терминал', ['termModel', 'termSerial', 'hikAccount']]];
   var by = {}; D.set.forEach(function (x) { by[x.k] = x; });
   grp.forEach(function (g) {
@@ -2008,13 +2157,14 @@ function drawSet() {
           pairsHtml('sPr', x.v, (by.uhod || {}).v, '', '') + '</div>';
         return;
       }
-      var tl = k === 'kassa' && !feat('kassa') ? 'kassa' : (k === 'svodka' || k === 'admSvodka') && !feat('brief') ? 'brief' : '';
+      var tl = k === 'kassa' && !feat('kassa') ? 'kassa' : (k === 'svodka' || k === 'admSvodka') && !feat('brief') ? 'brief' : (k === 'pereRate' || k === 'pereOt') && !feat('pere') ? 'pere' : (k === 'bonus' || k === 'bonusAbs') && !feat('bonus') ? 'bonus' : '';
       var lock = (x.own && D.role !== 'owner') || tl ? ' disabled' : '';
       if (tl) x = Object.assign({}, x, { help: '🔒 ' + lockTxt(tl) + '. ' + x.help });
       var yn = k === 'ranshe' ? [['', '— не задано (да) —'], ['да', 'да'], ['нет', 'нет']] : [['', '— не задано —'], ['да', 'да'], ['нет', 'нет']];
       var inp = k === 'zabyl' ? '<select class="inp" id="s_' + k + '">' + ['', 'на проверку', 'полный день'].map(function (o) { return '<option' + (x.v === o ? ' selected' : '') + ' value="' + o + '">' + (o || '— не задано (на проверку) —') + '</option>'; }).join('') + '</select>'
+        : k === 'bonusAbs' ? '<label class="chk" style="color:var(--tx);font-size:14px"><input type="checkbox" id="s_' + k + '"' + lock + (/^(да|1|yes|ha)/i.test(String(x.v)) ? ' checked' : '') + '> и без пропусков</label>'
         : k === 'ranshe' || k === 'bobur' || k === 'admSvodka' ? '<select class="inp" id="s_' + k + '"' + lock + '>' + yn.map(function (o) { return '<option' + (x.v === o[0] ? ' selected' : '') + ' value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
-        : '<input class="inp' + (k === 'svodka' ? ' tm' : k === 'admTel' ? ' ph' : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp)$/.test(k) ? ' mn' : k === 'shtrafOpRost' ? ' mnl' : '') + '" id="s_' + k + '"' + lock + ' value="' + esc(k === 'admTel' && x.v ? phFmt(x.v) : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp)$/.test(k) ? mnFmt(x.v) : k === 'shtrafOpRost' ? mnlFmt(x.v) : x.v) + '"' + (/^(schitat|grafikStart|oplacheno)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
+        : '<input class="inp' + (k === 'svodka' ? ' tm' : k === 'admTel' ? ' ph' : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp|pereRate|bonus)$/.test(k) ? ' mn' : k === 'shtrafOpRost' ? ' mnl' : '') + '" id="s_' + k + '"' + lock + ' value="' + esc(k === 'admTel' && x.v ? phFmt(x.v) : /^(shtrafOp|shtrafRan|shtrafObed|shtrafOtp|pereRate|bonus)$/.test(k) ? mnFmt(x.v) : k === 'shtrafOpRost' ? mnlFmt(x.v) : x.v) + '"' + (/^(schitat|grafikStart|oplacheno)$/.test(k) ? ' placeholder="дд.мм.гггг"' : '') + (/^(dopusk|obed|shtrafOp|proshaetsya|shtrafRan|shtrafObed|shtrafOtp|svobodnyh|pereOt|pereRate|bonus)$/.test(k) ? ' inputmode="numeric"' : '') + '>';
       h += '<div class="set"><div class="h">' + esc(x.label) + '</div><div class="help">' + esc(x.help) + '</div><label class="f">' + inp + '</label></div>';
     });
   });
@@ -2059,7 +2209,7 @@ function passGo() {
 }
 function setSave() {
   var ib = inpCheck($('main')); if (ib) { $('sm').innerHTML = '<div class="msg bad">' + esc(ib) + '</div>'; window.scrollTo(0, 0); return; }
-  var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = rawVal(el); });
+  var m = {}; D.set.forEach(function (x) { var el = $('s_' + x.k); if (el && !el.disabled) m[x.k] = el.type === 'checkbox' ? (el.checked ? 'да' : 'нет') : rawVal(el); });
   if ($('sPr')) {
     var pr = pairsVal('sPr');
     if (pr.err) { $('sm').innerHTML = '<div class="msg bad">' + esc(pr.err) + '</div>'; window.scrollTo(0, 0); return; }
@@ -2069,11 +2219,257 @@ function setSave() {
   save('setSave', [m], { keepSheet: true, err: function (r) { if (VIEW === 'set' && $('sm')) { $('sm').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'; window.scrollTo(0, 0); } } });
 }
 
+/* ── 06.12: «Табель» (uz «Davomat») — сетка месяца: сотрудники × дни, итоги справа, Excel, печать ── */
+var TABM = '', TABQ = '', TABF = 'all', TABV = 'k', TABG = null;
+var TCODES = [['✓', 'ok', 'пришёл'], ['О 15', 'late', 'опоздал, мин'], ['Н', 'abs', 'пропуск'], ['В', 'off', 'выходной'], ['ВС', 'free', 'свободный выходной'], ['Отг', 'lv', 'отгул'],
+  ['Отп', 'vac', 'отпуск'], ['П', 'hol', 'праздник'], ['Б', 'sick', 'больничный'], ['?', 'check', 'проверить'], ['+1:30', 'pe', 'переработка']];
+// итоги справа: [заголовок, ключ, вид] — вид: n число, h часы из минут, m деньги
+var TTOT = [['Дней', 'rab', 'n'], ['Опозд.', 'late', 'n'], ['Пропуски', 'abs', 'n'], ['Отгулы', 'otg', 'n'], ['Часы', 'workMin', 'h'], ['Перераб., ч', 'pereMin', 'h'],
+  ['Штрафы', 'shtrafy', 'm'], ['Вычет', 'vychet', 'm'], ['Доплата', 'pereSum', 'm'], ['Премия', 'prem', 'm']];
+var TTW = [44, 58, 64, 56, 54, 64, 78, 76, 76, 80];
+function lockScreen(t, f) {
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + '</div><h1>' + esc(t) + '</h1><div class="msg">🔒 ' + esc(t) + ' — ' + lockTxt(f) + '. <a href="#" onclick="go(\'sub\');return false" style="color:inherit;font-weight:700">Подписка</a></div>';
+}
+function h1(m) { m = Number(m) || 0; return m ? (Math.round(m / 6) / 10).toString().replace('.', ',') : '0'; }
+function ttRight(i) { var r = 0; for (var j = TTW.length - 1; j > i; j--) r += TTW[j]; return r; }
+function ttCell(tag, i, inner, cls) { return '<' + tag + ' class="tt st' + (TTOT[i][2] === 'm' ? ' m' : '') + (i === 0 ? ' f0' : '') + (cls ? ' ' + cls : '') + '" style="--r:' + ttRight(i) + 'px;min-width:' + TTW[i] + 'px;max-width:' + TTW[i] + 'px">' + inner + '</' + tag + '>'; }
+function ttVal(t, i) {
+  var k = TTOT[i][1], v = t[k] || 0, f = TTOT[i][2];
+  if (k === 'late') return v + (t.lateMin ? '<small>' + t.lateMin + 'м</small>' : '');
+  return f === 'h' ? h1(v) : f === 'm' ? (v ? money(v) : '0') : String(v);
+}
+function drawTab() {
+  if (!D) return loadInit(drawTab);
+  if (!feat('tgrid')) return lockScreen('Табель', 'tgrid');
+  SEQ++; TABM = TABM || D.today.slice(0, 7);
+  if (!has('grid', [TABM])) $('main').innerHTML = '<div class="load">Загружаю табель…</div>';
+  get('grid', TABM, function (g) {
+    if (!g.ok) return fail(g);
+    TABG = g;
+    var h = '<div class="eyebrow">' + esc(D.store) + '</div><div class="row sp tabhd"><h1>Табель · <span class="tmon">' + esc(g.name) + '</span></h1>' +
+      '<div class="row"><button class="btn ghost sm" onclick="TABM=ymAdd(TABM,-1);drawTab()">‹</button><button class="btn ghost sm"' + (TABM >= D.today.slice(0, 7) ? ' disabled' : '') + ' onclick="TABM=ymAdd(TABM,1);drawTab()">›</button></div></div>';
+    var working = D.emps.filter(function (e) { return e.status !== 'уволен'; }).length;
+    if (!g.rows.length) {
+      h += '<div class="empty" style="margin-top:18px"><svg><use href="#znak"/></svg><b>' + (working ? 'За этот месяц пусто' : 'Добавьте сотрудников — табель появится здесь') + '</b>' +
+        (working ? '<p>Табель появится, когда будут отметки.</p>' : '<p>Сотрудники, отметки и итоги месяца — в одной таблице.</p><button class="btn" onclick="go(\'people\')">+ Добавить сотрудника</button>') + '</div>';
+      return ($('main').innerHTML = h);
+    }
+    h += '<div class="tctl"><input class="inp" id="tQ" placeholder="Поиск по имени" value="' + esc(TABQ) + '" oninput="TABQ=this.value;tabBody()">' +
+      '<div class="chips" id="tF">' + [['all', 'все'], ['late', 'с опозданиями'], ['abs', 'с пропусками']].map(function (x) { return '<button class="chip' + (TABF === x[0] ? ' on' : '') + '" onclick="TABF=\'' + x[0] + '\';tabChips();tabBody()" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="chips" id="tV">' + [['k', 'метки'], ['h', 'часы']].map(function (x) { return '<button class="chip' + (TABV === x[0] ? ' on' : '') + '" onclick="TABV=\'' + x[0] + '\';tabChips();tabBody()" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<span class="sp1"></span><button class="btn line sm" id="tX" onclick="tabXlsx()">Скачать Excel</button><button class="btn line sm" onclick="tabPrint()">Печать / PDF</button></div>';
+    h += '<div class="tprt">Табель ' + esc(D.store) + ' — ' + esc(g.name) + '</div>';
+    h += '<div class="tleg">' + TCODES.map(function (c) { return '<span><b class="tc ' + c[1] + '">' + esc(c[0]) + '</b>' + esc(c[2]) + '</span>'; }).join('') + '<span><b class="tc">•</b>день из «Графика» вручную</span></div>';
+    h += '<div class="tgw" id="tgw"><table class="tg" id="tg"><thead><tr><th class="nm">Сотрудник</th>' +
+      g.days.map(function (d) { return '<th class="d' + (d.we ? ' we' : '') + (d.hol ? ' hol' : '') + (d.d === g.today ? ' td' : '') + '"' + (d.hol ? ' title="' + esc(d.hol) + '"' : '') + '><b>' + d.n + '</b><small>' + WD_[d.wd] + '</small></th>'; }).join('') +
+      TTOT.map(function (t, i) { return ttCell('th', i, esc(t[0])); }).join('') + '</tr></thead><tbody id="tB"></tbody><tfoot id="tFt"></tfoot></table></div>';
+    h += '<div class="tprt sig">Ответственный ______________________</div>';
+    $('main').innerHTML = h;
+    tabBody();
+  });
+}
+var WD_ = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+function tabChips() { ['tF', 'tV'].forEach(function (id) { var v = id === 'tF' ? TABF : TABV; Array.prototype.forEach.call($(id).children, function (b) { b.classList.toggle('on', b.dataset.v === v); }); }); }
+function tabRowsF() {
+  var q = TABQ.trim().toLowerCase();
+  return TABG.rows.map(function (r, i) { r._i = i; return r; }).filter(function (r) {
+    if (q && r.name.toLowerCase().indexOf(q) < 0) return false;
+    return TABF === 'late' ? r.t.late > 0 : TABF === 'abs' ? r.t.abs > 0 : true;
+  });
+}
+function tabBody() {
+  var g = TABG; if (!g || !$('tB')) return;
+  $('tg').classList.toggle('hrs', TABV === 'h');
+  var L = tabRowsF(), sum = {};
+  $('tB').innerHTML = L.length ? L.map(function (r) {
+    TTOT.forEach(function (t) { sum[t[1]] = (sum[t[1]] || 0) + (r.t[t[1]] || 0); }); sum.lateMin = (sum.lateMin || 0) + (r.t.lateMin || 0);
+    return '<tr><td class="nm"><div class="rw" onclick="go(\'emp\',{id:\'' + r.id + '\'})">' + avHtml(r, r.st === 'уволен' ? 'off' : '') + '<div><b>' + esc(r.name) + '</b><small>' + esc(r.st === 'уволен' ? 'уволен' : r.dolzh || '') + '</small></div></div></td>' +
+      r.c.map(function (c, di) {
+        var d = g.days[di], txt = TABV === 'h' ? (c.h || (c.c === 'ok' || c.c === 'late' ? '' : c.k)) : c.k;
+        var tap = !(c.c === 'na' || (c.c === 'fut' && !c.m));
+        return '<td class="c ' + (c.c || '') + (d.we ? ' we' : '') + (c.m ? ' man' : '') + (d.d === g.today ? ' tdc' : '') + '"' + (tap ? ' onclick="tabCell(' + r._i + ',' + di + ')"' : '') + '>' +
+          esc(txt || '') + (TABV === 'k' && c.p ? '<i>+' + esc(c.p) + '</i>' : '') + '</td>';
+      }).join('') +
+      TTOT.map(function (t, i) { var k = t[1], v = r.t[k] || 0; return ttCell('td', i, ttVal(r.t, i), (k === 'late' || k === 'abs' || k === 'shtrafy' || k === 'vychet') && v ? 'red' : (k === 'prem' || k === 'pereSum') && v ? 'gold' : ''); }).join('') + '</tr>';
+  }).join('') : '<tr><td class="nm" style="color:var(--mut)">Никого не нашлось</td>' + g.days.map(function () { return '<td class="c na"></td>'; }).join('') + TTOT.map(function (t, i) { return ttCell('td', i, ''); }).join('') + '</tr>';
+  $('tFt').innerHTML = '<tr><td class="nm">Итого · ' + L.length + ' ' + (L.length % 10 === 1 && L.length % 100 !== 11 ? 'сотрудник' : L.length % 10 >= 2 && L.length % 10 <= 4 && (L.length % 100 < 10 || L.length % 100 >= 20) ? 'сотрудника' : 'сотрудников') + '</td>' + g.days.map(function () { return '<td class="c"></td>'; }).join('') +
+    TTOT.map(function (t, i) { return ttCell('td', i, ttVal(sum, i)); }).join('') + '</tr>';
+  avLoad();
+}
+function tabCell(ri, di) {
+  var r = TABG.rows[ri], c = r.c[di], d = TABG.days[di];
+  var row = function (a, b, cls) { return b === '' || b == null ? '' : '<span>' + a + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + b + '</b>'; };
+  var plan = c.ps || c.pe ? esc((c.ps || '—') + ' — ' + (c.pe || '—')) : c.k === 'В' ? 'выходной' : '';
+  sheet('<h3>' + esc(r.name) + ' · ' + dayName(d.d) + '</h3>' +
+    '<div class="row" style="gap:8px;margin-bottom:10px"><b class="tc ' + esc(c.c || '') + '">' + esc(c.k || '—') + '</b>' + (c.m ? '<span class="pill">график вручную</span>' : '') + (d.hol ? '<span class="pill">' + esc(d.hol) + '</span>' : '') + '</div>' +
+    '<div class="tdet">' + row('График', plan) + row('Приход', esc(c.i || '')) + row('Уход', esc(c.o || '')) + row('Часы', esc(c.h || '')) +
+    row('Опоздание', c.l ? c.l + ' мин' : '', 'red') + row('Ранний уход', c.e ? c.e + ' мин' : '', 'red') +
+    row('Переработка', c.p ? esc(c.p) + (c.px ? ' (исправлено вручную)' : '') : '', 'gold') + row('Штраф', c.f ? money(c.f) : '', 'red') + row('Вычет', c.v ? money(c.v) : '', 'red') +
+    row('Источник', esc(c.s || '')) + row('Примечание', esc(c.n || '')) + '</div>' +
+    (d.d <= D.today ? '<div class="row"><button class="btn" onclick="closeSheet();go(\'marks\',{d:\'' + d.d + '\'})">Исправить</button><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>'
+      : '<button class="btn ghost wide" onclick="closeSheet()">Закрыть</button>'));
+}
+function b64Download(b64, name, type) {
+  var bin = atob(b64), u = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  var url = URL.createObjectURL(new Blob([u], { type: type })), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 2000);
+}
+function tabXlsx() {
+  var b = $('tX'); if (b) { b.disabled = true; b.textContent = 'Готовлю Excel…'; }
+  run('gridXlsx', TABM, function (r) {
+    if (b) { b.disabled = false; b.textContent = 'Скачать Excel'; }
+    if (!r.ok) return toast(r.error || 'Ошибка');
+    b64Download(r.b64, r.name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    toast(inTg() ? 'Excel скачан. Если в Telegram не открылся — попросите Гулдан: «табель за месяц».' : 'Excel скачан: ' + r.name);
+  });
+}
+function tabPrint() {
+  document.body.classList.add('prt');
+  var t = document.title; document.title = 'Табель ' + D.store + ' — ' + (TABG ? TABG.name : '');
+  setTimeout(function () { window.print(); document.title = t; setTimeout(function () { document.body.classList.remove('prt'); }, 500); }, 50);
+}
+
+/* ── 06.12: «График смен» на месяц (Бизнес/Про): день вручную главнее круга ── */
+var GRM = '', GRG = null;
+function drawGraf() {
+  if (!D) return loadInit(drawGraf);
+  if (!feat('grafik')) return lockScreen('График смен', 'grafik');
+  SEQ++; GRM = GRM || D.today.slice(0, 7);
+  if (!has('grafGet', [GRM])) $('main').innerHTML = '<div class="load">Загружаю график…</div>';
+  get('grafGet', GRM, function (g) {
+    if (!g.ok) return fail(g);
+    GRG = g;
+    var h = '<div class="eyebrow">' + esc(D.store) + '</div><div class="row sp tabhd"><h1>График смен · <span class="tmon">' + esc(g.name) + '</span></h1>' +
+      '<div class="row"><button class="btn ghost sm" onclick="GRM=ymAdd(GRM,-1);drawGraf()">‹</button><button class="btn ghost sm"' + (GRM >= ymAdd(D.today.slice(0, 7), 2) ? ' disabled' : '') + ' onclick="GRM=ymAdd(GRM,1);drawGraf()">›</button></div></div>' +
+      '<div class="sub">Нажмите на день: работает, выходной или другое время. День, поставленный вручную, главнее круга «Прихода» и «Ухода» (в рамке). Изменился будущий день — сотруднику придёт сообщение в боте Vaqtida.</div>';
+    if (!g.rows.length) {
+      h += '<div class="empty" style="margin-top:18px"><svg><use href="#znak"/></svg><b>Добавьте сотрудников — график появится здесь</b><button class="btn" onclick="go(\'people\')">+ Добавить сотрудника</button></div>';
+      return ($('main').innerHTML = h);
+    }
+    h += '<div class="tctl"><button class="btn line sm" onclick="grafFill()">Заполнить по графику сотрудника</button><button class="btn line sm" onclick="grafCopy()">Скопировать прошлый месяц</button></div>';
+    h += '<div class="tgw"><table class="tg gr"><thead><tr><th class="nm">Сотрудник</th>' +
+      g.days.map(function (d) { return '<th class="d' + (d.we ? ' we' : '') + (d.hol ? ' hol' : '') + (d.d === g.today ? ' td' : '') + '"><b>' + d.n + '</b><small>' + WD_[d.wd] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+      g.rows.map(function (r, ri) {
+        return '<tr><td class="nm"><div class="rw">' + avHtml(r) + '<div><b>' + esc(r.name) + '</b><small>' + esc(r.dolzh || '') + '</small></div></div></td>' + r.c.map(function (c, di) {
+          var d = g.days[di];
+          if (c.na) return '<td class="c na"></td>';
+          var t = c.off ? 'В' : (c.s ? c.s.replace(/:00$/, '') : '?') + '<br>' + (c.e ? c.e.replace(/:00$/, '') : '?');
+          return '<td class="c' + (c.off ? ' off' : '') + (d.we ? ' we' : '') + (c.m ? ' man' : '') + (d.d === g.today ? ' tdc' : '') + '" onclick="grafCell(' + ri + ',' + di + ')">' + t + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    $('main').innerHTML = h; avLoad();
+  });
+}
+function grafCell(ri, di) {
+  var r = GRG.rows[ri], c = r.c[di], d = GRG.days[di], mode = c.off ? 'off' : 'work';
+  sheet('<h3>' + esc(r.name) + ' · ' + dayName(d.d) + '</h3><div id="fm"></div>' +
+    '<div class="help" style="margin-bottom:10px">Сейчас: ' + (c.off ? 'выходной' : esc((c.s || '—') + ' — ' + (c.e || '—'))) + (c.m ? ' (вручную)' : ' (по кругу)') + '</div>' +
+    '<div class="chips" id="gM">' + [['work', 'Работает'], ['off', 'Выходной']].map(function (x) { return '<button class="chip' + (mode === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div id="gT"' + (mode === 'off' ? ' style="display:none"' : '') + '><div class="f2">' + fld('gS', 'Приход', c.s || '', { mode: 'numeric', cls: 'tm', ph: '09:00' }) + fld('gE', 'Уход', c.e || '', { mode: 'numeric', cls: 'tm', ph: '18:00' }) + '</div>' +
+    '<div class="help" style="margin:-4px 0 12px">Другое время — впишите своё. Пусто — время по кругу сотрудника.</div></div>' +
+    '<div class="row"><button class="btn" id="fSave" onclick="grafGo(\'' + r.id + '\',\'' + d.d + '\')">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button>' +
+    (c.m ? '<button class="btn line" style="margin-left:auto" onclick="save(\'grafSet\',[\'' + r.id + '\',\'' + d.d + '\',\'auto\'])">По кругу</button>' : '') + '</div>');
+  $('gM').addEventListener('click', function (ev) { var b = ev.target.closest('.chip'); if (!b) return; Array.prototype.forEach.call($('gM').children, function (x) { x.classList.toggle('on', x === b); }); $('gT').style.display = b.dataset.v === 'off' ? 'none' : ''; });
+}
+function grafGo(id, d) {
+  var m = $('gM').querySelector('.on').dataset.v;
+  if (m === 'work' && ((val('gS') && !tmOk(val('gS'))) || (val('gE') && !tmOk(val('gE'))))) return ($('fm').innerHTML = '<div class="msg bad">Время — ЧЧ:ММ, например 09:00.</div>');
+  save('grafSet', [id, d, m, m === 'work' ? tmNorm(val('gS')) : '', m === 'work' ? tmNorm(val('gE')) : '']);
+}
+function grafFill() { if (confirm('Заполнить ' + (GRG ? GRG.name : '') + ' по кругу каждого сотрудника? Дни, поставленные вручную в этом месяце, заменятся.')) save('grafFill', [GRM, []], { keepSheet: true }); }
+function grafCopy() { if (confirm('Скопировать график прошлого месяца по числам в ' + (GRG ? GRG.name : '') + '? Дни этого месяца, поставленные вручную, заменятся.')) save('grafCopy', [GRM], { keepSheet: true }); }
+
+/* ── 06.12: «Заявки» — отгулы (Бизнес/Про) ── */
+function lvPer(l) { return ru(l.from) + (l.to !== l.from ? ' – ' + ru(l.to) : '') + (l.days > 1 ? ' (' + l.days + ' ' + dWord(l.days) + ')' : ''); }
+function lvKind(k) { return k === 'unpaid' ? 'за свой счёт' : 'в счёт свободного выходного'; }
+function drawReq() {
+  if (!D) return loadInit(drawReq);
+  if (!feat('otgul')) return lockScreen('Заявки на отгул', 'otgul');
+  SEQ++;
+  get('lvList', function (r) {
+    if (!r.ok) return fail(r);
+    var wait = r.list.filter(function (l) { return l.st === 'ждёт'; }), done = r.list.filter(function (l) { return l.st !== 'ждёт'; }).slice(0, 30);
+    var h = '<div class="eyebrow">' + esc(D.store) + '</div><h1>Заявки</h1><div class="sub">Отгулы, которые просят сотрудники в Vaqtida. Ответ сотруднику придёт в бот. Одобренный день в табеле — «Отг»: не пропуск, без штрафа.</div>';
+    h += '<h2>Ждут решения</h2>' + (wait.length ? '<div class="list">' + wait.map(function (l) {
+      return '<div class="li" style="cursor:default;flex-wrap:wrap"><div class="av">' + esc(initials(l.name)) + '</div><div class="t"><b>' + esc(l.name) + ' · ' + lvPer(l) + '</b><small>' + esc(lvKind(l.kind)) + ' · «' + esc(l.why) + '» · ' + esc(l.at) + '</small>' +
+        (l.kind === 'free' && l.freeLeft != null ? '<small style="color:' + (l.days > l.freeLeft ? '#E09186' : 'var(--g1)') + '">свободных выходных осталось: ' + l.freeLeft + '</small>' : '') + '</div>' +
+        '<div class="row" style="width:100%;justify-content:flex-end"><button class="btn sm" onclick="lvYes(\'' + l.key + '\')">Одобрить</button><button class="btn red sm" onclick="lvNo(\'' + l.key + '\')">Отклонить</button></div></div>';
+    }).join('') + '</div>' : '<div class="msg">Новых заявок нет.</div>');
+    if (done.length) h += '<h2>Решено</h2><div class="list">' + done.map(function (l) {
+      return '<div class="li" style="cursor:default"><div class="t"><b>' + esc(l.name) + ' · ' + lvPer(l) + '</b><small>' + esc(lvKind(l.kind)) + ' · «' + esc(l.why) + '»' + (l.who ? ' · ' + esc(l.who) : '') + (l.ans && l.st !== 'одобрено' ? ' → ' + esc(l.ans) : '') + '</small></div>' +
+        '<div class="r"><span class="pill ' + (l.st === 'одобрено' ? 'ok' : l.st === 'отклонено' ? 'abs' : '') + '">' + esc(l.st) + '</span></div></div>';
+    }).join('') + '</div>';
+    $('main').innerHTML = h;
+  });
+}
+function lvFind(key) { var c = CACHE['lvList|[]']; return c && c.list ? c.list.filter(function (l) { return l.key === key; })[0] : null; }
+function lvYes(key) {
+  var l = lvFind(key);
+  if (l && l.kind === 'free' && l.freeLeft != null && l.days > l.freeLeft && !confirm('Свободных выходных осталось ' + l.freeLeft + ' — ' + (l.days - l.freeLeft) + ' ' + dWord(l.days - l.freeLeft) + ' будут за свой счёт (вычет как за пропуск, без штрафа). Одобрить?')) return;
+  save('lvDecide', [key, true], { keepSheet: true });
+}
+function lvNo(key) {
+  var l = lvFind(key) || {};
+  sheet('<h3>Отклонить отгул</h3><div class="help" style="margin-bottom:10px">' + esc(l.name || '') + (l.from ? ' · ' + lvPer(l) : '') + '</div><div id="fm"></div>' + fld('lvWhy', 'Причина отказа', '', { ph: 'например: в эти дни ревизия' }) +
+    '<div class="row"><button class="btn red" id="fSave" onclick="lvNoGo(\'' + key + '\')">Отклонить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function lvNoGo(key) { if (!val('lvWhy')) return ($('fm').innerHTML = '<div class="msg bad">Напишите причину отказа.</div>'); save('lvDecide', [key, false, val('lvWhy')]); }
+
+/* ── 06.12: переработка дня — исправить / убрать («Исправить отметку») ── */
+function pereForm(id, cur, fix) {
+  var e = D.emps.filter(function (x) { return x.id === id; })[0];
+  sheet('<h3>Переработка: ' + esc(e.name) + ' · ' + ru(DAY) + '</h3><div id="fm"></div>' +
+    '<div class="help" style="margin-bottom:10px">Сейчас: ' + (cur ? hm(cur) : 'нет') + (fix ? ' (исправлено вручную)' : ' (по отметкам)') + '. Впишите, сколько считать: «1:30», «45 мин», «2 ч».</div>' +
+    fld('pV', 'Переработка', cur ? hm(cur) : '', { ph: '1:30' }) +
+    '<div class="row"><button class="btn" id="fSave" onclick="pereGo(\'' + id + '\')">Сохранить</button>' +
+    '<button class="btn red" onclick="save(\'pereSet\',[\'' + id + '\',DAY,\'0\'])">Убрать</button>' +
+    (fix ? '<button class="btn line" onclick="save(\'pereSet\',[\'' + id + '\',DAY,\'\'])">Как по отметкам</button>' : '') + '<button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function pereGo(id) { if (!val('pV')) return ($('fm').innerHTML = '<div class="msg bad">Впишите время или нажмите «Убрать».</div>'); save('pereSet', [id, DAY, val('pV')]); }
+
+/* ── 06.12: экран сотрудника — отгул, премия ── */
+function eLeave() {
+  var t = ME.today;
+  sheet('<h3>Попросить отгул</h3><div id="lM"></div>' +
+    '<div class="f2">' + fld('lF', 'С', t, { type: 'date' }) + fld('lT', 'По (если несколько дней)', '', { type: 'date' }) + '</div>' +
+    fld('lW', 'Причина', '', { ph: 'например: семейные дела' }) +
+    '<label class="chk" style="margin:8px 0"><input type="radio" name="lK" value="free" checked> в счёт свободного выходного</label>' +
+    '<label class="chk" style="margin:8px 0 14px"><input type="radio" name="lK" value="unpaid"> за свой счёт (вычет как за пропуск, без штрафа)</label>' +
+    '<div class="help" style="margin-bottom:12px">Свободных выходных осталось в этом месяце: ' + (ME.free ? ME.free.left : 0) + '.</div>' +
+    '<div class="row"><button class="btn" id="lGo" onclick="eLeaveGo()">Отправить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
+}
+function eLeaveGo() {
+  var k = (document.querySelector('input[name=lK]:checked') || {}).value || 'free';
+  if (!val('lF')) return ($('lM').innerHTML = '<div class="msg bad">Выберите дату.</div>');
+  if (!val('lW')) return ($('lM').innerHTML = '<div class="msg bad">Напишите причину.</div>');
+  $('lGo').disabled = true;
+  eRun('empLeave', [val('lF'), val('lT'), k, val('lW')], function (r) {
+    if (!r.ok) { $('lGo').disabled = false; return ($('lM').innerHTML = '<div class="msg bad">' + esc(r.error) + '</div>'); }
+    closeSheet(); toast(r.msg || 'Заявка отправлена'); ME = null; eGo('more');
+  });
+}
+function eLeaveCancel(key) { if (!confirm('Отменить заявку?')) return; eRun('empLeaveCancel', [key], function (r) { toast(r.ok ? (r.msg || 'Отменено') : r.error); ME = null; eGo('more'); }); }
+function eBonus() {
+  var b = ME && ME.bonus; if (!b || !b.sum) return '';
+  if (b.got) return '<div class="streak"><span>🎁</span><div><b>Премия за месяц без опозданий — ' + money(b.got) + ' сум</b><small>начислена</small></div></div>';
+  if (b.lost) return '<div class="streak" style="opacity:.8"><span>💸</span><div><b>Премия в этом месяце сгорела</b><small>' + (b.abs ? 'было опоздание или пропуск' : 'было опоздание') + ' · в следующем месяце — снова ' + money(b.sum) + ' сум</small></div></div>';
+  return '<div class="streak"><span>🎁</span><div><b>' + b.clean + ' ' + dWord(b.clean) + ' без опозданий — премия ' + money(b.sum) + ' сум</b><small>' + (b.abs ? 'если до конца месяца не опоздать и не пропустить' : 'если до конца месяца не опоздать') + '</small></div></div>';
+}
+function eLeaveList() {
+  if (!ME || !ME.lvOn) return '';
+  var L = ME.leave || [];
+  return '<h2>Отгулы</h2>' + (L.length ? '<div class="list">' + L.map(function (l) {
+    return '<div class="li" style="cursor:default"><div class="t"><b>' + lvPer(l) + '</b><small>' + esc(lvKind(l.kind)) + ' · «' + esc(l.why) + '»' + (l.ans && l.st === 'отклонено' ? ' → ' + esc(l.ans) : '') + '</small></div>' +
+      '<div class="r"><span class="pill ' + (l.st === 'одобрено' ? 'ok' : l.st === 'отклонено' ? 'abs' : '') + '">' + esc(l.st) + '</span>' + (l.st === 'ждёт' ? '<br><a href="#" style="color:var(--mut);font-size:12px" onclick="eLeaveCancel(\'' + l.key + '\');return false">отменить</a>' : '') + '</div></div>';
+  }).join('') + '</div>' : '') + '<button class="btn line wide" style="margin-top:10px" onclick="eLeave()">Попросить отгул</button>';
+}
+
 /* ── Ещё (телефон) ── */
 /* ── подписка: «Оплачено до» в «Настройках» (меняет только владелец). Пусто — без ограничений. Вход по окончании пока не закрывается. ── */
 function vqPh() { return D && D.vq ? D.vq : null; }
 function feat(f) { var v = (D && D.vq) || (ME && ME.vq); return !v || !v.feat || v.feat.indexOf(f) >= 0; }
-var FEAT_TAR = { emp: 'Бизнес/Про', adv: 'Бизнес/Про', disp: 'Бизнес/Про', kassa: 'Про', bot: 'Про' };   // ebot, brief — во всех тарифах (06.12)
+var FEAT_TAR = { emp: 'Бизнес/Про', adv: 'Бизнес/Про', disp: 'Бизнес/Про', tgrid: 'Бизнес/Про', pere: 'Бизнес/Про', grafik: 'Бизнес/Про', otgul: 'Бизнес/Про', bonus: 'Бизнес/Про', kassa: 'Про', bot: 'Про' };   // ebot, brief — во всех тарифах (06.12)
 function lockTxt(f) { return 'в тарифе ' + (FEAT_TAR[f] || 'Про'); }
 // предупреждение о подписке: ≤5 дней до конца или 3 дня после
 function subWarn() {
@@ -2113,6 +2509,9 @@ function drawMore() {
   $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1>' + (D ? '<div class="sub-m sub-dup">' + subHtml() + '</div>' : '') + '<div class="list" style="margin-top:18px">' +
     (feat('adv') ? '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>'
       : '<div class="li lock" onclick="go(\'sub\')">' + ic('i-adv') + '<div class="t"><b>Авансы и споры</b><small>🔒 ' + lockTxt('adv') + '</small></div></div>') +
+    (feat('tgrid') ? '<div class="li" onclick="go(\'tab\')">' + ic('i-grid') + '<div class="t"><b>Табель</b><small>месяц одной таблицей, Excel, печать</small></div></div>' : '') +
+    (feat('grafik') ? '<div class="li" onclick="go(\'graf\')">' + ic('i-cal') + '<div class="t"><b>График смен</b><small>кто когда работает</small></div></div>' : '') +
+    (feat('otgul') ? '<div class="li" onclick="go(\'req\')">' + ic('i-req') + '<div class="t"><b>Заявки</b><small>отгулы сотрудников</small></div><div class="r">' + (D && D.lv ? D.lv : '') + '</div></div>' : '') +
     '<div class="li" onclick="go(\'sub\')"><div class="av">💳</div><div class="t"><b>Подписка</b><small>' + esc(subInfo().t) + (D && D.vq ? ' · тариф «' + esc(D.vq.tarif) + '»' : '') + '</small></div></div>' +
     (OWN() ? '<div class="li" onclick="go(\'dev\')"><div class="av">⚙</div><div class="t"><b>Панель разработчика</b><small>фирмы-клиенты, тарифы, продление</small></div></div>' : '') +
     '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
@@ -2156,7 +2555,7 @@ var DEVL = null;
 var PH_TXT = { none: 'без срока', ok: 'активна', soon: 'скоро конец', grace: 'льготные дни', end: 'закрыта (подписка)', blok: 'заблокирована' };
 function drawDev() {
   if (!OWN()) return go('more');
-  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Старт|Бизнес|Про [название]».</div>' +
+  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Бизнес|Про [название]».</div>' +
     devTabs('f') + '<div id="devB"><div class="load">Загружаю фирмы…</div></div>';
   hostRun('devList', [], function (r) {
     if (VIEW !== 'dev') return;
@@ -2180,7 +2579,7 @@ function drawDevB() {
       '<button class="btn ' + (x.blok ? 'line' : 'red') + ' sm" onclick="if(confirm(\'' + (x.blok ? 'Разблокировать' : 'Заблокировать') + ' ' + esc(x.code) + '?\'))devSet(\'' + x.code + '\',\'blok\',' + (!x.blok) + ')">' + (x.blok ? 'Разблокировать' : 'Заблокировать') + '</button>' +
       '<button class="btn ghost sm" onclick="devInv(\'' + x.code + '\')">Новый разовый код</button></div></div>';
   }).join('') + '</div>';
-  h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы, бот сотрудников, короткие отчёты; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и полные отчёты по зарплате и штрафам.</div>' +
+  h += '<div class="set"><div class="h">Тарифы — цены и лимиты</div><div class="help">0 — без ограничений. Тарифов два. Бизнес (до 3 магазинов, до 30 сотрудников) — табель, QR и терминал, опоздания и штрафы, бот сотрудников и короткие отчёты, экран сотрудника, авансы, споры, переработки, график смен, отгулы, премия без опозданий; Про (без ограничений) — всё это + связь с кассой и полные отчёты по зарплате и штрафам.</div>' +
     r.tarifs.map(function (t, i) {
       return '<div class="f2" style="grid-template-columns:90px 1fr 1fr 1fr;align-items:end"><b style="padding-bottom:12px">' + esc(t.name) + '</b>' + fld('tp' + i, 'Цена', t.price, { cls: 'mnl' }) +
         fld('ts' + i, 'Магазинов', t.stores, { mode: 'numeric' }) + fld('te' + i, 'Сотрудников', t.emps, { mode: 'numeric' }) + '</div>';
@@ -2365,6 +2764,7 @@ function eToday() {
   h += ME.qr ? '<button class="btn wide ebig" onclick="qrScan()">Отметиться</button><div class="help" style="text-align:center;margin-top:8px">Отсканируйте QR, который висит в магазине. Обычная камера телефона не отмечает — только эта кнопка.</div>'
     : '<div class="msg">Отметка — на терминале магазина.</div>';
   if (ME.streak) h += '<div class="streak"><span>🔥</span><div><b>' + ME.streak + ' ' + dWord(ME.streak) + ' подряд вовремя</b><small>' + (ME.streak >= 5 ? 'Так держать!' : 'Не опаздывайте — серия растёт') + '</small></div></div>';
+  h += eBonus();
   h += '<div class="kp3"><div><b>' + ME.free.left + '</b><span>свободных выходных осталось</span></div><div><b>' + ME.fines.length + '</b><span>штрафов в месяце</span></div></div>';
   $('main').innerHTML = h;
 }
@@ -2374,17 +2774,18 @@ function eMonth() {
   var last = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate(), first = (new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).getDay() + 6) % 7;
   var DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   var h = eHead('Мой месяц') + '<div class="row" style="margin:6px 0 14px"><button class="btn ghost sm" onclick="eGo(\'month\',\'' + ymAdd(ym, -1) + '\')"' + (ME.hire && ymAdd(ym, -1) < ME.hire.slice(0, 7) ? ' disabled' : '') + '>‹</button><b style="min-width:130px;text-align:center;text-transform:capitalize">' + MONI[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4) + '</b>' +
-    '<button class="btn ghost sm" onclick="eGo(\'month\',\'' + ymAdd(ym, 1) + '\')"' + (cur ? ' disabled' : '') + '>›</button></div>';
+    '<button class="btn ghost sm" onclick="eGo(\'month\',\'' + ymAdd(ym, 1) + '\')"' + (ym > ME.today.slice(0, 7) || (cur && !ME.grafOn) ? ' disabled' : '') + '>›</button></div>';
   h += '<div class="cg">' + ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(function (x) { return '<div class="wd">' + x + '</div>'; }).join('');
   for (var i = 0; i < first; i++) h += '<div class="cd pad"></div>';
   for (var n = 1; n <= last; n++) {
     var key = ym + '-' + ('0' + n).slice(-2), d = by[key], x = key > ME.today ? { c: 'fut', t: '' } : calDay(d);
     var tt = d && d.in ? esc(d.in) + '–' + esc(d.out || '…') : '';
+    if (key > ME.today && ME.grafOn && d) { x = { c: d.start === 'вых' ? 'off' : '', t: d.start === 'вых' ? 'выходной' : d.lv ? 'отгул' : '' }; tt = d.start && d.start !== 'вых' ? esc(d.start) + '–' + esc(d.end || '…') : ''; }   // 06.12: график смен вперёд
     h += '<div class="cd ' + x.c + (key <= ME.today && d && d.st ? ' tap' : '') + '"' + (key <= ME.today && d && d.st ? ' onclick="eDay(\'' + key + '\')"' : '') + '><div class="dn">' + n + '<small>' + DN[new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, n).getDay()] + '</small></div>' +
       (tt ? '<div class="tt">' + tt + '</div>' : '') + '<div class="lb">' + esc(x.t) + '</div></div>';
   }
   h += '</div><div class="cleg"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:#ECC94B"></i>опоздал / ушёл раньше</span><span><i style="background:var(--red)"></i>не был</span><span><i style="background:#4A4640"></i>выходной, праздник, отпуск</span></div>' +
-    '<div class="help" style="margin-top:10px">Нажмите на день, чтобы оспорить.</div>';
+    '<div class="help" style="margin-top:10px">Нажмите на день, чтобы оспорить.' + (ME.grafOn ? ' Будущие дни — ваш график смен; изменится — придёт сообщение в боте.' : '') + '</div>';
   $('main').innerHTML = h;
 }
 function eDay(k) {
@@ -2425,6 +2826,7 @@ function eMore() {
     '<div class="li" onclick="eAdv()"><div class="av">₊</div><div class="t"><b>Попросить аванс</b><small>решение придёт в Telegram</small></div></div></div>';
   if (ME.adv.length) h += '<h2>Мои авансы</h2><div class="list">' + ME.adv.map(function (a) { return '<div class="li" style="cursor:default"><div class="t"><b>' + money(a.sum) + '</b><small>' + esc(a.at) + (a.note ? ' · ' + esc(a.note) : '') + '</small></div><div class="r"><small>' + esc(a.st) + '</small></div></div>'; }).join('') + '</div>';
   if (ME.disp.length) h += '<h2>Мои споры</h2><div class="list">' + ME.disp.map(function (x) { return '<div class="li" style="cursor:default"><div class="t"><b>' + ru(x.d) + ' · ' + esc(x.what) + '</b><small>' + esc(x.why) + (x.ans ? ' → ' + esc(x.ans) : '') + '</small></div><div class="r"><small class="' + (x.st === 'подтверждено' ? 'okc' : x.st === 'отклонено' ? 'red' : '') + '">' + esc(x.st) + '</small></div></div>'; }).join('') + '</div>';
+  h += eLeaveList();
   h += '<div class="set" style="margin-top:18px"><div class="h">Язык</div><label class="f">' + langSel('eLang') + '</label></div>' +
     '<div class="list"><div class="li" onclick="empLogout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>войти снова — по коду из Telegram</small></div></div></div>';
   $('main').innerHTML = h;
