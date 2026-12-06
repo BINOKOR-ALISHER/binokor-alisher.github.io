@@ -253,7 +253,7 @@ var I18N = { uz: {
 } };
 // Vaqtida: экран сотрудника, отметка по QR, споры (05.12.2026)
 Object.assign(I18N.uz.exact, {
-  'Я сотрудник — войти по номеру телефона': 'Men xodimman — telefon raqami bilan kirish', 'Вход сотрудника': 'Xodim kirishi',
+  'Я сотрудник — войти по номеру телефона': 'Men xodimman — telefon raqami bilan kirish', 'Я сотрудник — вход по телефону': 'Men xodimman — telefon orqali', 'Вход сотрудника': 'Xodim kirishi',
   'Ваш номер телефона — как его записал администратор. Код придёт в Telegram.': "Telefon raqamingiz — administrator yozganidek. Kod Telegramga keladi.",
   'Номер телефона': 'Telefon raqami', 'Получить код': 'Kodni olish', '← Вход администратора (пароль магазина)': "← Administrator kirishi (do'kon paroli)",
   'Введите код': 'Kodni kiriting', 'Код пришёл в Telegram от бота Vaqtida. Он действует 10 минут.': 'Kod Telegramga Vaqtida botidan keldi. U 10 daqiqa amal qiladi.',
@@ -386,7 +386,7 @@ Object.assign(I18N.uz.exact, {
   'Продлить +1 мес': '+1 oy uzaytirish', 'До даты…': 'Sanagacha…', 'Заблокировать': 'Bloklash', 'Разблокировать': 'Blokdan chiqarish', 'Новый разовый код': 'Yangi bir martalik kod',
   'Тарифы — цены и лимиты': 'Tariflar — narxlar va cheklovlar', 'Цена': 'Narx', 'Магазинов': "Do'konlar", 'Сотрудников': 'Xodimlar', 'Сохранить тарифы': 'Tariflarni saqlash',
   'Оплачено до': "To'langan sana", 'льготные дни': 'imtiyozli kunlar', 'активна': 'faol', 'скоро конец': 'tez orada tugaydi', 'закрыта (подписка)': 'yopilgan (obuna)', 'заблокирована': 'bloklangan', 'без срока': 'muddatsiz', 'Открыть': 'Ochish',
-  'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента КОД Старт|Бизнес|Про [nomi]».",
+  'Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Старт|Бизнес|Про [название]».': "Mijoz firmalar, tariflar, uzaytirish. Yangi firma — Guldanda: «заведи клиента ЛОГИН Старт|Бизнес|Про [nomi]».",
   '0 — без ограничений. Возможности: Старт — табель, QR и терминал, опоздания, штрафы, бот сотрудников, короткие отчёты; Бизнес — + экран сотрудника, авансы, споры; Про — + связь с кассой и полные отчёты по зарплате и штрафам.':
     "0 — cheklovsiz. Imkoniyatlar: Start — tabel, QR va terminal, kechikishlar, jarimalar, xodimlar boti, qisqa hisobotlar; Biznes — + xodim ekrani, avanslar, nizolar; Pro — + kassa bilan bog'lanish va maosh hamda jarimalar bo'yicha to'liq hisobotlar.",
   'Необязательно. Без фото — кружок с первыми буквами имени. Лицо прямо, без очков и шапки, светлый фон. Хранится на Диске владельца («Табель — фото»).': "Ixtiyoriy. Rasmsiz — ismning bosh harflari bilan doira. Yuz to'g'ri, ko'zoynak va bosh kiyimsiz, yorug' fon. Egasining Diskida saqlanadi («Табель — фото»)."
@@ -432,6 +432,21 @@ I18N.uz.re.unshift(
   [/^(.+) · нажмите — «Взять»$/, "$1 · bosing — «Olish»"],
   [/^В «Кассе» записан как «(.+)»\.$/, "«Kassa»da «$1» deb yozilgan."]
 );
+// 06.12.2026: экран входа — логин и пароль на одном экране, глазок, «Забыть эту фирму»
+Object.assign(I18N.uz.exact, {
+  'Логин': 'Login', 'Логин и пароль даёт владелец программы.': 'Login va parolni dastur egasi beradi.', 'Другой логин…': 'Boshqa login…', 'Выбрать из списка': "Ro'yxatdan tanlash",
+  'Логин — латинские буквы и цифры, его даёт владелец программы.': 'Login — lotin harflari va raqamlar, uni dastur egasi beradi.',
+  'Сначала логин фирмы — его даёт администратор.': 'Avval firma logini — uni administrator beradi.',
+  'Нет фирмы с таким логином. Проверьте логин (его даёт владелец программы).': "Bunday login yo'q. Loginni tekshiring (uni dastur egasi beradi).",
+  'Слишком много неверных логинов — попробуйте через час.': "Noto'g'ri loginlar juda ko'p — bir soatdan keyin urinib ko'ring.",
+  'Учёт рабочего времени': 'Ish vaqti hisobi', 'Показать': "Ko'rsatish", 'Скрыть': 'Yashirish', '← Назад': '← Orqaga',
+  'Выйти и забыть эту фирму': 'Chiqish va bu firmani unutish', 'на компьютере — вход владельца на экране входа': 'kompyuterda — kirish ekranidagi egasi kirishi',
+  'Новый разовый код для первого пароля — придёт вам в Гулдан вместе с готовым сообщением клиенту (ссылка с логином). Дальше?': "Birinchi parol uchun yangi bir martalik kod — Guldanga mijozga tayyor xabar (login bilan havola) bilan keladi. Davom etilsinmi?"
+});
+I18N.uz.re = [
+  [/^На этом устройстве понадобится пароль\. «Забыть» — ещё и убрать фирму «(.+)» из списка логинов\.$/, "Bu qurilmada parol kerak bo'ladi. «Unutish» — «$1» firmasini loginlar ro'yxatidan ham olib tashlaydi."],
+  [/^(.+) · логин (.+)$/, '$1 · login $2']
+].concat(I18N.uz.re);
 var TR_MON_RU_ = ['январ', 'феврал', 'март', 'апрел', 'ма', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр'];
 function TR_MON(m) { var L = I18N[LANG] || I18N.uz; for (var i = 11; i >= 0; i--) if (m.indexOf(TR_MON_RU_[i]) === 0 && !(i === 4 && /^мар/.test(m))) return L.months[i]; return m; }
 // язык: ?lang= в адресе → выбор на этом устройстве → язык телефона/браузера (uz → O'zbekcha, иначе Русский)
@@ -501,7 +516,8 @@ var TB_STORES = [
 ];
 // сервер Vaqtida (B KAFEL): реестр фирм, тарифы, панель разработчика; фирма-клиент на нём — SID «адрес~КОД»
 var TB_HOST = 'AKfycbyETLbrobL3JZoidKA7jxBP8af_P3WnzxXT9UYpw0SAGsHK1ce3TIVoqfy6XKZ0F1c1';
-var FIRMQ = (function () { var m = /[?&]f=([A-Za-z0-9]{3,12})(?:&|$)/.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
+// логин фирмы из ссылки: ?l=ЛОГИН (ссылка клиенту от владельца программы) или ?f=ЛОГИН (ссылка для компьютера) — подставляется и запоминается
+var FIRMQ = (function () { var m = /[?&][lf]=([A-Za-z0-9]{3,12})(?:&|$)/.exec(location.search); return m ? m[1].toUpperCase() : ''; })();
 var SID = (function () {
   var m = /[?&]s=(AKfy[\w-]{20,120}(?:~[A-Z0-9]{3,12}(?:\.\d{1,2})?)?)/.exec(location.search);
   if (m && FIRMQ && m[1].indexOf('~') < 0 && m[1] === TB_HOST) m[1] += '~' + FIRMQ;
@@ -527,6 +543,49 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pairs { counter-reset: dn; } .pairs .pn::before { counter-increment: dn; content: 'день ' counter(dn); } html[lang=uz] .pairs .pn::before { content: counter(dn) '-kun'; } .pairs .inp { flex: 1; }
 body.out .tabs, body.out .side, body.out .top .store { display: none !important; } body.out .main { margin-left: 0; }
 .gold { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* экран входа (06.12): компьютер — две половины (знак и VAQTIDA | карточка по центру), телефон — одна колонка */
+.main:has(> .auth) { margin: 0; padding: 0; max-width: none; }
+body:has(.auth) .top { display: none; }
+.auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-brand { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; overflow: hidden;
+  background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(212, 169, 84, .17), rgba(212, 169, 84, .05) 45%, transparent 72%), #0C0C0E; }
+.auth-brand::after { content: ''; position: absolute; right: 0; top: 12%; bottom: 12%; width: 1px; background: linear-gradient(transparent, rgba(212, 169, 84, .35), transparent); }
+.auth-brand .az { width: 168px; height: 168px; filter: drop-shadow(0 0 34px rgba(212, 169, 84, .38)); }
+.wm { margin-top: 30px; padding-left: .36em; font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: .36em; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: default; }
+.tagl { margin-top: 16px; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: var(--mut); font-weight: 600; text-align: center; }
+.auth-side { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 28px; gap: 18px; }
+.auth-card { width: 100%; max-width: 420px; background: rgba(28, 27, 26, .78); border: 1px solid rgba(212, 169, 84, .22); border-radius: 24px; padding: 36px 32px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.auth-card h1 { font-size: 30px; }
+.auth-card .sub { margin-bottom: 20px; }
+.auth-card .btn.wide { margin-top: 4px; }
+.auth-card #lEmp { font-size: 13.5px; font-weight: 600; padding: 12px 14px; color: var(--mut); }
+.auth-back { margin-top: 14px; text-align: center; }
+.auth-hint { width: 100%; max-width: 420px; font-size: 12px; line-height: 1.5; color: var(--mut2); padding: 0 8px; }
+.auth-hint b { color: var(--mut); font-weight: 700; }
+.lsw { position: fixed; top: 16px; right: 18px; z-index: 30; display: flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--mut2); }
+.lsw button { border: 0; background: none; color: var(--mut2); font: inherit; letter-spacing: inherit; padding: 10px 8px; min-width: 40px; min-height: 40px; cursor: pointer; border-radius: 10px; }
+.lsw button:hover { color: var(--g1); } .lsw button.on { color: var(--g2); cursor: default; } .lsw i { font-style: normal; opacity: .5; }
+@media (max-width: 899px) {
+  .auth { grid-template-columns: 1fr; align-content: start; padding: 64px 18px 32px; }
+  .auth-brand { padding: 4px 0 26px; background: radial-gradient(ellipse 70% 60% at 50% 38%, rgba(212, 169, 84, .15), transparent 70%); overflow: visible; }
+  .auth-brand::after { display: none; }
+  .auth-brand .az { width: 78px; height: 78px; filter: drop-shadow(0 0 20px rgba(212, 169, 84, .35)); }
+  .wm { margin-top: 14px; font-size: 24px; }
+  .tagl { margin-top: 9px; font-size: 10.5px; letter-spacing: .22em; }
+  .auth-side { padding: 0; }
+  .auth-card { padding: 26px 20px 22px; border-radius: 22px; }
+  .auth-card h1 { font-size: 25px; }
+  .lsw { top: 10px; right: 8px; }
+}
+/* глазок в поле пароля / кода */
+.pw { position: relative; }
+.pw .inp { padding-right: 50px; }
+.eye { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--mut2); cursor: pointer; }
+.eye:hover, .eye:focus-visible { color: var(--g2); outline: none; } .eye.on { color: var(--mut); }
+.eye svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (pointer: coarse) { .eye { width: 44px; height: 44px; right: 1px; } }
 
 /* каркас: компьютер — меню слева; телефон — вкладки снизу */
 .side { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; padding: 28px 18px; background: #0C0C0E; display: flex; flex-direction: column; gap: 4px; }
@@ -905,95 +964,183 @@ function firmPost(code, cb) {
     .then(function (r) { return r.json(); }).then(cb).catch(function (e) { cb({ ok: false, error: 'Нет связи: ' + (e && e.message || e) }); });
 }
 function firmMem(v) { try { if (v === undefined) return localStorage.getItem('tbfirm') || ''; if (v) localStorage.setItem('tbfirm', v); else localStorage.removeItem('tbfirm'); } catch (e) {} return ''; }
+/* ── логины, в которые входили на ЭТОМ устройстве (06.12): [{ l: логин, n: название фирмы, s: адрес магазина, one: у фирмы один магазин }].
+   Общего списка фирм нет и не будет — только своё. Старая память (tbfirm) переносится, если на устройстве уже входили по паролю. */
+function logins(v) {
+  try {
+    if (v !== undefined) { localStorage.setItem('tblogins', JSON.stringify(v)); return v; }
+    var a = JSON.parse(localStorage.getItem('tblogins') || 'null');
+    if (!Array.isArray(a)) {
+      a = []; var old = firmMem(), was = false;
+      for (var i = 0; i < localStorage.length; i++) if (/^tbp_/.test(localStorage.key(i) || '')) was = true;
+      if (old && was) a.push({ l: old, n: '', s: '' });
+      localStorage.setItem('tblogins', JSON.stringify(a));
+    }
+    return a.filter(function (x) { return x && /^[A-Z0-9]{3,12}$/.test(x.l); });
+  } catch (e) { return []; }
+}
+function loginOf(l) { return logins().filter(function (x) { return x.l === l; })[0] || null; }
+function loginRemember(l, n, s, one) {
+  if (!/^[A-Z0-9]{3,12}$/.test(l || '')) return;
+  var a = logins(), o = loginOf(l) || {};
+  a = a.filter(function (x) { return x.l !== l; });
+  a.unshift({ l: l, n: n || o.n || '', s: s || o.s || '', one: one === undefined ? !!o.one : !!one });
+  logins(a.slice(0, 20)); firmMem(l);
+}
+function loginForget(l) { logins(logins().filter(function (x) { return x.l !== l; })); if (firmMem() === l) firmMem(''); }
+if (FIRMQ) loginRemember(FIRMQ);                                    // открыли ссылку с логином — запомнить на этом устройстве
+/* ── глазок в полях пароля и кодов: глаз перечёркнут — точки, открыт — видно ── */
+function eyeSvg(open) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>' + (open ? '' : '<path d="M4 4l16 16"/>') + '</svg>';
+}
+function pwInp(id, ac, attrs) {
+  return '<div class="pw"><input class="inp" id="' + id + '" type="password" autocomplete="' + ac + '"' + (attrs || '') + '>' +
+    '<button type="button" class="eye" aria-label="Показать" onpointerdown="event.preventDefault()" onclick="eyeT(this)">' + eyeSvg(false) + '</button></div>';
+}
+function eyeT(b) {
+  var i = b.parentNode.querySelector('input'); if (!i) return;
+  var show = i.type === 'password'; i.type = show ? 'text' : 'password';
+  b.innerHTML = eyeSvg(show); b.classList.toggle('on', show); b.setAttribute('aria-label', TR(show ? 'Скрыть' : 'Показать'));
+}
+/* ── язык — маленький переключатель «RU / UZ» в правом верхнем углу экрана входа ── */
+function langSw() {
+  return '<div class="lsw" role="group" aria-label="Язык">' + TB_LANGS.map(function (l) {
+    return '<button type="button" data-notr class="' + (l[0] === LANG ? 'on' : '') + '"' + (l[0] === LANG ? ' aria-current="true"' : ' onclick="setLang(\'' + l[0] + '\')"') + ' title="' + esc(l[1]) + '">' + l[0].toUpperCase() + '</button>';
+  }).join('<i>/</i>') + '</div>';
+}
+function inTg() { return !!(TG && TG.platform && TG.platform !== 'unknown'); }
+/* ── экран входа: слева (компьютер) / сверху (телефон) — знак и VAQTIDA, справа — карточка ──
+   Потайной вход владельца: три быстрых нажатия (за 1,5 с) на надпись VAQTIDA — окно «Вход владельца» (Google). Подсказок нет. */
+function authShell(card, foot) {
+  document.body.classList.add('out'); document.body.classList.remove('emp');
+  $('main').innerHTML = '<div class="auth"><div class="auth-brand"><svg class="az" viewBox="0 0 200 200"><use href="#znak"/></svg><div class="wm" id="wm">VAQTIDA</div><div class="tagl">Учёт рабочего времени</div></div>' +
+    '<div class="auth-side"><div class="auth-card">' + card + '</div>' + (foot || '') + '</div></div>' + langSw();
+  var taps = [];
+  $('wm').addEventListener('click', function () {
+    var n = Date.now(); taps = taps.filter(function (t) { return n - t < 1500; }); taps.push(n);
+    if (taps.length >= 3) { taps = []; if (!inTg()) ownerLogin(); }
+  });
+}
 function login(why) {
   if (KEY && !EXEC) return fail({ error: 'Нет адреса табеля. Откройте кнопкой «Табель» в Гулдане.' });
   if (why && /^VQ: /.test(why)) return vqBlock(why.slice(4));
-  document.body.classList.add('out'); document.body.classList.remove('emp'); qrClose();
+  qrClose();
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  var code0 = FIRMQ || firmMem();
-  $('main').innerHTML = '<div style="max-width:420px;margin:6vh auto 0"><svg style="width:64px;height:64px;margin-bottom:18px"><use href="#znak"/></svg>' +
-    '<div class="row sp" style="align-items:center"><div class="eyebrow" style="margin:0">Vaqtida</div>' + langSel('lLang') + '</div><h1 id="lH">Вход</h1><div class="sub" id="lSub">Введите код фирмы и пароль. Код даёт владелец программы.</div>' +
-    (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '<div id="lm"></div>' +
-    '<label class="f"><span>Код фирмы</span><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="lFirm" value="' + esc(code0) + '" autocapitalize="characters" autocomplete="organization" spellcheck="false" style="text-transform:uppercase;letter-spacing:2px;min-width:0">' +
-      '<button class="btn line" id="lFirmGo" type="button">Дальше</button></div><small class="help" id="lFirmN"></small></label>' +
-    '<div id="lStoreBox"></div><div id="lBody"></div><button class="btn ghost wide hid" id="lEmp" style="margin-top:12px">Я сотрудник — войти по номеру телефона</button>' +
-    (TG && TG.platform && TG.platform !== 'unknown' ? '' : '<div style="margin-top:16px;text-align:center"><button class="lnkb" id="lOwn" type="button" onclick="ownerLogin()">Я владелец</button></div>') +
-    (standalone ? '' : '<div class="set" style="margin-top:26px"><div class="h">Значок на телефон</div><div class="help">' +
+  var L = logins(), code0 = FIRMQ || (L[0] ? L[0].l : ''), other = !L.length || !loginOf(code0) && !!code0;
+  authShell('<h1 id="lH">Вход</h1><div class="sub" id="lSub">Логин и пароль даёт владелец программы.</div>' +
+    '<div id="lm">' + (why ? '<div class="msg bad">' + esc(why) + '</div>' : '') + '</div><div id="lBody"></div>',
+    standalone ? '' : '<div class="auth-hint"><b>Значок на телефон</b><br>' +
       (ios ? 'iPhone (Safari): кнопка «Поделиться» ⬆ внизу → «На экран „Домой“» → «Добавить».'
            : 'Android (Chrome): меню ⋮ вверху справа → «Добавить на главный экран» (или «Установить приложение»).<br>iPhone (Safari): «Поделиться» ⬆ → «На экран „Домой“».') +
-      '<br>Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.</div></div>') + '</div>';
-  var msg = function (t) { if (t && /^VQ: /.test(t)) return vqBlock(t.slice(4)); $('lm').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
-  var cur = '';
-  var hello = function (sid, r) {
+      '<br>Компьютер (Chrome): значок ⊕ «Установить» в адресной строке — ярлык появится на рабочем столе.</div>');
+  $('lBody').innerHTML = '<div class="f"><span>Логин</span><div id="lLog"></div><small class="help" id="lFirmN"></small></div><div id="lStoreBox"></div>' +
+    '<label class="f"><span>Пароль</span>' + pwInp('lPass', 'current-password') + '<small class="help" id="lHint"></small></label>' +
+    '<button class="btn wide" id="lGo">Войти</button>' +
+    '<button class="btn ghost wide" id="lEmp" type="button" style="margin-top:10px">Я сотрудник — вход по телефону</button>';
+  var msg = function (t) { if (t && /^VQ: /.test(t)) return vqBlock(t.slice(4)); if ($('lm')) $('lm').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
+  var FC = {};                                                      // ответы сервера о фирмах — на время этого экрана
+  var busy = function (b) { ['lGo', 'lEmp'].forEach(function (i) { if ($(i)) $(i).disabled = b; }); };
+  var code = function () { var e = $('lSel') || $('lFirm'); return e ? String(e.value || '').toUpperCase().replace(/[\s-]/g, '') : ''; };
+  var hint = function () {
+    var o = loginOf(code()); if (!$('lHint')) return;
+    $('lHint').textContent = o && o.s && sessOf(o.s) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : '';
+  };
+  var reset = function () { msg(''); $('lStoreBox').innerHTML = ''; $('lFirmN').textContent = ''; hint(); };
+  var drawLog = function (val) {
+    if (!other) {
+      $('lLog').innerHTML = '<select class="inp" id="lSel" aria-label="Логин">' + L.map(function (o) {
+        return '<option value="' + esc(o.l) + '"' + (o.l === val ? ' selected' : '') + '>' + esc(o.n ? o.n + ' · ' + o.l : o.l) + '</option>';
+      }).join('') + '<option value="">Другой логин…</option></select>';
+      $('lSel').onchange = function () { if (!this.value) { other = true; drawLog(''); $('lFirm').focus(); } reset(); };
+    } else {
+      $('lLog').innerHTML = '<input class="inp" id="lFirm" value="' + esc(val) + '" autocapitalize="characters" autocomplete="username" spellcheck="false" style="text-transform:uppercase;letter-spacing:2px">' +
+        (L.length ? '<a href="#" class="lnkb" id="lList" style="display:inline-block;margin-top:6px;padding-left:0">Выбрать из списка</a>' : '');
+      $('lFirm').oninput = reset;
+      $('lFirm').onkeydown = function (e) { if (e.key === 'Enter') { if ($('lPass').value) doLogin(); else $('lPass').focus(); } };
+      if ($('lList')) $('lList').onclick = function () { other = false; drawLog(L[0].l); reset(); return false; };
+    }
+  };
+  // логин → адрес магазина (у фирмы с одним магазином, где уже входили, — без запроса)
+  var resolve = function (c, cb) {
+    var o = loginOf(c);
+    if (o && o.one && o.s) return cb(o.s, { name: o.n, stores: [{ s: o.s, n: o.n }] });
+    var f = FC[c];
+    if (f) return pick(f, cb);
+    busy(true); $('lFirmN').textContent = 'Ищу фирму…';
+    firmPost(c, function (r) {
+      busy(false); if ($('lFirmN')) $('lFirmN').textContent = '';
+      if (!r.ok) return msg(r.error);
+      FC[c] = r; $('lFirmN').textContent = r.name; pick(r, cb);
+    });
+  };
+  var pick = function (f, cb) {
+    if (f.stores.length === 1) return cb(f.stores[0].s, f);
+    if (!$('lStore')) {
+      $('lStoreBox').innerHTML = '<label class="f"><span>Магазин</span><select class="inp" id="lStore"><option value="">— выберите магазин —</option>' +
+        f.stores.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === SID ? ' selected' : '') + '>' + esc(t.n) + '</option>'; }).join('') + '</select></label>';
+      $('lStore').onchange = function () { msg(''); };
+    }
+    var s = $('lStore').value;
+    if (!s) return msg('Выберите магазин.');
+    cb(s, f);
+  };
+  var hello = function (sid, r, c, f) {
+    loginRemember(c, f.name, sid, f.stores.length === 1);
     useSid(sid); SESS(r.sess);
-    $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
+    $('main').innerHTML = '<div style="max-width:420px;margin:12vh auto 0;padding:0 16px;text-align:center"><svg style="width:72px;height:72px"><use href="#znak"/></svg>' +
       '<h1 style="margin-top:18px">Здравствуйте' + (r.name ? ', ' + esc(r.name) : '') + '!</h1><div class="sub">Vaqtida · ' + esc(r.store) + '</div></div>';
     setTimeout(function () { go('today'); }, 1200);
   };
-  var passForm = function (sid) {
-    $('lH').textContent = 'Вход'; $('lSub').textContent = 'Введите пароль магазина.';
-    $('lBody').innerHTML = '<label class="f"><span>Пароль</span><input class="inp" id="lPass" type="password" autocomplete="current-password"><small class="help" id="lHint">' +
-      (sid && sessOf(sid) ? 'В этот магазин вы уже входили на этом устройстве — можно без пароля.' : '') + '</small></label><button class="btn wide" id="lGo">Войти</button>';
-    var go_ = function () {
-      var pass = $('lPass').value;
-      if (!pass && sessOf(sid)) { useSid(sid); return go('today'); }
-      if (!pass) return msg('Введите пароль.');
-      $('lGo').disabled = true;
-      loginPost(sid, pass, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) return msg(r.error); hello(sid, r); });
-    };
-    $('lGo').onclick = go_;
-    $('lPass').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
-  };
   // у магазина пароля ещё нет — «Придумайте пароль», только с разовым кодом от владельца программы
-  var firstForm = function (sid) {
-    $('lH').textContent = 'Придумайте пароль'; $('lSub').textContent = 'Первый вход. Введите разовый код от владельца программы и придумайте пароль — не короче 8 знаков.';
-    $('lBody').innerHTML = '<label class="f"><span>Разовый код</span><input class="inp" id="lInv" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="letter-spacing:6px"></label>' +
-      '<label class="f"><span>Пароль</span><input class="inp" id="lP1" type="password" autocomplete="new-password"></label>' +
-      '<label class="f"><span>Ещё раз</span><input class="inp" id="lP2" type="password" autocomplete="new-password"></label>' +
-      '<label class="chk" style="margin-bottom:14px"><input type="checkbox" id="lShow"> Показать пароль</label><button class="btn wide" id="lGo">Сохранить и войти</button>';
-    $('lShow').onchange = function () { $('lP1').type = $('lP2').type = this.checked ? 'text' : 'password'; };
+  var firstForm = function (sid, c, f) {
+    msg(''); $('lH').textContent = 'Придумайте пароль'; $('lSub').textContent = 'Первый вход. Введите разовый код от владельца программы и придумайте пароль — не короче 8 знаков.';
+    $('lBody').innerHTML = '<label class="f"><span>Разовый код</span>' + pwInp('lInv', 'one-time-code', ' inputmode="numeric" maxlength="6" style="letter-spacing:6px"') + '</label>' +
+      '<label class="f"><span>Пароль</span>' + pwInp('lP1', 'new-password') + '</label>' +
+      '<label class="f"><span>Ещё раз</span>' + pwInp('lP2', 'new-password') + '</label>' +
+      '<button class="btn wide" id="lGo">Сохранить и войти</button><div class="auth-back"><a href="#" class="lnkb" onclick="login();return false">← Назад</a></div>';
     var go_ = function () {
       var a = $('lP1').value, b = $('lP2').value, inv = $('lInv').value.replace(/\s/g, '');
       if (!/^\d{6}$/.test(inv)) return msg('Разовый код — 6 цифр. Его даёт владелец программы.');
       if (a.length < 8) return msg('Пароль — не короче 8 знаков.');
       if (a !== b) return msg('Пароли не совпадают — введите одинаково два раза.');
       $('lGo').disabled = true;
-      passFirstPost(sid, a, b, inv, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) { msg(r.error); return /уже есть/.test(r.error || '') ? passForm(sid) : null; } hello(sid, r); });
+      passFirstPost(sid, a, b, inv, function (r) { if ($('lGo')) $('lGo').disabled = false; if (!r.ok) { msg(r.error); return /уже есть/.test(r.error || '') ? login(r.error) : null; } hello(sid, r, c, f); });
     };
     $('lGo').onclick = go_;
     $('lP2').onkeydown = function (e) { if (e.key === 'Enter') go_(); };
+    $('lInv').focus();
   };
-  var pickStore = function (sid) {
-    cur = sid; msg(''); $('lEmp').classList.toggle('hid', !sid);
-    if (!sid) { $('lBody').innerHTML = ''; return; }
-    if (sessOf(sid)) return passForm(sid);                   // уже входили — пароль точно есть
-    $('lBody').innerHTML = '<div class="help" style="margin:4px 0 14px">Проверяю магазин…</div>';
-    infoPost(sid, function (r) {
-      if (cur !== sid) return;
-      if (!r.ok) { passForm(sid); return msg(r.error); }
-      if (r.passOn) passForm(sid); else firstForm(sid);
-      var f = $('lPass') || $('lInv'); if (f) f.focus();
+  // одна кнопка «Войти»: логин + пароль; пароль пустой — вход, сохранённый на устройстве, или «Придумайте пароль» (первый вход)
+  var doLogin = function () {
+    var c = code(); msg('');
+    if (!/^[A-Z0-9]{3,12}$/.test(c)) return msg('Логин — латинские буквы и цифры, его даёт владелец программы.');
+    resolve(c, function (sid, f) {
+      var pass = $('lPass').value;
+      if (!pass && sessOf(sid)) { loginRemember(c, f.name, sid, f.stores.length === 1); useSid(sid); return go('today'); }
+      busy(true);
+      if (!pass) return infoPost(sid, function (r) {
+        busy(false); if (!$('lPass')) return;
+        if (!r.ok) return msg(r.error);
+        if (r.passOn) { msg('Введите пароль.'); $('lPass').focus(); } else firstForm(sid, c, f);
+      });
+      loginPost(sid, pass, function (r) {
+        busy(false); if (!$('lPass')) return;
+        if (r.ok) return hello(sid, r, c, f);
+        if (/Вход по паролю не включён/.test(r.error || '')) return infoPost(sid, function (q) { if (q.ok && !q.passOn) firstForm(sid, c, f); else msg(r.error); });
+        msg(r.error);
+      });
     });
   };
-  var findFirm = function () {
-    var code = $('lFirm').value.toUpperCase().replace(/[\s-]/g, '');
-    $('lFirm').value = code; msg(''); $('lStoreBox').innerHTML = ''; pickStore('');
-    if (!/^[A-Z0-9]{3,12}$/.test(code)) return msg('Код фирмы — латинские буквы и цифры, его даёт владелец программы.');
-    $('lFirmGo').disabled = true; $('lFirmN').textContent = 'Ищу фирму…';
-    firmPost(code, function (r) {
-      $('lFirmGo').disabled = false; $('lFirmN').textContent = '';
-      if (!r.ok) return msg(r.error);
-      firmMem(code); $('lFirmN').textContent = r.name;
-      if (r.stores.length === 1) return pickStore(r.stores[0].s);
-      $('lStoreBox').innerHTML = '<label class="f"><span>Магазин</span><select class="inp" id="lStore"><option value="">— выберите магазин —</option>' +
-        r.stores.map(function (t) { return '<option value="' + esc(t.s) + '"' + (t.s === SID ? ' selected' : '') + '>' + esc(t.n) + '</option>'; }).join('') + '</select></label>';
-      $('lStore').onchange = function () { pickStore(this.value); }; pickStore($('lStore').value);
-    });
+  drawLog(code0);
+  hint();
+  $('lGo').onclick = doLogin;
+  $('lPass').onkeydown = function (e) { if (e.key === 'Enter') doLogin(); };
+  $('lEmp').onclick = function () {
+    var c = code(); msg('');
+    if (!/^[A-Z0-9]{3,12}$/.test(c)) return msg('Сначала логин фирмы — его даёт администратор.');
+    resolve(c, function (sid) { empLogin(sid); });
   };
-  $('lFirmGo').onclick = findFirm;
-  $('lFirm').onkeydown = function (e) { if (e.key === 'Enter') findFirm(); };
-  $('lEmp').onclick = function () { if (!cur) return msg('Сначала код фирмы.'); this.classList.add('hid'); msg(''); empLogin(cur); };
-  if (code0) findFirm(); else $('lFirm').focus();
+  if ($('lFirm') && !$('lFirm').value) $('lFirm').focus(); else if (!sessOf((loginOf(code()) || {}).s || '')) $('lPass').focus();
 }
 /* ── «Я владелец»: вход Google-аккаунтом владельца (Google Identity Services); токен проверяет сервер B KAFEL ── */
 function ownPost(b, cb) {
@@ -1009,9 +1156,12 @@ function gsiLoad(cb) {
   document.head.appendChild(s);
 }
 function ownerLogin() {
-  sheet('<h3>Вход владельца</h3><div class="help" style="margin-bottom:12px">Войдите Google-аккаунтом владельца программы. Другой аккаунт не пустит — попытка запишется в журнал.</div>' +
-    '<div id="gsiM"></div><div id="gsiB" style="min-height:44px;display:flex;justify-content:center;align-items:center"><div class="load">Загружаю Google…</div></div>' +
-    '<button class="btn ghost wide" style="margin-top:14px" onclick="closeSheet()">Отмена</button>');
+  // на экране входа — в той же карточке; вход — тремя быстрыми нажатиями на VAQTIDA (authShell)
+  if (!$('lBody') || !$('wm')) login();
+  $('lH').textContent = 'Вход владельца'; $('lSub').textContent = 'Войдите Google-аккаунтом владельца программы. Другой аккаунт не пустит — попытка запишется в журнал.';
+  $('lm').innerHTML = '';
+  $('lBody').innerHTML = '<div id="gsiM"></div><div id="gsiB" style="min-height:44px;display:flex;justify-content:center;align-items:center"><div class="load">Загружаю Google…</div></div>' +
+    '<div class="auth-back"><a href="#" class="lnkb" onclick="login();return false">← Назад</a></div>';
   var m = function (t) { if ($('gsiM')) $('gsiM').innerHTML = t ? '<div class="msg bad">' + esc(t) + '</div>' : ''; };
   var box = function (h) { if ($('gsiB')) $('gsiB').innerHTML = h; };
   ownPost({ fn: 'ownCfg' }, function (c) {
@@ -1069,7 +1219,19 @@ function langSel(id) {
   return '<select class="inp lang" id="' + id + '" onchange="setLang(this.value)" aria-label="Язык">' +
     TB_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === LANG ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select>';
 }
+// логин этого магазина в памяти устройства (для «Выйти и забыть эту фирму»)
+function loginHere() { var f = D && D.firm; return logins().filter(function (x) { return x.s === SID || (f && x.l === f); })[0] || null; }
+// «Ещё → Выйти»: вход по паролю — можно ещё и забыть фирму на этом устройстве (логин пропадёт из списка)
 function logout() {
+  var o = !KEY && !OSESS() ? loginHere() : null;
+  if (!o) return logoutGo();
+  sheet('<h3>Выйти</h3><div class="help" style="margin-bottom:14px">На этом устройстве понадобится пароль. «Забыть» — ещё и убрать фирму «' + esc(o.n || o.l) + '» из списка логинов.</div>' +
+    '<button class="btn wide" onclick="closeSheet();logoutGo()">Выйти</button>' +
+    '<button class="btn line wide" style="margin-top:10px" onclick="closeSheet();logoutGo(\'' + esc(o.l) + '\')">Выйти и забыть эту фирму</button>' +
+    '<button class="btn ghost wide" style="margin-top:10px" onclick="closeSheet()">Отмена</button>');
+}
+function logoutGo(forget) {
+  if (forget) loginForget(forget);
   SESS(''); CACHE = {}; CT = {}; D = null; BOOTED = 0; try { localStorage.removeItem(CK); } catch (e) {}
   if (KEY) { KEY = ''; try { sessionStorage.removeItem('tbk'); } catch (e) {} }        // вход из Гулдана — забыть ключ этой вкладки
   OSESS('');                                                                             // вход владельца через Google — забыть на этом устройстве
@@ -1856,9 +2018,8 @@ function hikCheck() { $('hkM').innerHTML = '<div class="msg">Проверяю…
 function passHtml() {
   return '<h2 id="pw">Пароль магазина</h2><div class="set"><div class="h">' + (D.passOn ? 'Сменить пароль' : 'Поставить пароль') + '</div><div class="help">' +
     (D.passOn ? 'Пароль поставлен. ' : 'Пароля пока нет — по общей ссылке в этот магазин не войти. ') + 'Не короче 8 знаков. После смены все прежние входы по паролю закроются (кроме вашего); владелец из Гулдана входит всегда, ему придёт сообщение.</div>' +
-    '<div id="pwM"></div><div class="f2"><label class="f"><span>Новый пароль</span><input class="inp" id="pw1" type="password" autocomplete="new-password"></label>' +
-    '<label class="f"><span>Ещё раз</span><input class="inp" id="pw2" type="password" autocomplete="new-password"></label></div>' +
-    '<label class="chk"><input type="checkbox" onchange="$(\'pw1\').type=$(\'pw2\').type=this.checked?\'text\':\'password\'"> Показать пароль</label>' +
+    '<div id="pwM"></div><div class="f2"><label class="f"><span>Новый пароль</span>' + pwInp('pw1', 'new-password') + '</label>' +
+    '<label class="f"><span>Ещё раз</span>' + pwInp('pw2', 'new-password') + '</label></div>' +
     '<button class="btn line" id="pwGo" style="margin-top:10px" onclick="passGo()">' + (D.passOn ? 'Сменить пароль' : 'Поставить пароль') + '</button></div>';
 }
 function passGo() {
@@ -1929,12 +2090,12 @@ function drawMore() {
     '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
     '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : OSESS() ? 'забыть вход владельца (Google) на этом устройстве' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
     '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
-    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : OSESS() ? 'на компьютере — кнопка «Я владелец» на экране входа' : 'по ней спросит пароль магазина') + '</small>' +
+    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : OSESS() ? 'на компьютере — вход владельца на экране входа' : 'по ней спросит пароль магазина') + '</small>' +
     '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
 }
 function drawSub() {
   var v = D.vq || {}, x = subInfo();
-  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · код фирмы ' + esc(D.firm) : '') + '</div><h1>Подписка</h1>' + subWarn() +
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · логин ' + esc(D.firm) : '') + '</div><h1>Подписка</h1>' + subWarn() +
     '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
     (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') +
     (v.paid && v.paid.till ? '<div class="msg ok" style="margin-top:10px">✅ Оплата получена, подписка до ' + esc(ru(v.paid.till)) + '</div>' : '') +
@@ -1969,7 +2130,7 @@ var DEVL = null;
 var PH_TXT = { none: 'без срока', ok: 'активна', soon: 'скоро конец', grace: 'льготные дни', end: 'закрыта (подписка)', blok: 'заблокирована' };
 function drawDev() {
   if (!OWN()) return go('more');
-  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента КОД Старт|Бизнес|Про [название]».</div>' +
+  $('main').innerHTML = '<div class="eyebrow">Vaqtida</div><h1>Панель разработчика</h1><div class="sub">Фирмы-клиенты, тарифы, продление. Новая фирма — в Гулдане: «заведи клиента ЛОГИН Старт|Бизнес|Про [название]».</div>' +
     devTabs('f') + '<div id="devB"><div class="load">Загружаю фирмы…</div></div>';
   hostRun('devList', [], function (r) {
     if (VIEW !== 'dev') return;
@@ -2070,7 +2231,7 @@ function devTill(code, till) {
   sheet('<h3>Оплачено до</h3><div id="fm"></div>' + fld('fTill', 'Дата', till || (D && D.today) || '', { type: 'date' }) +
     '<div class="row"><button class="btn" onclick="var v=val(\'fTill\');closeSheet();devSet(\'' + code + '\',\'till\',v)">Сохранить</button><button class="btn ghost" onclick="closeSheet()">Отмена</button></div>');
 }
-function devInv(code) { if (!confirm('Новый разовый код для первого пароля — придёт вам в Гулдан. Дальше?')) return; hostRun('devInvite', [code], function (r) { toast(r.ok ? r.msg : r.error); }); }
+function devInv(code) { if (!confirm('Новый разовый код для первого пароля — придёт вам в Гулдан вместе с готовым сообщением клиенту (ссылка с логином). Дальше?')) return; hostRun('devInvite', [code], function (r) { toast(r.ok ? r.msg : r.error); }); }
 function devTar() {
   var m = {}; DEVL.tarifs.forEach(function (t, i) { m[t.name] = { price: val('tp' + i), stores: val('ts' + i), emps: val('te' + i) }; });
   toast('Сохраняю…'); hostRun('devTarifs', [m], function (r) { toast(r.ok ? r.msg : r.error); if (r.ok) drawDev(); });
@@ -2098,7 +2259,7 @@ function empLogin(sid) {
     if (poll) { clearTimeout(poll); poll = null; }
     $('lH').textContent = name ? name + ', введите код' : 'Введите код';
     $('lSub').textContent = 'Код пришёл в Telegram от бота Vaqtida. Он действует 10 минут.';
-    $('lBody').innerHTML = '<label class="f"><span>Код из Telegram</span><input class="inp" id="eCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:24px;letter-spacing:8px;text-align:center"></label><button class="btn wide" id="eOk">Войти</button>' +
+    $('lBody').innerHTML = '<label class="f"><span>Код из Telegram</span>' + pwInp('eCode', 'one-time-code', ' inputmode="numeric" maxlength="6" style="font-size:24px;letter-spacing:8px;text-align:center;padding-left:50px"') + '</label><button class="btn wide" id="eOk">Войти</button>' +
       '<div style="margin-top:14px;text-align:center"><a href="#" class="lnkb" onclick="empLogin(\'' + sid + '\');return false">Другой номер</a></div>';
     var ok = function () {
       var c = $('eCode').value.replace(/\D/g, ''); if (c.length !== 6) return msg('Код — 6 цифр.');
