@@ -135,7 +135,7 @@ function qGet() { return LS.get(QK(), []); }
 function qSet(q) { LS.set(QK(), q); qShow(); }
 function qShow() {
   const q = qGet(), w = LS.get('warns', []);
-  $('hQ').textContent = q.length ? '⏳ ' + q.length + ' ' + t('toSend') : (w.length ? '⚠ ' + w.length : '');
+  $('hQ').textContent = [q.length ? '⏳ ' + q.length + ' ' + t('toSend') : '', w.length ? '⚠ ' + w.length : ''].filter(Boolean).join(' · ');
   $('hQ').className = 'q' + (q.length || w.length ? '' : ' ok');
 }
 let flushing = false;
@@ -143,16 +143,25 @@ async function qFlush() {
   if (flushing) return; const q = qGet(); if (!q.length) return;
   flushing = true;
   try {
-    const r = await api('batch', { ops: q.slice(0, 30) }, 40000);
+    const part = q.slice(0, 30);
+    const r = await api('batch', { ops: part }, 40000);
     if (r && r.ok) {
-      const left = qGet().filter(o => !q.slice(0, 30).some(x => x.id === o.id));
-      const warns = LS.get('warns', []);
-      r.res.forEach((x, i) => { if (x && x.warn) warns.push({ op: q[i], warn: x.warn }); });
+      const left = qGet().filter(o => !part.some(x => x.id === o.id));
+      const warns = LS.get('warns', []), bad = [];
+      let nw = 0;
+      r.res.forEach((x, i) => {
+        if (x && x.warn) { warns.push({ op: part[i], warn: x.warn }); nw++; }
+        else if (x && x.err) { const c = byCode(part[i].code) || ['', part[i].code]; bad.push(c[1] + ': ' + (x.msg || 'ошибка')); }
+      });
       LS.set('warns', warns); qSet(left);
-      if (TAB === 'count') renderCount();
+      if (bad.length) toast('⚠ ' + bad.join('; '), true);
+      if (nw && TAB === 'count' && !document.querySelector('.modal')) showWarns();   // «Добавить или это то же самое?» — сразу
+      else if (TAB === 'count') renderCount();
+      again = left.length > 0;
     }
-  } catch (e) {} finally { flushing = false; qShow(); }
+  } catch (e) {} finally { flushing = false; qShow(); if (again) { again = false; setTimeout(qFlush, 50); } }
 }
+let again = false;
 setInterval(qFlush, 15000);
 window.addEventListener('online', qFlush);
 
@@ -261,17 +270,14 @@ async function saveCount(force, op0) {
   const op = op0 || { a: 'add', st: ST.st, id: uid(), wh: wh, code: SEL[0], packs: num($('pk').value), loose: num($('ls').value), exp: $('ex') ? $('ex').value : '' };
   if (!op.packs && !op.loose) return toast(t('empty'), true);
   if (force) op.force = true;
-  BUSY = true; if ($('sv')) $('sv').disabled = true;
-  try {
-    const r = await api('add', op, 15000);
-    if (r.warn) { BUSY = false; if ($('sv')) $('sv').disabled = false; return askDup(op, r.warn); }
-    if (r.err) { toast(r.msg || 'Ошибка', true); return; }
-    toast('✓ ' + t('saved') + ': ' + (r.rec ? r.rec.name + ' — ' + fmt(r.rec.pcs, 3) + (r.rec.m2 ? ' · ' + fmt(r.rec.m2, 2) + ' м²' : '') : ''));
-    if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success');
-    SEL = null; renderCount(); setTimeout(() => $('q') && $('q').focus(), 50);
-  } catch (e) {
-    const q = qGet(); q.push(op); qSet(q); toast('⏳ ' + t('queued')); SEL = null; renderCount();
-  } finally { BUSY = false; }
+  // 06.12: «Записано» — сразу (не ждём Google 2–4 с); запись уходит через очередь, повтор ID сервер не задвоит;
+  // если на этом складе это уже считали — вопрос «Добавить или это то же самое?» придёт через пару секунд
+  const r = byCode(op.code) || SEL || ['', op.code], c = calcOf(r, op.packs, op.loose);
+  const q = qGet(); q.push(op); qSet(q);
+  toast('✓ ' + t('saved') + ': ' + (r[1] || op.code) + ' — ' + fmt(c.pcs, 3) + (c.m2 ? ' · ' + fmt(c.m2, 2) + ' м²' : '') + (navigator.onLine === false ? ' · ' + t('queued') : ''));
+  if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success');
+  SEL = null; renderCount(); setTimeout(() => $('q') && $('q').focus(), 50);
+  qFlush();
 }
 function askDup(op, warn) {
   const m = modal('<h3>⚠ ' + t('already') + '</h3>' + warn.map(w => '<div class="kv"><span>' + esc(w.who) + ' · ' + esc(w.time) + '</span><b>' + fmt(w.packs, 3) + ' + ' + fmt(w.loose, 3) + ' = ' + fmt(w.pcs, 3) + '</b></div>').join('') +
@@ -290,7 +296,7 @@ async function warnDo(i, add) {
   const all = LS.get('warns', []), mine = all.filter(x => x.op.st === ST.st), x = mine[i];
   LS.set('warns', all.filter(y => y !== all.find(z => z.op.id === x.op.id) ));
   closeModal(); qShow();
-  if (add) { const op = Object.assign({}, x.op, { force: true }); try { const r = await api('add', op); toast(r.ok ? '✓ ' + t('saved') : (r.msg || 'Ошибка'), !r.ok); } catch (e) { const q = qGet(); q.push(op); qSet(q); } }
+  if (add) { const op = Object.assign({}, x.op, { force: true }); const q = qGet(); q.push(op); qSet(q); toast('✓ ' + t('saved')); qFlush(); }
   renderCount();
 }
 async function mine(all) {
@@ -505,6 +511,7 @@ function demoApi(a, b) {
     DEMO_DB = { cat: cat, recs: [{ id: 'd1', wh: 1, whn: 'KAFEL', code: '10560', name: 'KCM 1840 A', size: '30/60', packs: 9, loose: 0, pcs: 72, m2: 12.96, who: 'Акмал', time: '06.12.2026 10:15', st: 'действует' }] };
   }
   const D = DEMO_DB, st = Q.get('st') || 'kafel';
+  if (a === 'batch') return Promise.all((b.ops || []).map(o => demoApi(o.a, o))).then(res => ({ ok: true, res: res }));
   const p = new Promise(ok => setTimeout(() => ok(x()), 200));
   function x() {
     if (a === 'me') return { ok: true, owner: Q.get('own') === '1', stores: [
@@ -515,7 +522,8 @@ function demoApi(a, b) {
     if (a === 'add') {
       const same = D.recs.filter(r => r.code === String(b.code) && r.wh === b.wh);
       if (same.length && !b.force) return { warn: same };
-      const m = D.cat.find(r => r[0] === String(b.code)), c = calcOf(m, b.packs, b.loose);
+      const m = D.cat.find(r => r[0] === String(b.code)); if (!m) return { err: 'x', msg: 'нет такой модели в каталоге' };
+      const c = calcOf(m, b.packs, b.loose);
       const rec = { id: b.id, wh: b.wh, whn: 'KAFEL', code: m[0], name: m[1], size: m[2], packs: b.packs, loose: b.loose, pcs: c.pcs, m2: c.m2, who: 'Вы', time: 'сейчас' };
       D.recs.unshift(rec); return { ok: true, rec: rec };
     }
