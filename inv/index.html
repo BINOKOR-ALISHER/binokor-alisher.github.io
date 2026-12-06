@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Бинокор — склад и каталог</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- Источник: C:\Binokor\inv-bot\invapp.html → сайт binokor-alisher.github.io/inv/index.html (06.12.2026).
+     Сервер — бот @binokor_inv_bot (inv-bot), POST /exec?api=inv; каждая команда несёт initData Telegram. ?demo=1 — без сервера (для снимков). -->
+<style>
+:root{--bg:#0f1420;--card:#182033;--card2:#1f2a44;--line:#2c3a5c;--tx:#e8edf7;--mut:#8ea0c4;--acc:#f5b833;--ok:#3ecf8e;--bad:#ff6b6b;--warn:#ffb020;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#121a2b,#0f1420);padding:10px 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header .st{font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .st small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 10px;font-size:13px}
+.q{font-size:12px;color:var(--warn)} .q.ok{color:var(--ok)}
+main{padding:12px 14px}
+.banner{background:#3a2c0c;border:1px solid #6b5216;color:#ffd27a;border-radius:var(--r);padding:10px 12px;margin-bottom:12px;font-size:14px}
+.banner.go{background:#0f3326;border-color:#1f6b4c;color:#9df0c9}
+.lbl{color:var(--mut);font-size:13px;margin:10px 2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:11px 14px;font-size:15px;min-height:46px}
+.chip.on{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weight:700}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:14px;font-size:18px;outline:none}
+input:focus{border-color:var(--acc)}
+.big{font-size:22px;text-align:center;font-weight:700}
+.row{display:flex;gap:10px} .row>*{flex:1}
+.sug{margin-top:6px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.sug div{padding:12px;background:var(--card);border-bottom:1px solid var(--line)}
+.sug div:last-child{border-bottom:0}
+.sug b{display:block} .sug span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:19px}
+.mut{color:var(--mut);font-size:13px}
+.res{font-size:24px;font-weight:800;color:var(--acc);text-align:center;margin:12px 0 4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;background:var(--acc);color:#1a1300;margin-top:10px}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn.red{background:#5a1d1d;color:#ffd0d0}
+.btn.sm{display:inline-block;width:auto;padding:10px 14px;font-size:15px;margin:4px 6px 0 0}
+.btn:disabled{opacity:.5}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#121a2b;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:13px;padding:8px 2px;border-radius:12px}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{color:var(--acc);background:#1c2438}
+.rec{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rec:last-child{border-bottom:0}
+.rec .x{flex:1;min-width:0} .rec .x b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st0{color:var(--warn)} .st1{color:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:20}
+.modal .sheet{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.toast{position:fixed;left:14px;right:14px;bottom:96px;background:#0f3326;border:1px solid #1f6b4c;color:#9df0c9;border-radius:12px;padding:12px;z-index:30;text-align:center;font-weight:600}
+.toast.bad{background:#3a1515;border-color:#7a2a2a;color:#ffc2c2}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.th{position:relative;flex:0 0 auto;width:96px}
+.th img,.th .ph{width:96px;height:96px;object-fit:cover;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:30px}
+.th em{position:absolute;left:4px;top:4px;background:var(--acc);color:#1a1300;font-size:10px;font-style:normal;font-weight:700;border-radius:6px;padding:1px 5px}
+.th small{display:block;font-size:10px;color:var(--mut);text-align:center}
+.center{text-align:center;padding:40px 10px;color:var(--mut)}
+.stores .btn{font-size:22px;padding:22px}
+.prog{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin-top:8px} .prog i{display:block;height:100%;background:var(--acc);width:0}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)} .kv:last-child{border:0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header id="hdr" class="hide">
+  <div class="st" id="hSt" onclick="pickStore()">—<small id="hSub"></small></div>
+  <span class="q ok" id="hQ"></span>
+  <button class="pill" id="hLang" onclick="toggleLang()">RU / UZ</button>
+</header>
+<main id="main"><div class="center" id="boot">…</div></main>
+<nav id="nav" class="hide"></nav>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbzZWIuFXIYowEWFgiid1Un13NxHO2IoPN4dGa99dd1dObbQAQmCzsgJDjKks9fG1Yg/exec?api=inv';
+const TG = window.Telegram && Telegram.WebApp;
+const Q = new URLSearchParams(location.search);
+const DEMO = Q.get('demo') === '1';
+const LS = { get(k, d) { try { const v = localStorage.getItem('inv_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('inv_' + k, JSON.stringify(v)); } catch (e) {} } };
+let L = LS.get('lang', (TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code === 'uz') ? 'uz' : 'ru');
+if (Q.get('lang')) L = Q.get('lang');
+const T = {
+  ru: { count: 'Подсчёт', cat: 'Каталог', mng: 'Управление', wh: 'Склад', find: 'Найти модель (2–3 буквы или код)', packs: 'Пачек', loose: 'Штук россыпью',
+    save: 'Записать', notList: 'Нет в списке', mine: 'Мои записи', proba: 'Пересчёт не начат — это ПРОБА: записи идут в лист «Проба» и не считаются.',
+    run: 'Идёт пересчёт №', pick: 'Выберите магазин', open: 'Откройте приложение из бота @binokor_inv_bot', noAccess: 'Нет доступа. Нажмите «Старт» в боте — владелец пустит.',
+    wait: 'Заявка отправлена — ждите, владелец пустит.', saved: 'Записано', queued: 'Нет сети — сохранено в телефоне, уйдёт само', already: 'Уже записано на этом складе:',
+    add: 'Добавить (это другая партия)', same: 'Это то же самое — не записывать', edit: 'Исправить', del: 'Удалить', cancel: 'Отмена', none: 'Записей пока нет',
+    nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
+    photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
+    start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
+    letCnt: 'Подсчёт', letCc: 'Подсчёт + каталог', letCat: 'Каталог', no: 'Нет', off: 'Убрать', resp: 'Ответственный', ok: 'Верно', isSame: 'Это уже есть (код)',
+    reject: 'Отклонить', toSend: 'не отправлено', allSent: 'всё отправлено', decide: 'Решите: уже было записано на этом складе', main1: 'Фото 1', main2: 'Фото 2', mainV: 'Видео',
+    mkMain: 'Сделать главным', sure: 'Точно?', compress: 'Сжимаю видео…', upload: 'Отправляю…', mins: 'шт', recs: 'записей', who: 'Кто считал', noWh: 'Сначала выберите склад',
+    noM: 'Сначала выберите модель', empty: 'Впишите пачки или штуки', change: 'сменить', price: 'Цена', promo: 'Акция до', stock: 'Остаток', all: 'Все записи' },
+  uz: { count: 'Sanash', cat: 'Katalog', mng: 'Boshqaruv', wh: 'Ombor', find: 'Modelni topish (2–3 harf yoki kod)', packs: 'Pachka', loose: 'Dona (ochiq)',
+    save: 'Yozish', notList: 'Ro‘yxatda yo‘q', mine: 'Mening yozuvlarim', proba: 'Sanash boshlanmagan — bu SINOV: yozuvlar «Проба» varag‘iga tushadi va hisoblanmaydi.',
+    run: 'Sanash ketmoqda №', pick: 'Do‘konni tanlang', open: 'Ilovani @binokor_inv_bot botidan oching', noAccess: 'Ruxsat yo‘q. Botda «Start» bosing — egasi ruxsat beradi.',
+    wait: 'So‘rov yuborildi — kuting.', saved: 'Yozildi', queued: 'Internet yo‘q — telefonda saqlandi, o‘zi yuboriladi', already: 'Bu omborda allaqachon yozilgan:',
+    add: 'Qo‘shish (boshqa partiya)', same: 'Bu o‘sha — yozmaslik', edit: 'Tuzatish', del: 'O‘chirish', cancel: 'Bekor', none: 'Hali yozuv yo‘q',
+    nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
+    photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
+    start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
+    letCnt: 'Sanash', letCc: 'Sanash + katalog', letCat: 'Katalog', no: 'Yo‘q', off: 'Olib tashlash', resp: 'Mas’ul', ok: 'To‘g‘ri', isSame: 'Bu bor (kod)',
+    reject: 'Rad etish', toSend: 'yuborilmagan', allSent: 'hammasi yuborildi', decide: 'Hal qiling: bu omborda allaqachon yozilgan', main1: 'Surat 1', main2: 'Surat 2', mainV: 'Video',
+    mkMain: 'Asosiy qilish', sure: 'Aniqmi?', compress: 'Video siqilmoqda…', upload: 'Yuborilmoqda…', mins: 'dona', recs: 'yozuv', who: 'Kim sanadi', noWh: 'Avval omborni tanlang',
+    noM: 'Avval modelni tanlang', empty: 'Pachka yoki dona yozing', change: 'almashtirish', price: 'Narx', promo: 'Aksiya', stock: 'Qoldiq', all: 'Barcha yozuvlar' }
+};
+const t = k => (T[L] && T[L][k]) || T.ru[k] || k;
+const WHERE = { ru: ['ванная', 'кухня', 'пол', 'стена', 'улица/фасад', 'коридор'], uz: ['hammom', 'oshxona', 'pol', 'devor', 'ko‘cha/fasad', 'koridor'] };
+const STYLE = { ru: ['дерево', 'мрамор', 'бетон', 'камень', 'однотонная', 'узор', 'мозаика'], uz: ['yog‘och', 'marmar', 'beton', 'tosh', 'bir rangli', 'naqsh', 'mozaika'] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (n, d) => { const x = Math.round(Number(n || 0) * Math.pow(10, d || 0)) / Math.pow(10, d || 0); const p = String(Math.abs(x)).split('.'); return (x < 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (p[1] ? ',' + p[1] : ''); };
+const uid = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const num = v => { const n = Number(String(v || '').replace(/\s+/g, '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+
+let ME = null, ST = null, TAB = 'count', CAT = [], SEL = null, BUSY = false;
+
+/* ---------- сервер ---------- */
+async function api(a, b, timeout) {
+  if (DEMO) return demoApi(a, b || {});
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), timeout || 25000);
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ a: a, init: TG ? TG.initData : '' }, b || {})), signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(tm); }
+}
+/* ---------- очередь (без сети) ---------- */
+const QK = () => 'queue';
+function qGet() { return LS.get(QK(), []); }
+function qSet(q) { LS.set(QK(), q); qShow(); }
+function qShow() {
+  const q = qGet(), w = LS.get('warns', []);
+  $('hQ').textContent = q.length ? '⏳ ' + q.length + ' ' + t('toSend') : (w.length ? '⚠ ' + w.length : '');
+  $('hQ').className = 'q' + (q.length || w.length ? '' : ' ok');
+}
+let flushing = false;
+async function qFlush() {
+  if (flushing) return; const q = qGet(); if (!q.length) return;
+  flushing = true;
+  try {
+    const r = await api('batch', { ops: q.slice(0, 30) }, 40000);
+    if (r && r.ok) {
+      const left = qGet().filter(o => !q.slice(0, 30).some(x => x.id === o.id));
+      const warns = LS.get('warns', []);
+      r.res.forEach((x, i) => { if (x && x.warn) warns.push({ op: q[i], warn: x.warn }); });
+      LS.set('warns', warns); qSet(left);
+      if (TAB === 'count') renderCount();
+    }
+  } catch (e) {} finally { flushing = false; qShow(); }
+}
+setInterval(qFlush, 15000);
+window.addEventListener('online', qFlush);
+
+/* ---------- запуск ---------- */
+async function boot() {
+  if (TG) { try { TG.ready(); TG.expand(); TG.setHeaderColor('#0f1420'); TG.setBackgroundColor('#0f1420'); } catch (e) {} }
+  if (!DEMO && !(TG && TG.initData)) { $('boot').textContent = t('open'); return; }
+  try { ME = await api('me'); } catch (e) { $('boot').textContent = '⚠ ' + (e.message || e); return; }
+  if (!ME || ME.err) { $('boot').textContent = (ME && ME.msg) || 'Ошибка'; return; }
+  if (!ME.stores.length) { $('boot').innerHTML = esc(ME.pending && ME.pending.length ? t('wait') : t('noAccess')); return; }
+  $('hdr').classList.remove('hide');
+  const last = LS.get('store', '');
+  const s = ME.stores.find(x => x.st === last) || (ME.stores.length === 1 ? ME.stores[0] : null);
+  if (s && !Q.get('pick')) useStore(s.st); else pickStore();
+  qShow(); qFlush();
+}
+function pickStore() {
+  if (!ME) return;
+  $('nav').classList.add('hide');
+  $('hSt').innerHTML = t('pick') + '<small></small>';
+  $('main').innerHTML = '<div class="stores">' + ME.stores.map(s => '<button class="btn sec" onclick="useStore(\'' + s.st + '\')">' + esc(s.name) + '</button>').join('') + '</div>';
+}
+async function useStore(st) {
+  ST = ME.stores.find(x => x.st === st); LS.set('store', st);
+  $('hSt').innerHTML = esc(ST.name) + '<small>' + (ME.stores.length > 1 ? '⇄ ' + t('change') : '') + '</small>';
+  const tabs = []; if (ST.r.cnt) tabs.push(['count', '🧮', t('count')]); if (ST.r.cat) tabs.push(['cat', '🖼', t('cat')]); if (ST.r.resp) tabs.push(['mng', '⚙️', t('mng')]);
+  $('nav').innerHTML = tabs.map(x => '<button id="tb_' + x[0] + '" onclick="tab(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + esc(x[2]) + '</button>').join('');
+  $('nav').classList.remove('hide');
+  await loadCat();
+  tab(Q.get('tab') && tabs.some(x => x[0] === Q.get('tab')) ? Q.get('tab') : tabs[0][0]);
+  if (DEMO) demoPose();
+}
+// демо: поставить экран для снимка (?sel=код&pk=&ls=  ?dup=1  ?card=код  ?mine=1  ?nw=1)
+async function demoPose() {
+  if (Q.get('sel')) { selModel(Q.get('sel')); $('pk').value = Q.get('pk') || ''; $('ls').value = Q.get('ls') || ''; calc(); }
+  if (Q.get('q')) { $('q').value = Q.get('q'); onQ(); }
+  if (Q.get('dup')) askDup({}, DEMO_DB.recs);
+  if (Q.get('card')) openCard(Q.get('card'));
+  if (Q.get('mine')) mine();
+  if (Q.get('nw')) newModel();
+  if (Q.get('offline')) { LS.set('queue', [{ a: 'add', st: 'kafel', id: 'x1', wh: 1, code: '10561', packs: 3, loose: 2 }]); qShow(); }
+}
+async function loadCat() {
+  const k = 'cat_' + ST.st, c = LS.get(k, null);
+  if (c && c.v === ST.cv) { CAT = c.rows; return; }
+  $('main').innerHTML = '<div class="center">…</div>';
+  const r = await api('cat', { st: ST.st, v: c ? c.v : '' });
+  if (r.same && c) { CAT = c.rows; return; }
+  CAT = JSON.parse(r.rows || '[]'); LS.set(k, { v: r.v, rows: CAT });
+  CAT_IX = null;
+}
+function tab(x) { TAB = x; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.id === 'tb_' + x)); SEL = null;
+  if (x === 'count') renderCount(); else if (x === 'cat') renderCat(); else renderMng(); }
+function toggleLang() { L = L === 'ru' ? 'uz' : 'ru'; LS.set('lang', L); if (ST) useStore(ST.st); }
+function toast(s, bad) { const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = s; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="sheet">' + html + '</div>'; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); return m; }
+function closeModal() { document.querySelectorAll('.modal').forEach(m => m.remove()); }
+
+/* ---------- поиск (кириллица = латиница-двойники, 60x60 = 60/60) ---------- */
+const LAT = { a: 'а', c: 'с', e: 'е', o: 'о', p: 'р', x: 'х', y: 'у', k: 'к', m: 'м', t: 'т', h: 'н', b: 'в' };
+function norm(s) { s = String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/(\d)\s*[x×х*\\\/]\s*(\d)/g, '$1/$2'); return s.replace(/[acexopykmthb]/g, c => LAT[c]); }
+let CAT_IX = null;
+function search(q) {
+  q = norm(q).trim(); if (q.length < 2) return [];
+  if (!CAT_IX) CAT_IX = CAT.map(r => norm(r[1] + ' ' + r[2] + ' ' + r[0]));
+  const parts = q.split(/\s+/), out = [];
+  for (let i = 0; i < CAT.length && out.length < 60; i++) { const s = CAT_IX[i]; if (parts.every(p => s.indexOf(p) >= 0)) out.push(i); }
+  out.sort((a, b) => (CAT_IX[a].indexOf(parts[0]) === 0 ? 0 : 1) - (CAT_IX[b].indexOf(parts[0]) === 0 ? 0 : 1) || CAT[a][1].length - CAT[b][1].length);
+  return out.slice(0, 8).map(i => CAT[i]);
+}
+function sugHtml(list, fn) {
+  return list.length ? '<div class="sug">' + list.map(r => '<div onclick="' + fn + '(\'' + esc(String(r[0])).replace(/'/g, '') + '\')"><b>' + esc(r[1]) + '</b><span>' + esc([r[2], r[3] ? r[3] + ' ' + t('mins') + '/пач' : '', r[5], '№ ' + r[0]].filter(Boolean).join(' · ')) + '</span></div>').join('') + '</div>' : '';
+}
+const byCode = c => CAT.find(r => String(r[0]) === String(c));
+
+/* ---------- ПОДСЧЁТ ---------- */
+function curWh() { return LS.get('wh_' + ST.st, ST.lastWh || 0); }
+function renderCount() {
+  const wh = curWh(), warns = LS.get('warns', []).filter(w => w.op.st === ST.st);
+  let h = ST.run ? '<div class="banner go">✅ ' + t('run') + ST.run + '</div>' : '<div class="banner">' + t('proba') + '</div>';
+  if (warns.length) h += '<div class="banner">⚠ ' + t('decide') + ' — ' + warns.length + ' <button class="btn sm" onclick="showWarns()">→</button></div>';
+  h += '<div class="lbl">' + t('wh') + '</div><div class="chips">' + ST.wh.map(w => '<button class="chip' + (w.n === wh ? ' on' : '') + '" onclick="setWh(' + w.n + ')">' + esc(w.name) + '</button>').join('') + '</div>';
+  h += '<div class="lbl">' + t('find') + '</div><input id="q" autocomplete="off" placeholder="KCM 1840, 60/60, 10563…" oninput="onQ()"><div id="sug"></div><div id="sel"></div>';
+  h += '<div class="row" style="margin-top:12px"><button class="btn sec" onclick="newModel()">➕ ' + t('notList') + '</button><button class="btn sec" onclick="mine()">📋 ' + t('mine') + '</button></div>';
+  $('main').innerHTML = h;
+  if (SEL) showSel();
+}
+function setWh(n) { LS.set('wh_' + ST.st, n); renderCount(); }
+function onQ() { const v = $('q').value; $('sug').innerHTML = sugHtml(search(v), 'selModel'); }
+function selModel(code) { SEL = byCode(code); $('sug').innerHTML = ''; $('q').value = ''; showSel(); }
+function showSel() {
+  const r = SEL, food = ST.kind === 'food';
+  $('sel').innerHTML = '<div class="card"><h3>' + esc(r[1]) + '</h3><div class="mut">' + esc([r[2], r[3] ? r[3] + ' ' + t('mins') + ' / пачка' : '', r[4] ? fmt(r[4], 4) + ' м² / шт' : '', '№ ' + r[0]].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="row" style="margin-top:12px"><div><div class="lbl">' + t('packs') + '</div><input id="pk" class="big" inputmode="decimal" oninput="calc()"></div>' +
+    '<div><div class="lbl">' + t('loose') + '</div><input id="ls" class="big" inputmode="decimal" oninput="calc()"></div></div>' +
+    (food ? '<div class="lbl">' + t('exp') + '</div><input id="ex" type="date">' : '') +
+    '<div class="res" id="res">= 0</div><button class="btn" id="sv" onclick="saveCount()">' + t('save') + '</button></div>';
+  $('pk').focus(); calc();
+}
+function calcOf(r, pk, ls) { const pcs = Math.round((pk * (Number(r[3]) || 0) + ls) * 1000) / 1000; const m2 = Number(r[4]) ? Math.round(pcs * Number(r[4]) * 1000) / 1000 : 0; return { pcs, m2 }; }
+function calc() { const c = calcOf(SEL, num($('pk').value), num($('ls').value)); $('res').textContent = '= ' + fmt(c.pcs, 3) + ' ' + (SEL[5] && !/^м2$/i.test(SEL[5]) ? SEL[5] : t('mins')) + (c.m2 ? ' · ' + fmt(c.m2, 2) + ' м²' : ''); }
+async function saveCount(force, op0) {
+  if (BUSY) return;
+  const wh = curWh(); if (!wh) return toast(t('noWh'), true);
+  if (!SEL && !op0) return toast(t('noM'), true);
+  const op = op0 || { a: 'add', st: ST.st, id: uid(), wh: wh, code: SEL[0], packs: num($('pk').value), loose: num($('ls').value), exp: $('ex') ? $('ex').value : '' };
+  if (!op.packs && !op.loose) return toast(t('empty'), true);
+  if (force) op.force = true;
+  BUSY = true; if ($('sv')) $('sv').disabled = true;
+  try {
+    const r = await api('add', op, 15000);
+    if (r.warn) { BUSY = false; if ($('sv')) $('sv').disabled = false; return askDup(op, r.warn); }
+    if (r.err) { toast(r.msg || 'Ошибка', true); return; }
+    toast('✓ ' + t('saved') + ': ' + (r.rec ? r.rec.name + ' — ' + fmt(r.rec.pcs, 3) + (r.rec.m2 ? ' · ' + fmt(r.rec.m2, 2) + ' м²' : '') : ''));
+    if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success');
+    SEL = null; renderCount(); setTimeout(() => $('q') && $('q').focus(), 50);
+  } catch (e) {
+    const q = qGet(); q.push(op); qSet(q); toast('⏳ ' + t('queued')); SEL = null; renderCount();
+  } finally { BUSY = false; }
+}
+function askDup(op, warn) {
+  const m = modal('<h3>⚠ ' + t('already') + '</h3>' + warn.map(w => '<div class="kv"><span>' + esc(w.who) + ' · ' + esc(w.time) + '</span><b>' + fmt(w.packs, 3) + ' + ' + fmt(w.loose, 3) + ' = ' + fmt(w.pcs, 3) + '</b></div>').join('') +
+    '<button class="btn" id="dA">' + t('add') + '</button><button class="btn sec" id="dS">' + t('same') + '</button>');
+  m.querySelector('#dA').onclick = () => { m.remove(); saveCount(true, op); };
+  m.querySelector('#dS').onclick = () => { m.remove(); SEL = null; renderCount(); };
+}
+function showWarns() {
+  const all = LS.get('warns', []), w = all.filter(x => x.op.st === ST.st);
+  const m = modal('<h3>⚠ ' + t('decide') + '</h3>' + w.map((x, i) => { const r = byCode(x.op.code) || ['', x.op.code];
+    return '<div class="card"><b>' + esc(r[1]) + '</b><div class="mut">' + fmt(x.op.packs, 3) + ' + ' + fmt(x.op.loose, 3) + '</div>' +
+      x.warn.map(y => '<div class="mut">• ' + esc(y.who) + ' ' + esc(y.time) + ': ' + fmt(y.pcs, 3) + '</div>').join('') +
+      '<button class="btn sm" onclick="warnDo(' + i + ',1)">' + t('add') + '</button><button class="btn sm sec" onclick="warnDo(' + i + ',0)">' + t('same') + '</button></div>'; }).join(''));
+}
+async function warnDo(i, add) {
+  const all = LS.get('warns', []), mine = all.filter(x => x.op.st === ST.st), x = mine[i];
+  LS.set('warns', all.filter(y => y !== all.find(z => z.op.id === x.op.id) ));
+  closeModal(); qShow();
+  if (add) { const op = Object.assign({}, x.op, { force: true }); try { const r = await api('add', op); toast(r.ok ? '✓ ' + t('saved') : (r.msg || 'Ошибка'), !r.ok); } catch (e) { const q = qGet(); q.push(op); qSet(q); } }
+  renderCount();
+}
+async function mine(all) {
+  const m = modal('<h3>📋 ' + t('mine') + '</h3><div id="mn" class="center">…</div>');
+  const r = await api('mine', { st: ST.st, all: !!all });
+  const q = qGet().filter(o => o.st === ST.st && o.a === 'add');
+  const rows = q.map(o => { const c = byCode(o.code) || ['', o.code]; return '<div class="rec"><div class="x"><b class="st0">⏳ ' + esc(c[1]) + '</b><span class="mut">' + fmt(o.packs, 3) + ' + ' + fmt(o.loose, 3) + ' · ' + t('toSend') + '</span></div></div>'; })
+    .concat((r.recs || []).map(x => '<div class="rec"><div class="x"><b>' + esc(x.name) + ' <span class="mut">' + esc(x.size) + '</span></b><span class="mut">' + esc(x.whn) + ' · ' + esc(x.time) + (all ? ' · ' + esc(x.who) : '') + '<br>' +
+      fmt(x.packs, 3) + ' пач + ' + fmt(x.loose, 3) + ' = ' + fmt(x.pcs, 3) + (x.m2 ? ' · ' + fmt(x.m2, 2) + ' м²' : '') + '</span></div>' +
+      '<button class="btn sm sec" onclick="fixRec(\'' + x.id + '\',' + x.packs + ',' + x.loose + ')">✏️</button><button class="btn sm red" onclick="delRec(\'' + x.id + '\')">🗑</button></div>'));
+  m.querySelector('#mn').outerHTML = (ST.r.resp && !all ? '<button class="btn sm sec" onclick="closeModal();mine(1)">' + t('all') + '</button>' : '') + (rows.length ? rows.join('') : '<div class="center">' + t('none') + '</div>');
+}
+function fixRec(id, pk, ls) {
+  closeModal();
+  const m = modal('<h3>✏️ ' + t('edit') + '</h3><div class="row"><div><div class="lbl">' + t('packs') + '</div><input id="fpk" class="big" inputmode="decimal" value="' + pk + '"></div><div><div class="lbl">' + t('loose') + '</div><input id="fls" class="big" inputmode="decimal" value="' + ls + '"></div></div>' +
+    '<button class="btn" id="fok">' + t('save') + '</button><button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>');
+  m.querySelector('#fok').onclick = async () => {
+    const r = await api('fix', { st: ST.st, id: id, nid: uid(), packs: num($('fpk').value), loose: num($('fls').value) });
+    closeModal(); toast(r.ok ? '✓ ' + t('saved') : (r.msg || 'Ошибка'), !r.ok); mine();
+  };
+}
+async function delRec(id) { if (!confirm(t('sure'))) return; const r = await api('del', { st: ST.st, id: id }); closeModal(); toast(r.ok ? '✓' : (r.msg || 'Ошибка'), !r.ok); mine(); }
+function newModel() {
+  const food = ST.kind === 'food', units = food ? ['кг', 'шт', 'л', 'пачка'] : ['М2', 'шт', 'пачка', 'кг', 'л', 'м'];
+  const m = modal('<h3>➕ ' + t('nwTitle') + '</h3><div class="lbl">' + t('name') + '</div><input id="nn">' +
+    '<div class="row"><div><div class="lbl">' + t('size') + '</div><input id="nsz"></div><div><div class="lbl">' + t('perPack') + '</div><input id="npp" inputmode="decimal"></div></div>' +
+    '<div class="lbl">' + t('unit') + '</div><div class="chips" id="nu">' + units.map((u, i) => '<button class="chip' + (i ? '' : ' on') + '" onclick="this.parentNode.querySelectorAll(\'.chip\').forEach(c=>c.classList.remove(\'on\'));this.classList.add(\'on\')">' + u + '</button>').join('') + '</div>' +
+    '<div class="row"><div><div class="lbl">' + t('packs') + '</div><input id="npk" class="big" inputmode="decimal"></div><div><div class="lbl">' + t('loose') + '</div><input id="nls" class="big" inputmode="decimal"></div></div>' +
+    (food ? '<div class="lbl">' + t('exp') + '</div><input id="nex" type="date">' : '') +
+    '<label class="btn sec" style="text-align:center">' + t('photo') + ' <span id="nph"></span><input id="nf" type="file" accept="image/*" capture="environment" class="hide" onchange="$(\'nph\').textContent=\'✓\'"></label>' +
+    '<button class="btn" id="nok">' + t('save') + '</button><button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>');
+  m.querySelector('#nok').onclick = async () => {
+    const wh = curWh(); if (!wh) return toast(t('noWh'), true);
+    const op = { a: 'new', st: ST.st, id: uid(), wh: wh, packs: num($('npk').value), loose: num($('nls').value), exp: $('nex') ? $('nex').value : '',
+      nw: { name: $('nn').value.trim(), size: $('nsz').value.trim(), pack: num($('npp').value), unit: m.querySelector('#nu .on').textContent } };
+    if (op.nw.name.length < 2) return toast(t('name') + '?', true);
+    if (!op.packs && !op.loose) return toast(t('empty'), true);
+    const f = $('nf').files[0];
+    $('nok').disabled = true; $('nok').textContent = t('upload');
+    try { if (f) op.photo = (await shrink(f, 1280, 300000)).b64; } catch (e) {}
+    try { const r = await api('new', op, 40000); closeModal(); toast(r.ok ? '✓ ' + t('saved') + ' (' + r.code + ')' : (r.msg || 'Ошибка'), !r.ok); if (r.ok) { ST.cv = ''; await loadCat(); renderCount(); } }
+    catch (e) { delete op.photo; const q = qGet(); q.push(op); qSet(q); closeModal(); toast('⏳ ' + t('queued')); }
+  };
+}
+
+/* ---------- КАТАЛОГ ---------- */
+let CARD = null;
+function renderCat() {
+  $('main').innerHTML = '<div class="lbl">' + t('find') + '</div><input id="cq" autocomplete="off" placeholder="KCM 1840, 60/60…" oninput="$(\'csug\').innerHTML=sugHtml(search(this.value),\'openCard\')"><div id="csug"></div><div id="card"></div>';
+  if (CARD) drawCard();
+}
+async function openCard(code) {
+  $('csug').innerHTML = ''; $('cq').value = ''; $('card').innerHTML = '<div class="center">…</div>';
+  const r = await api('card', { st: ST.st, code: code });
+  if (r.err) { $('card').innerHTML = '<div class="banner">' + esc(r.msg) + '</div>'; return; }
+  CARD = r; drawCard();
+}
+function drawCard() {
+  const c = CARD, w = (c.where || '').split(/\s*,\s*/), s = (c.style || '').split(/\s*,\s*/);
+  const ch = (list, on, key) => list.ru.map((x, i) => '<button class="chip' + (on.indexOf(x) >= 0 ? ' on' : '') + '" onclick="tgl(\'' + key + '\',\'' + x + '\')">' + esc(list[L][i]) + '</button>').join('');
+  const med = c.media.map(m => '<div class="th" onclick="mediaMenu(\'' + m.id + '\')">' + (m.thumb ? '<img src="data:image/jpeg;base64,' + m.thumb + '">' : '<div class="ph">' + (m.type === 'видео' ? '🎥' : '🖼') + '</div>') +
+    (m.main ? '<em>' + esc(m.main) + '</em>' : '') + '<small>' + esc(m.who) + '</small></div>').join('');
+  $('card').innerHTML = '<div class="card"><h3>' + esc(c.name) + '</h3><div class="mut">' + esc([c.size, c.pack ? c.pack + ' ' + t('mins') + '/пач' : '', c.cat, '№ ' + c.code].filter(Boolean).join(' · ')) + '</div>' +
+    (c.price !== '' ? '<div class="kv"><span>' + t('price') + '</span><b>' + fmt(c.price) + ' ' + esc(c.cur || '') + (c.punit ? ' / ' + esc(c.punit) : '') + '</b></div>' : '') +
+    (c.aprice !== '' ? '<div class="kv"><span>🏷 ' + t('promo') + ' ' + esc(c.ato) + '</span><b>' + fmt(c.aprice) + '</b></div>' : '') +
+    (c.etq !== '' ? '<div class="kv"><span>' + t('stock') + '</span><b>' + fmt(c.etq, 2) + ' ' + esc(c.unit) + '</b></div>' : '') +
+    '<div class="lbl">' + (c.ph1 ? '✅' : '⬜') + ' ' + t('main1') + ' · ' + (c.ph2 ? '✅' : '⬜') + ' ' + t('main2') + ' · ' + (c.vid ? '✅' : '⬜') + ' ' + t('mainV') + '</div>' +
+    '<div class="thumbs">' + (med || '<div class="mut">—</div>') + '</div>' +
+    '<label style="display:flex;gap:10px;align-items:center;margin:10px 0"><input type="checkbox" id="intr" style="width:26px;height:26px"> ' + t('interior') + '</label>' +
+    '<div class="row"><label class="btn sec" style="text-align:center">' + t('photoB') + '<input type="file" accept="image/*" capture="environment" class="hide" onchange="upPhoto(this)"></label>' +
+    '<label class="btn sec" style="text-align:center">' + t('video') + '<input type="file" accept="video/*" capture="environment" class="hide" onchange="upVideo(this)"></label></div>' +
+    '<label class="btn sec" style="text-align:center">' + t('gallery') + '<input type="file" accept="image/*,video/*" multiple class="hide" onchange="upGallery(this)"></label>' +
+    '<div id="upr"></div>' +
+    '<div class="lbl">' + t('where') + '</div><div class="chips">' + ch(WHERE, w, 'where') + '</div>' +
+    '<div class="lbl">' + t('style') + '</div><div class="chips">' + ch(STYLE, s, 'style') + '</div></div>';
+}
+async function tgl(key, v) {
+  const cur = (CARD[key] || '').split(/\s*,\s*/).filter(Boolean), i = cur.indexOf(v);
+  if (i >= 0) cur.splice(i, 1); else cur.push(v);
+  CARD[key] = cur.join(', '); drawCard();
+  const r = await api('cardset', { st: ST.st, code: CARD.code, [key]: CARD[key] });
+  if (!r.ok) toast(r.msg || 'Ошибка', true);
+}
+function mediaMenu(id) {
+  const m = CARD.media.find(x => x.id === id); if (!m) return;
+  const own = CARD.canMain, vid = m.type === 'видео';
+  let h = '<h3>' + (vid ? '🎥' : '🖼') + ' ' + esc(m.who) + ' · ' + esc(m.at) + '</h3>' + (m.thumb ? '<img src="data:image/jpeg;base64,' + m.thumb + '" style="width:100%;border-radius:12px">' : '');
+  if (own) h += vid ? '<button class="btn" onclick="mAct(\'' + id + '\',\'vid\')">' + t('mkMain') + ' — ' + t('mainV') + '</button>'
+    : '<button class="btn" onclick="mAct(\'' + id + '\',\'ph1\')">' + t('mkMain') + ' — ' + t('main1') + '</button><button class="btn sec" onclick="mAct(\'' + id + '\',\'ph2\')">' + t('mkMain') + ' — ' + t('main2') + '</button>';
+  if (own || (!m.main && m.mine)) h += '<button class="btn red" onclick="mAct(\'' + id + '\',\'del\')">' + t('del') + '</button>';
+  h += '<button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>';
+  modal(h);
+}
+async function mAct(id, act) { if (act === 'del' && !confirm(t('sure'))) return; closeModal(); const r = await api('media', { st: ST.st, code: CARD.code, id: id, act: act }); toast(r.ok ? '✓' : (r.msg || 'Ошибка'), !r.ok); openCard(CARD.code); }
+// фото: ~300 КБ + превью 320 px
+function shrink(file, max, target) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      let q = 0.85, d = cv.toDataURL('image/jpeg', q);
+      while (d.length * 0.75 > target && q > 0.35) { q -= 0.1; d = cv.toDataURL('image/jpeg', q); }
+      const tk = 320 / Math.max(cv.width, cv.height), tc = document.createElement('canvas');
+      tc.width = Math.round(cv.width * tk); tc.height = Math.round(cv.height * tk); tc.getContext('2d').drawImage(cv, 0, 0, tc.width, tc.height);
+      URL.revokeObjectURL(u);
+      ok({ b64: d.split(',')[1], thumb: tc.toDataURL('image/jpeg', 0.7).split(',')[1] });
+    };
+    img.onerror = () => bad(new Error('не картинка')); img.src = u;
+  });
+}
+function prog(txt, p) { $('upr').innerHTML = '<div class="mut">' + esc(txt) + '</div><div class="prog"><i style="width:' + Math.round((p || 0) * 100) + '%"></i></div>'; }
+async function upPhoto(inp, f0) {
+  const f = f0 || inp.files[0]; if (!f) return;
+  prog(t('upload'), 0.3);
+  try { const s = await shrink(f, 1600, 300000); prog(t('upload'), 0.7);
+    const r = await api('photo', { st: ST.st, code: CARD.code, b64: s.b64, thumb: s.thumb, interior: $('intr').checked }, 60000);
+    toast(r.ok ? '✓ ' + (r.main || t('saved')) : (r.msg || 'Ошибка'), !r.ok);
+  } catch (e) { toast(String(e.message || e), true); }
+  if (!f0) openCard(CARD.code);
+}
+async function upGallery(inp) { const fs = Array.from(inp.files); for (const f of fs) { if (/^video/.test(f.type)) await upVideo(null, f); else await upPhoto(null, f); } openCard(CARD.code); }
+// видео: 720p до 60 с (MediaRecorder); не умеет — как есть (до 60 МБ). Кусками по 2 МБ.
+async function upVideo(inp, f0) {
+  const f = f0 || inp.files[0]; if (!f) return;
+  let blob = f, thumb = '';
+  try { const r = await squeeze(f); blob = r.blob; thumb = r.thumb; } catch (e) { console.log(e); }
+  if (blob.size > 60 * 1024 * 1024) { toast('Видео больше 60 МБ', true); return; }
+  try {
+    const b = await api('vbegin', { st: ST.st, code: CARD.code, size: blob.size, mime: blob.type || 'video/mp4', interior: $('intr').checked });
+    if (!b.ok) throw new Error(b.msg);
+    const buf = new Uint8Array(await blob.arrayBuffer()), n = Math.ceil(buf.length / b.chunk);
+    for (let i = 0; i < n; i++) {
+      prog(t('upload') + ' ' + (i + 1) + '/' + n, (i + 1) / n);
+      const part = buf.subarray(i * b.chunk, (i + 1) * b.chunk);
+      let s = ''; for (let j = 0; j < part.length; j += 0x8000) s += String.fromCharCode.apply(null, part.subarray(j, j + 0x8000));
+      const r = await api('vchunk', { st: ST.st, up: b.up, i: i, b64: btoa(s), thumb: i === n - 1 ? thumb : '' }, 120000);
+      if (!r.ok) throw new Error(r.msg);
+      if (r.done) toast('✓ ' + (r.main || t('saved')));
+    }
+  } catch (e) { toast(String(e.message || e), true); }
+  if (!f0) openCard(CARD.code);
+}
+function squeeze(file) {
+  return new Promise((ok, bad) => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = URL.createObjectURL(file);
+    v.onloadedmetadata = () => {
+      const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), cv = document.createElement('canvas');
+      cv.width = Math.round(v.videoWidth * k / 2) * 2; cv.height = Math.round(v.videoHeight * k / 2) * 2;
+      const g = cv.getContext('2d');
+      const grab = () => { const tc = document.createElement('canvas'), tk = 320 / Math.max(cv.width, cv.height); tc.width = cv.width * tk; tc.height = cv.height * tk; tc.getContext('2d').drawImage(v, 0, 0, tc.width, tc.height); return tc.toDataURL('image/jpeg', 0.7).split(',')[1]; };
+      if (!window.MediaRecorder || !cv.captureStream || (file.size < 15e6 && v.duration <= 60)) {
+        v.currentTime = Math.min(0.5, v.duration / 2); v.onseeked = () => ok({ blob: file, thumb: grab() }); return;
+      }
+      const mime = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const rec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 1500000 }), parts = [];
+      rec.ondataavailable = e => e.data.size && parts.push(e.data);
+      let thumb = '';
+      rec.onstop = () => ok({ blob: new Blob(parts, { type: (mime || 'video/webm').split(';')[0] }), thumb: thumb });
+      const draw = () => { if (v.paused || v.ended || v.currentTime >= 60) { if (rec.state !== 'inactive') rec.stop(); return; }
+        g.drawImage(v, 0, 0, cv.width, cv.height); if (!thumb && v.currentTime > 0.3) thumb = grab();
+        prog(t('compress') + ' ' + Math.round(v.currentTime) + ' / ' + Math.round(Math.min(60, v.duration)) + ' с', v.currentTime / Math.min(60, v.duration)); requestAnimationFrame(draw); };
+      rec.start(1000); v.play().then(draw).catch(bad);
+    };
+    v.onerror = () => bad(new Error('видео не открылось'));
+  });
+}
+
+/* ---------- УПРАВЛЕНИЕ (ответственный, владелец) ---------- */
+async function renderMng() {
+  $('main').innerHTML = '<div class="center">…</div>';
+  const [run, ppl, nm] = await Promise.all([api('run', { st: ST.st }), api('ppl', { st: ST.st }), api('newlist', { st: ST.st })]);
+  ST.run = run.running ? run.n : 0;
+  let h = '<div class="card"><h3>🧮 ' + (run.running ? t('run') + run.n : (L === 'uz' ? 'Sanash boshlanmagan' : 'Пересчёт не идёт')) + '</h3>';
+  if (run.n) h += '<div class="mut">' + esc(run.at) + ' · ' + esc(run.by) + '</div><div class="kv"><span>' + t('recs') + '</span><b>' + run.recs + '</b></div>' +
+    run.people.map(p => '<div class="kv"><span>' + esc(p.name) + '</span><b>' + p.n + '</b></div>').join('') +
+    ST.wh.map(w => run.wh[w.n] ? '<div class="kv"><span>' + esc(w.name) + '</span><b>' + run.wh[w.n] + '</b></div>' : '').join('');
+  h += run.running ? '<button class="btn red" onclick="runDo(\'finish\')">' + t('finish') + '</button>' : '<button class="btn" onclick="runDo(\'start\')">' + t('start') + '</button>';
+  h += '</div><div class="card"><h3>👥 ' + t('people') + '</h3>' + (ppl.ppl || []).map(p => {
+    const b = p.st === 'ждёт' ? ['cnt', 'cc', 'cat', 'no'] : p.st === 'допущен' ? (p.resp ? (ME.owner ? ['unresp'] : []) : ['off'].concat(ME.owner ? ['resp'] : [])) : ['cnt', 'cc'];
+    const lbl = { cnt: t('letCnt'), cc: t('letCc'), cat: t('letCat'), no: t('no'), off: t('off'), resp: '⭐ ' + t('resp'), unresp: '✖ ' + t('resp') };
+    return '<div class="rec"><div class="x"><b>' + esc(p.name) + (p.resp ? ' ⭐' : '') + '</b><span class="mut">' + esc(p.st === 'ждёт' ? t('pend') : p.st) + (p.st === 'допущен' ? ' · ' + [p.cnt ? t('letCnt') : '', p.cat ? t('letCat') : ''].filter(Boolean).join(', ') : '') + '</span><br>' +
+      b.map(k => '<button class="btn sm ' + (k === 'no' || k === 'off' ? 'red' : k === 'cnt' || k === 'cc' ? '' : 'sec') + '" onclick="pplDo(\'' + p.tg + '\',\'' + k + '\')">' + lbl[k] + '</button>').join('') + '</div></div>';
+  }).join('') + '</div>';
+  h += '<div class="card"><h3>🆕 ' + t('newm') + ' (' + (nm.list || []).length + ')</h3>' + (nm.list || []).map(x => '<div class="rec"><div class="x"><b>' + esc(x.name) + ' ' + esc(x.size) + '</b><span class="mut">' + esc(x.code) + ' · ' + esc(x.who) + ' · ' + esc(x.at) + '</span><br>' +
+    '<button class="btn sm" onclick="nmDo(\'' + x.code + '\',\'ok\')">' + t('ok') + '</button><button class="btn sm sec" onclick="nmSame(\'' + x.code + '\')">' + t('isSame') + '</button><button class="btn sm red" onclick="nmDo(\'' + x.code + '\',\'no\')">' + t('reject') + '</button></div></div>').join('') + '</div>';
+  h += '<button class="btn sec" onclick="missing()">📷 ' + t('missing') + '</button>';
+  $('main').innerHTML = h;
+}
+async function runDo(a) { if (!confirm(t(a === 'start' ? 'start' : 'finish') + '?')) return; const r = await api(a, { st: ST.st }, 120000); toast(r.ok ? '✓ ' + (r.text || '') : (r.msg || 'Ошибка'), !r.ok); renderMng(); }
+async function pplDo(tg, set) { const r = await api('pplset', { st: ST.st, tg: tg, set: set }); toast(r.ok ? '✓' : (r.msg || 'Ошибка'), !r.ok); renderMng(); }
+async function nmDo(code, act, to) { const r = await api('newdec', { st: ST.st, code: code, act: act, to: to }); toast(r.ok ? '✓' : (r.msg || 'Ошибка'), !r.ok); if (r.ok) { ST.cv = ''; await loadCat(); } renderMng(); }
+function nmSame(code) {
+  const m = modal('<h3>' + t('isSame') + '</h3><input id="sq" placeholder="…" oninput="$(\'ssug\').innerHTML=sugHtml(search(this.value),\'nmPick\')"><div id="ssug"></div>');
+  window.nmPick = c => { m.remove(); nmDo(code, 'same', c); };
+}
+async function missing() {
+  const m = modal('<h3>📷 ' + t('missing') + '</h3><div id="ms" class="center">…</div>');
+  const r = await api('missing', { st: ST.st });
+  const blk = (ttl, o) => '<div class="lbl">' + ttl + ': <b>' + o.n + '</b></div>' + o.top.map(x => '<div class="mut">• ' + esc(x) + '</div>').join('');
+  m.querySelector('#ms').outerHTML = blk(L === 'uz' ? 'Suratsiz' : 'Без фото', r.photo) + blk(L === 'uz' ? 'Videosiz' : 'Без видео', r.video) + blk(L === 'uz' ? 'Narxsiz' : 'Без цены', r.price);
+}
+
+/* ---------- DEMO (без сервера, для снимков) ---------- */
+let DEMO_DB = null;
+function demoApi(a, b) {
+  if (!DEMO_DB) {
+    const cat = [];
+    const nm = ['KCM 1840 A', 'KCM 1840 B', 'KCM 2633 A', 'RSC LUNARIS IV', 'Lux Granit 6001', 'Orient 506 A', 'Ceresit CM 11', 'Затирка Ceresit CE 40', 'Ламинат Таркет 33/8', 'KREA I 36 E 2005'];
+    nm.forEach((n, i) => cat.push([String(10560 + i), n, i < 6 ? (i % 2 ? '60/60' : '30/60') : '', i < 6 ? (i % 2 ? 4 : 8) : 1, i < 6 ? (i % 2 ? 0.36 : 0.18) : '', i < 6 ? 'М2' : 'шт', i < 6 ? 'Плитка' : 'Сухие смеси', i % 3 ? 1 : 0, 0, '', '']));
+    DEMO_DB = { cat: cat, recs: [{ id: 'd1', wh: 1, whn: 'KAFEL', code: '10560', name: 'KCM 1840 A', size: '30/60', packs: 9, loose: 0, pcs: 72, m2: 12.96, who: 'Акмал', time: '06.12.2026 10:15', st: 'действует' }] };
+  }
+  const D = DEMO_DB, st = Q.get('st') || 'kafel';
+  const p = new Promise(ok => setTimeout(() => ok(x()), 200));
+  function x() {
+    if (a === 'me') return { ok: true, owner: Q.get('own') === '1', stores: [
+      { st: 'kafel', name: 'B KAFEL', kind: 'tile', r: { cnt: true, cat: true, resp: Q.get('own') === '1' || Q.get('resp') === '1', owner: Q.get('own') === '1' }, run: Q.get('run') === '0' ? 0 : 3, wh: [{ n: 1, name: 'KAFEL' }, { n: 2, name: 'База' }, { n: 3, name: 'Декор склад' }, { n: 4, name: 'Склад 4' }, { n: 5, name: 'Склад 5' }, { n: 6, name: 'Склад 6' }], lastWh: 1, cv: '1' },
+      { st: 'magazin', name: 'BINOKOR M', kind: 'tile', r: { cnt: true, cat: true, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' },
+      { st: 'food', name: 'B FOOD', kind: 'food', r: { cnt: true, cat: false, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' }].filter(s => Q.get('one') !== '1' || s.st === 'kafel') };
+    if (a === 'cat') return { ok: true, v: '1', rows: JSON.stringify(D.cat) };
+    if (a === 'add') {
+      const same = D.recs.filter(r => r.code === String(b.code) && r.wh === b.wh);
+      if (same.length && !b.force) return { warn: same };
+      const m = D.cat.find(r => r[0] === String(b.code)), c = calcOf(m, b.packs, b.loose);
+      const rec = { id: b.id, wh: b.wh, whn: 'KAFEL', code: m[0], name: m[1], size: m[2], packs: b.packs, loose: b.loose, pcs: c.pcs, m2: c.m2, who: 'Вы', time: 'сейчас' };
+      D.recs.unshift(rec); return { ok: true, rec: rec };
+    }
+    if (a === 'mine') return { ok: true, recs: D.recs };
+    if (a === 'run') return { ok: true, running: Q.get('run') !== '0', n: 3, at: '06.12.2026 09:00', by: 'Бобур', recs: 214, people: [{ name: 'Акмал', n: 71 }, { name: 'Сардор', n: 64 }, { name: 'Дилшод', n: 51 }, { name: 'Жасур', n: 28 }], wh: { 1: 120, 2: 70, 3: 24 } };
+    if (a === 'ppl') return { ok: true, ppl: [{ tg: '1', name: 'Новый продавец', st: 'ждёт' }, { tg: '2', name: 'Акмал', st: 'допущен', cnt: true, cat: true }, { tg: '3', name: 'Сардор', st: 'допущен', cnt: true }, { tg: '4', name: 'Бобур', st: 'допущен', cnt: true, cat: true, resp: true }] };
+    if (a === 'newlist') return { ok: true, list: [{ code: 'НОВ-0082', name: 'Плитка без коробки', size: '60/120', who: 'Сардор', at: '06.12 11:02' }] };
+    if (a === 'card') return { ok: true, code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2', cat: 'Плитка', price: 85000, cur: 'сум', punit: 'м²', aprice: 79000, ato: '15.12.2026', etq: 431.1, where: 'ванная, стена', style: 'мрамор', ph1: true, ph2: false, vid: false, canMain: Q.get('own') === '1',
+      media: [{ id: 'm1', type: 'фото', main: 'Фото 1', who: 'Акмал', at: '06.12', thumb: '' }, { id: 'm2', type: 'фото', main: '', who: 'Сардор', at: '06.12', thumb: '' }, { id: 'm3', type: 'видео', main: '', who: 'Акмал', at: '06.12', thumb: '' }] };
+    if (a === 'missing') return { ok: true, photo: { n: 1840, top: ['RSC LUNARIS IV 30/60 — 431,1 М2', 'KCM 1840 A 30/60 — 201,4 М2'] }, video: { n: 2010, top: [] }, price: { n: 12, top: [] } };
+    return { ok: true };
+  }
+  return p;
+}
+boot();
+</script>
+</body>
+</html>
