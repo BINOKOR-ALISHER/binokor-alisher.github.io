@@ -439,7 +439,7 @@ Object.assign(I18N.uz.exact, {
   'Сначала логин фирмы — его даёт администратор.': 'Avval firma logini — uni administrator beradi.',
   'Нет фирмы с таким логином. Проверьте логин (его даёт владелец программы).': "Bunday login yo'q. Loginni tekshiring (uni dastur egasi beradi).",
   'Слишком много неверных логинов — попробуйте через час.': "Noto'g'ri loginlar juda ko'p — bir soatdan keyin urinib ko'ring.",
-  'Учёт рабочего времени': 'Ish vaqti hisobi', 'Показать': "Ko'rsatish", 'Скрыть': 'Yashirish', '← Назад': '← Orqaga',
+  'Учёт рабочего времени': 'Ish vaqti hisobi', 'Имя, телефон, оклад, время прихода и ухода': 'Ism, telefon, maosh, kelish va ketish vaqti', 'Нет отметок за неделю': "Hafta davomida belgilar yo'q", 'Показать': "Ko'rsatish", 'Скрыть': 'Yashirish', '← Назад': '← Orqaga',
   'Выйти и забыть эту фирму': 'Chiqish va bu firmani unutish', 'на компьютере — вход владельца на экране входа': 'kompyuterda — kirish ekranidagi egasi kirishi',
   'Новый разовый код для первого пароля — придёт вам в Гулдан вместе с готовым сообщением клиенту (ссылка с логином). Дальше?': "Birinchi parol uchun yangi bir martalik kod — Guldanga mijozga tayyor xabar (login bilan havola) bilan keladi. Davom etilsinmi?"
 });
@@ -549,12 +549,13 @@ body.out .tabs, body.out .side, body.out .top .store { display: none !important;
 body:has(.auth) .top { display: none; }
 .auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
 .auth-brand { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; overflow: hidden;
-  background: radial-gradient(ellipse 60% 50% at 50% 46%, rgba(212, 169, 84, .17), rgba(212, 169, 84, .05) 45%, transparent 72%), #0C0C0E; }
+  background: radial-gradient(ellipse 78% 62% at 50% 46%, rgba(212, 169, 84, .24), rgba(212, 169, 84, .07) 48%, transparent 76%), #0C0C0E; }
 .auth-brand::after { content: ''; position: absolute; right: 0; top: 12%; bottom: 12%; width: 1px; background: linear-gradient(transparent, rgba(212, 169, 84, .35), transparent); }
-.auth-brand .az { width: 168px; height: 168px; filter: drop-shadow(0 0 34px rgba(212, 169, 84, .38)); }
-.wm { margin-top: 30px; padding-left: .36em; font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: .36em; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+/* 06.12: знак ~380 px на 1920×1080, VAQTIDA ~78 % левой половины — размеры от ширины (и высоты) экрана */
+.auth-brand .az { width: min(19.8vw, 40vh); height: min(19.8vw, 40vh); filter: drop-shadow(0 0 70px rgba(212, 169, 84, .5)) drop-shadow(0 0 22px rgba(212, 169, 84, .35)); }
+.wm { margin-top: clamp(26px, 2.9vw, 60px); padding-left: .36em; font-weight: 700; font-size: 5.1vw; text-shadow: 0 0 60px rgba(212, 169, 84, .28); line-height: 1; letter-spacing: .36em; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent;
   user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: default; }
-.tagl { margin-top: 16px; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; color: var(--mut); font-weight: 600; text-align: center; }
+.tagl { margin-top: clamp(16px, 1.9vw, 38px); font-size: clamp(14px, 1.35vw, 28px); letter-spacing: .26em; text-transform: uppercase; color: var(--mut); font-weight: 600; text-align: center; }
 .auth-side { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 28px; gap: 18px; }
 .auth-card { width: 100%; max-width: 420px; background: rgba(28, 27, 26, .78); border: 1px solid rgba(212, 169, 84, .22); border-radius: 24px; padding: 36px 32px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
 .auth-card h1 { font-size: 30px; }
@@ -572,7 +573,7 @@ body:has(.auth) .top { display: none; }
   .auth-brand { padding: 4px 0 26px; background: radial-gradient(ellipse 70% 60% at 50% 38%, rgba(212, 169, 84, .15), transparent 70%); overflow: visible; }
   .auth-brand::after { display: none; }
   .auth-brand .az { width: 78px; height: 78px; filter: drop-shadow(0 0 20px rgba(212, 169, 84, .35)); }
-  .wm { margin-top: 14px; font-size: 24px; }
+  .wm { margin-top: 14px; font-size: 24px; text-shadow: none; }
   .tagl { margin-top: 9px; font-size: 10.5px; letter-spacing: .22em; }
   .auth-side { padding: 0; }
   .auth-card { padding: 26px 20px 22px; border-radius: 22px; }
@@ -588,7 +589,9 @@ body:has(.auth) .top { display: none; }
 @media (pointer: coarse) { .eye { width: 44px; height: 44px; right: 1px; } }
 
 /* каркас: компьютер — меню слева; телефон — вкладки снизу */
-.side { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; padding: 28px 18px; background: #0C0C0E; display: flex; flex-direction: column; gap: 4px; }
+.side { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; padding: 28px 18px; background: #0C0C0E; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+.side .sep { height: 1px; margin: 10px 8px; background: rgba(212, 169, 84, .16); flex: none; }
+.side .nav.rare { padding-top: 9px; padding-bottom: 9px; font-size: 14px; }
 .side .logo { height: 34px; margin: 0 8px 30px; }
 .side .store { margin: -18px 8px 26px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mut); }
 .nav { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--mut); padding: 12px 12px; border-radius: 12px; text-align: left; cursor: pointer; font-weight: 600; }
@@ -597,7 +600,11 @@ body:has(.auth) .top { display: none; }
 .nav.on svg { color: var(--g2); }
 .nav .dot { margin-left: auto; min-width: 20px; height: 20px; border-radius: 10px; background: var(--g2); color: #111; font-size: 11px; font-weight: 800; display: grid; place-items: center; padding: 0 6px; }
 .side .foot { margin-top: auto; font-size: 12px; color: var(--mut2); padding: 0 8px; }
-.main { margin-left: 248px; padding: 34px 44px 60px; max-width: 1240px; }
+.main { margin-left: 248px; padding: 34px 40px 60px; }
+.main.nar > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+/* «Загружаю…» при открытии — по центру экрана */
+.main > .load:only-child { position: fixed; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 0; pointer-events: none; }
+@media (min-width: 900px) { .sub-dup { display: none !important; } }
 .top { display: none; }
 .tabs { display: none; }
 @media (max-width: 899px) {
@@ -668,6 +675,7 @@ h2 { font-size: 20px; font-weight: 700; margin: 34px 0 14px; }
 .wk .c { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 2px; }
 .wk .g { background: var(--gold); border-radius: 3px 3px 0 0; } .wk .r { background: rgba(180, 87, 76, .55); border-radius: 3px 3px 0 0; }
 .wk .r + .g { border-radius: 0; }
+.wk0 { height: 92px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--mut2); font-size: 13px; margin: 12px 0 10px; }
 .wkl { display: flex; gap: 7px; padding-bottom: 10px; } .wkl span { flex: 1; text-align: center; font-size: 10px; color: var(--mut2); line-height: 1.2; }
 .wkl span b { display: block; color: var(--mut); font-size: 10.5px; }
 @media (max-width: 1180px) { .tday { grid-template-columns: repeat(3, minmax(0, 1fr)); } .scol { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -747,6 +755,8 @@ label.f > small, div.f > small { display: block; font-size: 11.5px; color: var(-
 .inp { width: 100%; background: var(--card2); border: 0; border-radius: 12px; padding: 12px 14px; outline: none; box-shadow: inset 0 0 0 1px transparent; -webkit-appearance: none; appearance: none; min-height: 46px; }
 .inp:disabled { opacity: .55; }
 .inp:focus { box-shadow: inset 0 0 0 1px var(--g2); }
+.inp:-webkit-autofill, .inp:-webkit-autofill:hover, .inp:-webkit-autofill:focus, .inp:autofill { -webkit-text-fill-color: var(--tx); caret-color: var(--tx); -webkit-box-shadow: 0 0 0 1000px var(--card2) inset; box-shadow: 0 0 0 1000px var(--card2) inset; transition: background-color 99999s ease-out 0s; }
+.inp:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px var(--card2) inset, inset 0 0 0 1px var(--g2); box-shadow: 0 0 0 1000px var(--card2) inset, inset 0 0 0 1px var(--g2); }
 select.inp { background-image: linear-gradient(45deg, transparent 50%, var(--g2) 50%), linear-gradient(135deg, var(--g2) 50%, transparent 50%); background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
 .inp::-webkit-calendar-picker-indicator { filter: invert(.75) sepia(1) saturate(3) hue-rotate(5deg); }
 .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
@@ -853,6 +863,10 @@ body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { ma
   <symbol id="i-sum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-adv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19M7 15h3"/></symbol>
   <symbol id="i-set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></symbol>
+  <symbol id="i-dev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
 </svg>
 
@@ -865,7 +879,13 @@ body.emp .side, body.emp .tabs { display: none !important; } body.emp .main { ma
   <button class="nav" data-v="month"><svg><use href="#i-sum"/></svg>Итоги месяца</button>
   <button class="nav" data-v="adv"><svg><use href="#i-adv"/></svg>Авансы<span class="dot hid" id="advDotS"></span></button>
   <button class="nav" data-v="set"><svg><use href="#i-set"/></svg>Настройки</button>
-  <div class="foot" id="footS"></div>
+  <div class="sep"></div>
+  <button class="nav rare" data-v="sub"><svg><use href="#i-card"/></svg>Подписка</button>
+  <button class="nav rare hid" data-v="dev" id="navDev"><svg><use href="#i-dev"/></svg>Панель разработчика</button>
+  <button class="nav rare" data-a="changeStore"><svg><use href="#i-swap"/></svg>Сменить магазин</button>
+  <button class="nav rare" data-a="logout"><svg><use href="#i-exit"/></svg>Выйти</button>
+  <div class="sub-b hid" id="subS" style="margin-top:auto"></div>
+  <div class="foot" id="footS" style="margin-top:8px"></div>
 </aside>
 <header class="top"><svg class="logo" viewBox="0 0 760 200" style="width:96px"><use href="#logo"/></svg><div class="store" id="storeT">Vaqtida</div></header>
 <nav class="tabs">
@@ -1393,6 +1413,7 @@ function go(v, opt) {
     b.classList.toggle('on', on);
   });
   if (!opt.keep) window.scrollTo(0, 0);
+  $('main').classList.toggle('nar', !!NARROW_[v]);                    // списки и формы — до 1100 px по центру рабочей области
   if (v === 'today') return loadInit(drawToday);
   if (v === 'people') return loadInit(drawPeople);
   if (v === 'emp') { EMP = opt.id || EMP; return drawEmp(); }
@@ -1404,10 +1425,11 @@ function go(v, opt) {
   if (v === 'sub') return loadInit(drawSub);
   if (v === 'dev') return drawDev();
 }
-Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { go(b.dataset.v); }); });
+var NARROW_ = { set: 1, more: 1, sub: 1, dev: 1, adv: 1, marks: 1, emp: 1 };
+Array.prototype.forEach.call(document.querySelectorAll('.nav'), function (b) { b.addEventListener('click', function () { if (b.dataset.a) return window[b.dataset.a](); go(b.dataset.v); }); });
 function setD(r) {
   D = r; document.body.classList.remove('out');
-  $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store;
+  $('storeS').textContent = r.store; subDraw(); $('storeT').textContent = r.store; $('navDev').classList.toggle('hid', !OWN());
   $('footS').textContent = 'Обновлено ' + r.now;
   var nq = (r.adv || 0) + (r.req || 0); ['advDotS', 'advDotT'].forEach(function (id) { $(id).textContent = nq; $(id).classList.toggle('hid', !nq); });
 }
@@ -1426,7 +1448,7 @@ function drawToday() {
   D.need.length && (h += '<div class="msg gold">Настройки ещё не заполнены: ' + esc(D.need.join(', ')) + '. <a href="#" onclick="go(\'set\');return false" style="color:inherit;font-weight:700">Открыть настройки →</a></div>');
   D.alerts.forEach(function (a) { h += '<div class="msg">⚑ ' + esc(a) + '</div>'; });
   D.adv && (h += '<div class="msg gold">Просьбы об авансе: ' + D.adv + ' — <a href="#" onclick="go(\'adv\');return false" style="color:inherit;font-weight:700">посмотреть</a></div>');
-  if (!c.length) h += '<div class="empty first"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход.</p>' + addBtns(true) + '</div>';
+  if (!c.length) h += '<div class="empty first"><svg><use href="#znak"/></svg><b>Добавьте первого сотрудника</b><p>' + (kasOn() && feat('kassa') ? 'Имя — буква в букву как в ХОДИМЛАР. Потом — оклад, приход и уход.' : 'Имя, телефон, оклад, время прихода и ухода') + '</p>' + addBtns(true) + '</div>';
   var byName = function (a, b) { return a.name < b.name ? -1 : 1; };
   var nm = function (id, name) { return '<button class="nmk" onclick="calOpen(\'' + id + '\')">' + esc(name) + '</button>'; };
   var row = function (l, r, cls) { return '<div class="br">' + l + '<span class="vv' + (cls ? ' ' + cls : '') + '">' + r + '</span></div>'; };
@@ -1451,7 +1473,8 @@ function sideCol() {
   var worst = L.filter(function (x) { return x.late; }).sort(function (a, b) { return b.lateMin - a.lateMin || b.late - a.late; }).slice(0, 3);
   var W = D.week || [], mx = Math.max.apply(null, W.map(function (w) { return w.ok + w.late + w.abs; }).concat([1]));
   var DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-  var wk = '<div class="wk">' + W.map(function (w) {
+  var wk0 = !W.some(function (w) { return w.ok + w.late + w.abs > 0; });
+  var wk = wk0 ? '<div class="wk0">Нет отметок за неделю</div>' : '<div class="wk">' + W.map(function (w) {
     var hr = Math.round((w.late + w.abs) / mx * 100), hg = Math.round(w.ok / mx * 100);
     return '<div class="c" title="' + ru(w.d) + ': вовремя ' + w.ok + ', опоздали ' + w.late + ', не было ' + w.abs + '">' +
       (hr ? '<div class="r" style="height:' + hr + '%"></div>' : '') + (hg ? '<div class="g" style="height:' + hg + '%"></div>' : '') + '</div>';
@@ -1459,7 +1482,7 @@ function sideCol() {
   var blk = function (t, body) { return '<div class="board"><div class="bh"><span>' + t + '</span></div>' + body + '</div>'; };
   var sr = (D.streaks || []).map(function (x) { return '<div class="br"><span><span class="star">🔥</span>' + nm(x.name) + '</span><span class="vv">' + x.n + ' ' + dWord(x.n) + '<small>подряд вовремя</small></span></div>'; }).join('');
   return blk('Лучшие месяца <small style="letter-spacing:0;text-transform:none;font-weight:600;color:var(--mut2)">· без опозданий</small>', (best.length || sr ? sr + best.map(function (x) { return '<div class="br"><span><span class="star">★</span>' + nm(x.name) + '</span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Пока нет' : 'Никого') + '</div>')) +
-    blk('Неделя', wk + '<div class="cleg" style="margin:0 0 10px"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:rgba(180,87,76,.55)"></i>опоздали, не было</span></div>') +
+    blk('Неделя', wk0 ? wk : wk + '<div class="cleg" style="margin:0 0 10px"><span><i style="background:var(--g2)"></i>вовремя</span><span><i style="background:rgba(180,87,76,.55)"></i>опоздали, не было</span></div>') +
     blk('Больше всего опозданий', worst.length ? worst.map(function (x) { return '<div class="br">' + nm(x.name) + '<span class="vv red">' + x.lateMin + ' мин<small>' + x.late + ' раз</small></span></div>'; }).join('') : '<div class="none">' + (D.emps.length ? 'Опозданий нет' : 'Никого') + '</div>');
 }
 
@@ -1996,7 +2019,7 @@ function drawSet() {
     });
   });
   h += qrSetHtml() + termSetHtml() + passHtml();
-  h += '<div style="position:sticky;bottom:90px;margin-top:18px"><button class="btn wide" id="sSave" onclick="setSave()">Сохранить настройки</button></div>';
+  h += '<div style="position:sticky;bottom:90px;margin-top:18px"><button class="btn wide" id="sSave" onclick="setSave()">Сохранить настройки</button></div>' + pcLink();
   $('main').innerHTML = h; qrSetDraw();
 }
 function termSetHtml() {
@@ -2078,25 +2101,28 @@ function subDraw() {
   var b = $('subS'); if (!b) return;
   var x = subInfo(); b.className = 'sub-b' + (x.cls ? ' ' + x.cls : ''); b.textContent = x.t;
 }
-function drawMore() {
+function pcLink() {
+  if (!OWN()) return '';
   var link = location.origin + location.pathname + (SID ? '?' + sidQ(SID) : '') + (KEY ? '#k=' + KEY : '');
+  return '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
+    (KEY ? '<small>со входом владельца, действует 7 дней — никому не пересылайте</small>' : '') +
+    '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
+}
+function drawMore() {
   var ic = function (i) { return '<div class="av"><svg style="width:20px;height:20px;color:#17140E"><use href="#' + i + '"/></svg></div>'; };
-  $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1>' + (D ? '<div class="sub-m">' + subHtml() + '</div>' : '') + '<div class="list" style="margin-top:18px">' +
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D ? D.store : '') + '</div><h1>Ещё</h1>' + (D ? '<div class="sub-m sub-dup">' + subHtml() + '</div>' : '') + '<div class="list" style="margin-top:18px">' +
     (feat('adv') ? '<div class="li" onclick="go(\'adv\')">' + ic('i-adv') + '<div class="t"><b>Авансы</b><small>просьбы и решения</small></div><div class="r">' + (D && D.adv ? D.adv : '') + '</div></div>'
       : '<div class="li lock" onclick="go(\'sub\')">' + ic('i-adv') + '<div class="t"><b>Авансы и споры</b><small>🔒 ' + lockTxt('adv') + '</small></div></div>') +
     '<div class="li" onclick="go(\'sub\')"><div class="av">💳</div><div class="t"><b>Подписка</b><small>' + esc(subInfo().t) + (D && D.vq ? ' · тариф «' + esc(D.vq.tarif) + '»' : '') + '</small></div></div>' +
     (OWN() ? '<div class="li" onclick="go(\'dev\')"><div class="av">⚙</div><div class="t"><b>Панель разработчика</b><small>фирмы-клиенты, тарифы, продление</small></div></div>' : '') +
     '<div class="li" onclick="go(\'set\')">' + ic('i-set') + '<div class="t"><b>Настройки</b><small>приход и уход, штрафы, терминал, пароль</small></div></div>' +
     '<div class="li" onclick="changeStore()"><div class="av off">⇄</div><div class="t"><b>Сменить магазин</b><small>сейчас: ' + esc(D ? D.store : storeName(SID)) + '</small></div></div>' +
-    '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : OSESS() ? 'забыть вход владельца (Google) на этом устройстве' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>' +
-    '<div class="lnkc"><button class="lnkb" onclick="copyLink()">Скопировать ссылку для компьютера</button>' +
-    '<small>' + (KEY ? 'со входом владельца, действует 7 дней — никому не пересылайте' : OSESS() ? 'на компьютере — вход владельца на экране входа' : 'по ней спросит пароль магазина') + '</small>' +
-    '<input id="lnk" value="' + esc(link) + '" readonly tabindex="-1" aria-hidden="true"></div>';
+    '<div class="li" onclick="logout()"><div class="av off">⏻</div><div class="t"><b>Выйти</b><small>' + (KEY ? 'забыть вход из Гулдана в этой вкладке' : OSESS() ? 'забыть вход владельца (Google) на этом устройстве' : 'на этом устройстве понадобится пароль') + '</small></div></div></div>';
 }
 function drawSub() {
   var v = D.vq || {}, x = subInfo();
-  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · логин ' + esc(D.firm) : '') + '</div><h1>Подписка</h1>' + subWarn() +
-    '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
+  $('main').innerHTML = '<div class="eyebrow">' + esc(D.store) + (D.firm ? ' · логин ' + esc(D.firm) : '') + '</div><h1>Подписка</h1><div class="sub-dup">' + subWarn() + '</div>' +
+    '<div class="set"><div class="h">Сейчас: тариф «' + esc(v.tarif || 'Про') + '»</div><div class="sub-b sub-dup' + (x.cls ? ' ' + x.cls : '') + '" style="margin-top:6px">' + esc(x.t) + '</div>' +
     (v.emps ? '<div class="help">Сотрудников по тарифу — до ' + v.emps + '.</div>' : '') +
     (v.paid && v.paid.till ? '<div class="msg ok" style="margin-top:10px">✅ Оплата получена, подписка до ' + esc(ru(v.paid.till)) + '</div>' : '') +
     // автооплата (Payme / Click): кнопка появится, когда владелец программы впишет ключи; счёт для оплаты = код фирмы
@@ -2237,7 +2263,7 @@ function devTar() {
   toast('Сохраняю…'); hostRun('devTarifs', [m], function (r) { toast(r.ok ? r.msg : r.error); if (r.ok) drawDev(); });
 }
 function copyLink() { var x = $('lnk'); x.select(); try { navigator.clipboard.writeText(x.value); } catch (e) { document.execCommand('copy'); } toast('Ссылка скопирована'); }
-// на компьютере «Ещё» — внизу левого меню (на телефоне оно в нижнем ряду)
+// на компьютере все пункты — в левом меню (06.12), «Ещё» — только на телефоне (нижний ряд)
 /* ══ Vaqtida: сотрудник входит сам (номер → код в Telegram), видит только своё; отметка по QR (камера в приложении + место + случайное селфи) ══ */
 var DEV = (function () { try { var d = localStorage.getItem('tbdev'); if (!/^[0-9a-f]{32}$/.test(d || '')) { d = ''; var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < 16; i++) d += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem('tbdev', d); } return d; } catch (e) { return 'f'.repeat(32); } })();
 function ESESS(v) { var k = 'tbe_' + SID; try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} return ''; }
@@ -2569,8 +2595,6 @@ function selfieShow(row) {
   run('selfie', row, function (r) { if ($('sfB')) $('sfB').innerHTML = r.ok ? '<img src="' + r.img + '" style="width:100%;border-radius:14px">' : '<div class="msg bad">' + esc(r.error) + '</div>'; });
 }
 
-(function () { var f = document.querySelector('.side .foot'); if (f) { var b = document.createElement('button'); b.className = 'nav'; b.dataset.v = 'more'; b.style.marginTop = 'auto'; b.innerHTML = '<svg><use href="#i-more"/></svg>Ещё'; b.onclick = function () { go('more'); }; f.parentNode.insertBefore(b, f);
-  var sb = document.createElement('div'); sb.className = 'sub-b hid'; sb.id = 'subS'; sb.style.marginTop = 'auto'; b.style.marginTop = '6px'; f.parentNode.insertBefore(sb, b); f.style.marginTop = '8px'; } })();
 
 qrOutside();
 if (OSESS() && !KEY) { if (!SID) useSid(TB_STORES[0].s); ownRenew(); }
