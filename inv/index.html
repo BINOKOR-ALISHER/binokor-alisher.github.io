@@ -95,6 +95,12 @@ const API = 'https://script.google.com/macros/s/AKfycbzZWIuFXIYowEWFgiid1Un13NxH
 const TG = window.Telegram && Telegram.WebApp;
 const Q = new URLSearchParams(location.search);
 const DEMO = Q.get('demo') === '1';
+const INIT = (function () {
+  if (TG && TG.initData) return TG.initData;
+  const m = /[#&]tg=([^&]+)/.exec(location.hash);
+  if (m) { const v = decodeURIComponent(m[1]); try { localStorage.setItem('inv_init', JSON.stringify(v)); history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return v; }
+  try { return JSON.parse(localStorage.getItem('inv_init') || '""'); } catch (e) { return ''; }
+})();
 const LS = { get(k, d) { try { const v = localStorage.getItem('inv_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('inv_' + k, JSON.stringify(v)); } catch (e) {} } };
 let L = LS.get('lang', (TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code === 'uz') ? 'uz' : 'ru');
@@ -107,7 +113,8 @@ const T = {
     add: 'Добавить (это другая партия)', same: 'Это то же самое — не записывать', edit: 'Исправить', del: 'Удалить', cancel: 'Отмена', none: 'Записей пока нет',
     nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
     shoot: 'Снять', recGo: '● Запись', recStop: '■ Стоп', retake: 'Переснять', useIt: 'Сохранить', flip: 'Сменить камеру', torch: 'Вспышка', camClose: 'Закрыть',
-    camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с',
+    camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с', camOff: 'Выключить камеру',
+    camHint: 'Чтобы не спрашивало каждый раз, откройте приложение в Chrome: ⋮ → Открыть в браузере. Там разрешение запоминается навсегда.', camExt: '🌐 Открыть в Chrome', camLater: 'Понятно',
     photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
     start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
     letCnt: 'Подсчёт', letCc: 'Подсчёт + каталог', letCat: 'Каталог', no: 'Нет', off: 'Убрать', resp: 'Ответственный', ok: 'Верно', isSame: 'Это уже есть (код)',
@@ -121,7 +128,8 @@ const T = {
     add: 'Qo‘shish (boshqa partiya)', same: 'Bu o‘sha — yozmaslik', edit: 'Tuzatish', del: 'O‘chirish', cancel: 'Bekor', none: 'Hali yozuv yo‘q',
     nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
     shoot: 'Suratga olish', recGo: '● Yozish', recStop: '■ To‘xtatish', retake: 'Qayta olish', useIt: 'Saqlash', flip: 'Kamerani almashtirish', torch: 'Chiroq', camClose: 'Yopish',
-    camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha',
+    camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha', camOff: 'Kamerani o‘chirish',
+    camHint: 'Har safar so‘ramasligi uchun ilovani Chrome’da oching: ⋮ → Brauzerda ochish. U yerda ruxsat bir marta beriladi.', camExt: '🌐 Chrome’da ochish', camLater: 'Tushunarli',
     photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
     start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
     letCnt: 'Sanash', letCc: 'Sanash + katalog', letCat: 'Katalog', no: 'Yo‘q', off: 'Olib tashlash', resp: 'Mas’ul', ok: 'To‘g‘ri', isSame: 'Bu bor (kod)',
@@ -145,7 +153,7 @@ async function api(a, b, timeout) {
   if (DEMO) return demoApi(a, b || {});
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), timeout || 25000);
   try {
-    const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ a: a, init: TG ? TG.initData : '' }, b || {})), signal: ctl.signal });
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ a: a, init: INIT }, b || {})), signal: ctl.signal });
     return await r.json();
   } finally { clearTimeout(tm); }
 }
@@ -188,7 +196,7 @@ window.addEventListener('online', qFlush);
 /* ---------- запуск ---------- */
 async function boot() {
   if (TG) { try { TG.ready(); TG.expand(); TG.setHeaderColor('#0f1420'); TG.setBackgroundColor('#0f1420'); } catch (e) {} }
-  if (!DEMO && !(TG && TG.initData)) { $('boot').textContent = t('open'); return; }
+  if (!DEMO && !INIT) { $('boot').textContent = t('open'); return; }
   try { ME = await api('me'); } catch (e) { $('boot').textContent = '⚠ ' + (e.message || e); return; }
   if (!ME || ME.err) { $('boot').textContent = (ME && ME.msg) || 'Ошибка'; return; }
   if (!ME.stores.length) { $('boot').innerHTML = esc(ME.pending && ME.pending.length ? t('wait') : t('noAccess')); return; }
@@ -234,7 +242,7 @@ async function loadCat() {
   CAT_IX = null;
 }
 function tab(x) { TAB = x; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.id === 'tb_' + x)); SEL = null;
-  if (x === 'count') renderCount(); else if (x === 'cat') renderCat(); else renderMng(); }
+  if (x === 'count') renderCount(); else if (x === 'cat') { renderCat(); camWarm(); } else renderMng(); }
 function toggleLang() { L = L === 'ru' ? 'uz' : 'ru'; LS.set('lang', L); if (ST) useStore(ST.st); }
 function toast(s, bad) { const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = s; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="sheet">' + html + '</div>'; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); return m; }
@@ -390,6 +398,7 @@ function drawCard() {
     '<label style="display:flex;gap:10px;align-items:center;margin:10px 0"><input type="checkbox" id="intr" style="width:26px;height:26px"> ' + t('interior') + '</label>' +
     '<div class="row"><button class="btn sec" id="cPh" onclick="camPhoto()">' + t('photoB') + '</button>' +
     '<button class="btn sec" id="cVd" onclick="camVideo()">' + t('video') + '</button></div>' +
+    '<button class="btn sm sec' + (csLive() ? '' : ' hide') + '" id="camOff" onclick="camOff()">⏻ ' + t('camOff') + '</button>' +
     (canGallery() ? '<label class="btn sec" id="cGal" style="text-align:center">' + t('gallery') + '<input type="file" accept="image/*,video/*" multiple class="hide" onchange="upGallery(this)"></label>' : '') +
     '<div id="upr"></div>' +
     '<div class="lbl">' + t('where') + '</div><div class="chips">' + ch(WHERE, w, 'where') + '</div>' +
@@ -513,7 +522,7 @@ function camOpen(mode, done) {
     '<div class="bt hide" id="cmR"><div class="pv"><button class="btn sec" id="cmRe">' + t('retake') + '</button><button class="btn" id="cmOk">' + t('useIt') + '</button></div></div>' +
     '<input type="file" id="cmIn" class="hide" accept="' + (vid ? 'video/*' : 'image/*') + '" capture="environment">';
   document.body.appendChild(d);
-  CAM = { mode: mode, done: done, facing: 'environment', stream: null, torch: false, rec: null, blob: null, thumb: '', url: '', tick: 0, t0: 0 };
+  CAM = { mode: mode, done: done, facing: CS ? CS.facing : 'environment', torch: false, rec: null, blob: null, thumb: '', url: '', tick: 0, t0: 0 };
   $('cmX').onclick = camClose;
   $('cmS').onclick = () => { if (!CAM || CAM.rec) return; CAM.facing = CAM.facing === 'environment' ? 'user' : 'environment'; camStart(); };
   $('cmF').onclick = camTorch;
@@ -523,24 +532,78 @@ function camOpen(mode, done) {
   $('cmIn').onchange = e => { const f = e.target.files[0], C = CAM; if (!f || !C) return; CAM = null; camKill(C); C.done(f); };   // запасной путь: видео пережмётся как раньше
   camStart();
 }
+/* Один поток камеры на сеанс (07.12, решение владельца — разрешение спрашивать один раз): getUserMedia — при первом входе в «Каталог»
+   (или при первом снимке), поток CS.stream переиспользуется для всех фото и видео; трек не останавливается после снимка —
+   только при выходе из приложения (pagehide) или кнопкой «Выключить камеру». Смена камеры 🔄 — новый поток. */
+let CS = null, CS_P = null, CS_WARM = false, CS_HINT = false;
+const csLive = () => !!(CS && CS.stream && CS.stream.getVideoTracks().some(x => x.readyState === 'live'));
+function camInTg() { return !!(TG && TG.initData); }
+async function camPerm() { try { if (navigator.permissions && navigator.permissions.query) return (await navigator.permissions.query({ name: 'camera' })).state; } catch (e) {} return ''; }
+function camGet(facing) {
+  facing = facing || 'environment';
+  if (csLive() && CS.facing === facing) return Promise.resolve(CS.stream);
+  if (CS_P && CS_P.facing === facing) return CS_P.p;
+  const p = (async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return null;
+    if (CS) camOff(true);
+    const st0 = await camPerm(), t0 = Date.now(), gum = c => navigator.mediaDevices.getUserMedia(c);
+    const v = { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+    let s = null;
+    try { s = await gum({ video: v, audio: true }); }              // со звуком (для видео) — один запрос на всё
+    catch (e) { try { s = await gum({ video: v }); } catch (e2) {} }  // микрофон не дали / нет — только камера
+    if (!s) return null;
+    // спросило ли снова? (в Telegram разрешение может не сохраняться) — второй раз → один раз подсказка «откройте в Chrome»
+    if (st0 === 'prompt' || Date.now() - t0 > 1800) { const n = LS.get('camAsks', 0) + 1; LS.set('camAsks', n); if (n >= 2) CS_HINT = true; }
+    CS = { stream: s, facing: facing, torch: false };
+    s.getVideoTracks().forEach(x => x.addEventListener('ended', camOffUi));
+    camOffUi();
+    return s;
+  })();
+  CS_P = { facing: facing, p: p };
+  p.finally(() => { if (CS_P && CS_P.p === p) CS_P = null; });
+  return p;
+}
+function camWarm() {
+  if (CS_WARM || !ST || !ST.r.cat) return; CS_WARM = true;
+  camGet(CS ? CS.facing : 'environment').then(() => { if (!CAM) camHintShow(); });
+}
+function camOff(keepUi) {
+  if (CAM && CAM.rec) return;
+  const C = CS; CS = null;
+  if (C && C.stream) C.stream.getTracks().forEach(x => x.stop());
+  if (!keepUi) camOffUi();
+}
+function camOffUi() { const b = $('camOff'); if (b) b.classList.toggle('hide', !csLive()); }
+window.addEventListener('pagehide', () => camOff(true));
+function camHintShow() {
+  if (!CS_HINT || !camInTg() || LS.get('camHint', 0)) return;
+  CS_HINT = false; LS.set('camHint', 1);
+  const m = modal('<h3>📷</h3><div style="font-size:17px;line-height:1.45">' + esc(t('camHint')) + '</div>' +
+    '<button class="btn" id="chExt">' + esc(t('camExt')) + '</button><button class="btn sec" id="chNo">' + esc(t('camLater')) + '</button>');
+  m.id = 'camHintM';
+  m.querySelector('#chExt').onclick = () => { m.remove(); camExt(); };
+  m.querySelector('#chNo').onclick = () => m.remove();
+}
+// тот же адрес в системном браузере (там разрешение камеры запоминается); вход — подписью Telegram в #tg= (действует 7 дней)
+function camExt() {
+  const u = location.origin + location.pathname + '#tg=' + encodeURIComponent(INIT);
+  try { if (TG && TG.openLink) { TG.openLink(u, { try_instant_view: false }); return; } } catch (e) {}
+  window.open(u, '_blank');
+}
 async function camStart() {
   const C = CAM; if (!C) return;
-  camStop(C);
   $('cmR').classList.add('hide'); $('cmB').classList.remove('hide'); $('cmI').classList.add('hide'); $('cmP').classList.add('hide'); $('cmV').classList.remove('hide');
   $('cmT').classList.add('hide'); $('cmF').classList.add('hide');
-  const M = $('cmM'); M.classList.remove('hide'); M.textContent = t('camWait');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || (C.mode === 'video' && !camMime())) return camFail();
-  const vid = C.mode === 'video', v = { facingMode: { ideal: C.facing }, width: { ideal: vid ? 1280 : 1920 }, height: { ideal: vid ? 720 : 1080 } };
-  let s = null;
-  try { s = await navigator.mediaDevices.getUserMedia({ video: v, audio: vid }); }
-  catch (e) { if (vid && e && e.name !== 'NotAllowedError') { try { s = await navigator.mediaDevices.getUserMedia({ video: v }); } catch (e2) {} } }
-  if (CAM !== C) { if (s) s.getTracks().forEach(x => x.stop()); return; }
+  const M = $('cmM');
+  if (!(csLive() && CS.facing === C.facing)) { M.classList.remove('hide'); M.textContent = t('camWait'); }
+  if (C.mode === 'video' && !camMime()) return camFail();
+  const s = await camGet(C.facing);
+  if (CAM !== C) return;
   if (!s) return camFail();
-  C.stream = s; C.torch = false;
-  const V = $('cmV'); V.srcObject = s; try { await V.play(); } catch (e) {}
+  const V = $('cmV'); if (V.srcObject !== s) V.srcObject = s; try { await V.play(); } catch (e) {}
   M.classList.add('hide');
   const tr = s.getVideoTracks()[0], cap = tr && tr.getCapabilities ? tr.getCapabilities() : {};
-  $('cmF').classList.toggle('hide', !(cap && cap.torch)); $('cmF').classList.remove('on');
+  $('cmF').classList.toggle('hide', !(cap && cap.torch)); $('cmF').classList.toggle('on', !!CS.torch);
 }
 function camFail() {
   const M = $('cmM'); if (!M) return;
@@ -548,10 +611,10 @@ function camFail() {
   M.innerHTML = '<div>📷</div><div>' + esc(t('camErr')) + '</div><button class="btn" id="cmAlt" style="max-width:340px">' + esc(t('camAlt')) + '</button>';
   $('cmAlt').onclick = () => $('cmIn').click();
 }
-async function camTorch() {
-  const C = CAM; if (!C || !C.stream) return;
-  const tr = C.stream.getVideoTracks()[0];
-  try { await tr.applyConstraints({ advanced: [{ torch: !C.torch }] }); C.torch = !C.torch; $('cmF').classList.toggle('on', C.torch); } catch (e) { $('cmF').classList.add('hide'); }
+async function camTorch(off) {
+  if (!csLive()) return;
+  const on = off === true ? false : !CS.torch; if (off === true && !CS.torch) return;
+  try { await CS.stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: on }] }); CS.torch = on; const f = $('cmF'); if (f) f.classList.toggle('on', on); } catch (e) { const f = $('cmF'); if (f) f.classList.add('hide'); }
 }
 function camGrab(max, q) {
   const V = $('cmV'), w = V.videoWidth, h = V.videoHeight; if (!w || !h) return null;
@@ -560,27 +623,26 @@ function camGrab(max, q) {
   return { cv: cv, url: cv.toDataURL('image/jpeg', q) };
 }
 function camShoot() {
-  const C = CAM; if (!C || !C.stream) return;
+  const C = CAM; if (!C || !csLive()) return;
   const g = camGrab(4096, 0.92); if (!g) return;
   g.cv.toBlob(b => {
     if (CAM !== C || !b) return;
     C.blob = b; C.url = URL.createObjectURL(b);
     $('cmI').src = C.url; $('cmI').classList.remove('hide'); $('cmV').classList.add('hide');
-    camStop(C); $('cmB').classList.add('hide'); $('cmR').classList.remove('hide'); $('cmF').classList.add('hide');
+    $('cmB').classList.add('hide'); $('cmR').classList.remove('hide'); $('cmF').classList.add('hide');
   }, 'image/jpeg', 0.92);
 }
 const camSec = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function camRecGo() {
-  const C = CAM; if (!C || !C.stream) return;
+  const C = CAM; if (!C || !csLive()) return;
   const mime = camMime(), parts = [];
-  let rec; try { rec = new MediaRecorder(C.stream, { mimeType: mime, videoBitsPerSecond: 1500000 }); } catch (e) { return camFail(); }
+  let rec; try { rec = new MediaRecorder(CS.stream, { mimeType: mime, videoBitsPerSecond: 1500000 }); } catch (e) { return camFail(); }
   C.rec = rec; C.thumb = ''; C.t0 = Date.now();
   rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
   rec.onstop = () => {
     clearInterval(C.tick); C.rec = null;
     if (CAM !== C || C.cancel) return;
     C.blob = new Blob(parts, { type: mime.split(';')[0] || 'video/webm' }); C.url = URL.createObjectURL(C.blob);
-    camStop(C);
     const P = $('cmP'); P.src = C.url; P.classList.remove('hide'); $('cmV').classList.add('hide');
     $('cmT').classList.add('hide'); $('cmB').classList.add('hide'); $('cmR').classList.remove('hide'); $('cmF').classList.add('hide');
   };
@@ -600,12 +662,14 @@ function camRecStop() {
   try { C.rec.stop(); } catch (e) {}
   $('cmGo').classList.remove('stop'); $('cmL').textContent = t('recGo') + ' · ' + t('upto60'); $('cmS').style.visibility = '';
 }
-function camStop(C) { if (C && C.stream) { C.stream.getTracks().forEach(x => x.stop()); C.stream = null; } }
 function camFree() { const C = CAM; if (!C) return; if (C.url) URL.revokeObjectURL(C.url); C.url = ''; C.blob = null; C.thumb = ''; }
+// закрыть окно камеры; сам поток камеры остаётся (следующий снимок — без запроса разрешения)
 function camKill(C) {
   C.cancel = true; clearInterval(C.tick);
   if (C.rec) { try { C.rec.stop(); } catch (e) {} }
-  camStop(C); const d = $('camx'); if (d) d.remove();
+  camTorch(true);
+  const d = $('camx'); if (d) d.remove();
+  camOffUi(); setTimeout(camHintShow, 300);
 }
 function camClose() { const C = CAM; CAM = null; if (C) { camKill(C); if (C.url) URL.revokeObjectURL(C.url); } else { const d = $('camx'); if (d) d.remove(); } }
 
