@@ -42,6 +42,7 @@ input:focus{border-color:var(--acc)}
 .btn.sm{display:inline-block;width:auto;padding:10px 14px;font-size:15px;margin:4px 6px 0 0}
 .btn:disabled{opacity:.5}
 input:disabled{opacity:.45}
+.whsel{width:auto;max-width:100%;margin:6px 6px 4px 0;padding:8px 10px;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card,inherit);color:inherit}
 .flist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .flist .fr{padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .flist .fr:last-child{border-bottom:0}
@@ -118,7 +119,7 @@ const T = {
     nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
     shoot: 'Снять', recGo: '● Запись', recStop: '■ Стоп', retake: 'Переснять', useIt: 'Сохранить', flip: 'Сменить камеру', torch: 'Вспышка', camClose: 'Закрыть',
     camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с', camOff: 'Выключить камеру',
-    pickWh: 'Сначала выберите склад', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
+    pickWh: 'Сначала выберите склад', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
     camHint: 'Чтобы не спрашивало каждый раз, откройте приложение в Chrome: ⋮ → Открыть в браузере. Там разрешение запоминается навсегда.', camExt: '🌐 Открыть в Chrome', camLater: 'Понятно',
     photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
     start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
@@ -134,7 +135,7 @@ const T = {
     nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
     shoot: 'Suratga olish', recGo: '● Yozish', recStop: '■ To‘xtatish', retake: 'Qayta olish', useIt: 'Saqlash', flip: 'Kamerani almashtirish', torch: 'Chiroq', camClose: 'Yopish',
     camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha', camOff: 'Kamerani o‘chirish',
-    pickWh: 'Avval omborni tanlang', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
+    pickWh: 'Avval omborni tanlang', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
     camHint: 'Har safar so‘ramasligi uchun ilovani Chrome’da oching: ⋮ → Brauzerda ochish. U yerda ruxsat bir marta beriladi.', camExt: '🌐 Chrome’da ochish', camLater: 'Tushunarli',
     photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
     start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
@@ -272,13 +273,14 @@ function sugHtml(list, fn) {
 const byCode = c => CAT.find(r => String(r[0]) === String(c));
 
 /* ---------- ПОДСЧЁТ ---------- */
-function curWh() { return LS.get('wh_' + ST.st, ST.lastWh || 0); }
+function curWh() { return ST.myWh || LS.get('wh_' + ST.st, ST.lastWh || 0); }   // склад закреплён за сотрудником — только он (07.12)
 function renderCount() {
   const wh = curWh(), warns = LS.get('warns', []).filter(w => w.op.st === ST.st);
   let h = ST.run ? '<div class="banner go">✅ ' + t('run') + ST.run + '</div>' : '<div class="banner">' + t('proba') + '</div>';
   if (warns.length) h += '<div class="banner">⚠ ' + t('decide') + ' — ' + warns.length + ' <button class="btn sm" onclick="showWarns()">→</button></div>';
   const off = wh ? '' : ' disabled';                                  // склад не выбран — считать нельзя (07.12)
-  h += '<div class="lbl">' + t('wh') + '</div><div class="chips">' + ST.wh.map(w => '<button class="chip' + (w.n === wh ? ' on' : '') + '" onclick="setWh(' + w.n + ')">' + esc(w.name) + '</button>').join('') + '</div>';
+  if (ST.myWh) h += '<div class="lbl" id="myWh">' + t('myWh') + ': <b>' + esc((ST.wh.find(w => w.n === ST.myWh) || { name: '№ ' + ST.myWh }).name) + '</b></div>';
+  else h += '<div class="lbl">' + t('wh') + '</div><div class="chips">' + ST.wh.map(w => '<button class="chip' + (w.n === wh ? ' on' : '') + '" onclick="setWh(' + w.n + ')">' + esc(w.name) + '</button>').join('') + '</div>';
   if (!wh) h += '<div class="banner" id="pickWh" style="margin-top:10px">👆 ' + t('pickWh') + '</div>';
   h += '<div class="lbl">' + t('find') + '</div><input id="q" autocomplete="off" placeholder="KCM 1840, 60/60, 10563…" oninput="onQ()"' + off + '><div id="sug"></div><div id="sel"></div>';
   h += '<div class="row" style="margin-top:12px"><button class="btn sec" id="bNw" onclick="newModel()"' + off + '>➕ ' + t('notList') + '</button><button class="btn sec" id="bMine" onclick="mine()"' + off + '>📋 ' + t('mine') + '</button></div>';
@@ -701,7 +703,9 @@ async function renderMng() {
   h += '</div><div class="card"><h3>👥 ' + t('people') + '</h3>' + (ppl.ppl || []).map(p => {
     const b = p.st === 'ждёт' ? ['cnt', 'cc', 'cat', 'no'] : p.st === 'допущен' ? (p.resp ? (ME.owner ? ['unresp'] : []) : ['off'].concat(ME.owner ? ['resp'] : [])) : ['cnt', 'cc'];
     const lbl = { cnt: t('letCnt'), cc: t('letCc'), cat: t('letCat'), no: t('no'), off: t('off'), resp: '⭐ ' + t('resp'), unresp: '✖ ' + t('resp') };
-    return '<div class="rec"><div class="x"><b>' + esc(p.name) + (p.resp ? ' ⭐' : '') + '</b><span class="mut">' + esc(p.st === 'ждёт' ? t('pend') : p.st) + (p.st === 'допущен' ? ' · ' + [p.cnt ? t('letCnt') : '', p.cat ? t('letCat') : ''].filter(Boolean).join(', ') : '') + '</span><br>' +
+    const whSel = p.st === 'допущен' && !p.resp ? '<select class="whsel" data-tg="' + esc(p.tg) + '" onchange="pplDo(\'' + p.tg + '\',\'wh:\'+this.value)"><option value="0">' + t('whNone') + '</option>' +
+      ST.wh.map(w => '<option value="' + w.n + '"' + (w.n === (p.fix || 0) ? ' selected' : '') + '>' + esc(w.name) + '</option>').join('') + '</select>' : '';   // склад сотрудника (07.12)
+    return '<div class="rec"><div class="x"><b>' + esc(p.name) + (p.resp ? ' ⭐' : '') + '</b><span class="mut">' + esc(p.st === 'ждёт' ? t('pend') : p.st) + (p.st === 'допущен' ? ' · ' + [p.cnt ? t('letCnt') : '', p.cat ? t('letCat') : ''].filter(Boolean).join(', ') : '') + '</span><br>' + whSel +
       b.map(k => '<button class="btn sm ' + (k === 'no' || k === 'off' ? 'red' : k === 'cnt' || k === 'cc' ? '' : 'sec') + '" onclick="pplDo(\'' + p.tg + '\',\'' + k + '\')">' + lbl[k] + '</button>').join('') + '</div></div>';
   }).join('') + '</div>';
   h += '<div class="card"><h3>🆕 ' + t('newm') + ' (' + (nm.list || []).length + ')</h3>' + (nm.list || []).map(x => '<div class="rec"><div class="x"><b>' + esc(x.name) + ' ' + esc(x.size) + '</b><span class="mut">' + esc(x.code) + ' · ' + esc(x.who) + ' · ' + esc(x.at) + '</span><br>' +
@@ -741,11 +745,12 @@ function demoApi(a, b) {
   const p = new Promise(ok => setTimeout(() => ok(x()), 200));
   function x() {
     if (a === 'me') return { ok: true, owner: Q.get('own') === '1', stores: [
-      { st: 'kafel', name: 'B KAFEL', kind: 'tile', r: { cnt: true, cat: true, resp: Q.get('own') === '1' || Q.get('resp') === '1', owner: Q.get('own') === '1' }, run: Q.get('run') === '0' ? 0 : 3, wh: [{ n: 1, name: 'KAFEL' }, { n: 2, name: 'База' }, { n: 3, name: 'Декор склад' }, { n: 4, name: 'Склад 4' }, { n: 5, name: 'Склад 5' }, { n: 6, name: 'Склад 6' }], lastWh: 1, cv: '1' },
+      { st: 'kafel', name: 'B KAFEL', kind: 'tile', r: { cnt: true, cat: true, resp: Q.get('own') === '1' || Q.get('resp') === '1', owner: Q.get('own') === '1' }, run: Q.get('run') === '0' ? 0 : 3, wh: [{ n: 1, name: 'KAFEL' }, { n: 2, name: 'База' }, { n: 3, name: 'Декор склад' }, { n: 4, name: 'Склад 4' }, { n: 5, name: 'Склад 5' }, { n: 6, name: 'Склад 6' }], lastWh: 1, myWh: +(Q.get('mywh') || 0), cv: '1' },
       { st: 'magazin', name: 'BINOKOR M', kind: 'tile', r: { cnt: true, cat: true, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' },
       { st: 'food', name: 'B FOOD', kind: 'food', r: { cnt: true, cat: false, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' }].filter(s => Q.get('one') !== '1' || s.st === 'kafel') };
     if (a === 'cat') return { ok: true, v: '1', rows: JSON.stringify(D.cat) };
     if (a === 'add') {
+      D.lastAdd = b;
       const same = D.recs.filter(r => r.code === String(b.code) && r.wh === b.wh);
       if (same.length && !b.force) return { warn: same };
       const m = D.cat.find(r => r[0] === String(b.code)); if (!m) return { err: 'x', msg: 'нет такой модели в каталоге' };
@@ -755,7 +760,8 @@ function demoApi(a, b) {
     }
     if (a === 'mine') return { ok: true, recs: D.recs };
     if (a === 'run') return { ok: true, running: Q.get('run') !== '0', n: 3, at: '06.12.2026 09:00', by: 'Бобур', recs: 214, people: [{ name: 'Акмал', n: 71 }, { name: 'Сардор', n: 64 }, { name: 'Дилшод', n: 51 }, { name: 'Жасур', n: 28 }], wh: { 1: 120, 2: 70, 3: 24 } };
-    if (a === 'ppl') return { ok: true, ppl: [{ tg: '1', name: 'Новый продавец', st: 'ждёт' }, { tg: '2', name: 'Акмал', st: 'допущен', cnt: true, cat: true }, { tg: '3', name: 'Сардор', st: 'допущен', cnt: true }, { tg: '4', name: 'Бобур', st: 'допущен', cnt: true, cat: true, resp: true }] };
+    if (a === 'ppl') return { ok: true, ppl: [{ tg: '1', name: 'Новый продавец', st: 'ждёт' }, { tg: '2', name: 'Акмал', st: 'допущен', cnt: true, cat: true }, { tg: '3', name: 'Сардор', st: 'допущен', cnt: true, fix: D.fix3 === undefined ? 2 : D.fix3 }, { tg: '4', name: 'Бобур', st: 'допущен', cnt: true, cat: true, resp: true }] };
+    if (a === 'pplset' && /^wh:/.test(b.set)) { D.lastSet = b; if (b.tg === '3') D.fix3 = +b.set.slice(3); return { ok: true }; }
     if (a === 'newlist') return { ok: true, list: [{ code: 'НОВ-0082', name: 'Плитка без коробки', size: '60/120', who: 'Сардор', at: '06.12 11:02' }] };
     if (a === 'card') return { ok: true, code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2', cat: 'Плитка', price: 85000, cur: 'сум', punit: 'м²', aprice: 79000, ato: '15.12.2026', etq: 431.1, where: 'ванная, стена', style: 'мрамор', ph1: true, ph2: false, vid: false, canMain: Q.get('own') === '1',
       media: [{ id: 'm1', type: 'фото', main: 'Фото 1', who: 'Акмал', at: '06.12', thumb: '' }, { id: 'm2', type: 'фото', main: '', who: 'Сардор', at: '06.12', thumb: '' }, { id: 'm3', type: 'видео', main: '', who: 'Акмал', at: '06.12', thumb: '' }] };
