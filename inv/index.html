@@ -42,6 +42,7 @@ input:focus{border-color:var(--acc)}
 .btn.sm{display:inline-block;width:auto;padding:10px 14px;font-size:15px;margin:4px 6px 0 0}
 .btn:disabled{opacity:.5}
 input:disabled{opacity:.45}
+.row2{display:flex;gap:6px;margin-top:6px}.row2 input{flex:1;min-width:0}.sp-r{margin-top:4px}
 .whsel{width:auto;max-width:100%;margin:6px 6px 4px 0;padding:8px 10px;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card,inherit);color:inherit}
 .flist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .flist .fr{padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
@@ -119,7 +120,7 @@ const T = {
     nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
     shoot: 'Снять', recGo: '● Запись', recStop: '■ Стоп', retake: 'Переснять', useIt: 'Сохранить', flip: 'Сменить камеру', torch: 'Вспышка', camClose: 'Закрыть',
     camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с', camOff: 'Выключить камеру',
-    pickWh: 'Сначала выберите склад', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
+    pickWh: 'Сначала выберите склад', spot: 'Выборочная проверка', spotHint: 'По 2–3 случайные записи каждого, кто считал сегодня. Посчитайте сами и впишите — сравню с записью. Человеку не сообщается.', spotNone: 'Сегодня проверять нечего (никто не считал или всё проверено).', spotGo: 'Сверить', spotOk: '✅ Совпало', spotBad: '❌ Расхождение', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
     camHint: 'Чтобы не спрашивало каждый раз, откройте приложение в Chrome: ⋮ → Открыть в браузере. Там разрешение запоминается навсегда.', camExt: '🌐 Открыть в Chrome', camLater: 'Понятно',
     photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
     start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
@@ -135,7 +136,7 @@ const T = {
     nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
     shoot: 'Suratga olish', recGo: '● Yozish', recStop: '■ To‘xtatish', retake: 'Qayta olish', useIt: 'Saqlash', flip: 'Kamerani almashtirish', torch: 'Chiroq', camClose: 'Yopish',
     camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha', camOff: 'Kamerani o‘chirish',
-    pickWh: 'Avval omborni tanlang', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
+    pickWh: 'Avval omborni tanlang', spot: 'Tanlab tekshirish', spotHint: 'Bugun sanaganlarning har biridan 2–3 tasodifiy yozuv. O‘zingiz sanab yozing — yozuv bilan solishtiraman. Xodimga aytilmaydi.', spotNone: 'Bugun tekshiradigan narsa yo‘q.', spotGo: 'Solishtirish', spotOk: '✅ Mos', spotBad: '❌ Farq', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
     camHint: 'Har safar so‘ramasligi uchun ilovani Chrome’da oching: ⋮ → Brauzerda ochish. U yerda ruxsat bir marta beriladi.', camExt: '🌐 Chrome’da ochish', camLater: 'Tushunarli',
     photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
     start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
@@ -710,6 +711,7 @@ async function renderMng() {
   }).join('') + '</div>';
   h += '<div class="card"><h3>🆕 ' + t('newm') + ' (' + (nm.list || []).length + ')</h3>' + (nm.list || []).map(x => '<div class="rec"><div class="x"><b>' + esc(x.name) + ' ' + esc(x.size) + '</b><span class="mut">' + esc(x.code) + ' · ' + esc(x.who) + ' · ' + esc(x.at) + '</span><br>' +
     '<button class="btn sm" onclick="nmDo(\'' + x.code + '\',\'ok\')">' + t('ok') + '</button><button class="btn sm sec" onclick="nmSame(\'' + x.code + '\')">' + t('isSame') + '</button><button class="btn sm red" onclick="nmDo(\'' + x.code + '\',\'no\')">' + t('reject') + '</button></div></div>').join('') + '</div>';
+  h += '<button class="btn sec" id="bSpot" onclick="spot()">🔎 ' + t('spot') + '</button>';   // 08.12: выборочная проверка (ответственный, владелец)
   h += '<button class="btn sec" onclick="missing()">📷 ' + t('missing') + '</button>';
   $('main').innerHTML = h;
 }
@@ -719,6 +721,33 @@ async function nmDo(code, act, to) { const r = await api('newdec', { st: ST.st, 
 function nmSame(code) {
   const m = modal('<h3>' + t('isSame') + '</h3><input id="sq" placeholder="…" oninput="$(\'ssug\').innerHTML=sugHtml(search(this.value),\'nmPick\')"><div id="ssug"></div>');
   window.nmPick = c => { m.remove(); nmDo(code, 'same', c); };
+}
+// выборочная проверка (08.12): записи без числа человека → своё число → сервер сравнивает, результат — в строку «Подсчёта»
+async function spot() {
+  const m = modal('<h3>🔎 ' + t('spot') + '</h3><div class="mut">' + esc(t('spotHint')) + '</div><div id="spl" class="center">…</div>');
+  const r = await api('spot', { st: ST.st });
+  const box = m.querySelector('#spl');
+  if (!r.ok) { box.textContent = r.msg || 'Ошибка'; return; }
+  if (!(r.list || []).length) { box.textContent = t('spotNone'); return; }
+  box.className = '';
+  box.innerHTML = r.list.map(x => '<div class="rec spot" data-id="' + esc(x.id) + '"><div class="x"><b>' + esc(x.who) + '</b><span class="mut"> · ' + esc(x.whn || '') + '</span><br>' +
+    esc(x.code) + ' — ' + esc(x.name) + (x.size ? ' ' + esc(x.size) : '') + (x.pack ? ' <span class="mut">(' + x.pack + ' ' + t('mins') + ')</span>' : '') +
+    '<div class="row2">' + (x.pack ? '<input class="sp-p" type="number" inputmode="decimal" min="0" placeholder="' + esc(t('packs')) + '">' : '') +
+    '<input class="sp-l" type="number" inputmode="decimal" min="0" placeholder="' + esc(t('loose')) + '"><button class="btn sm" onclick="spotGo(this)">' + t('spotGo') + '</button></div><div class="sp-r"></div></div></div>').join('');
+}
+async function spotGo(btn) {
+  const el = btn.closest('.spot'), p = el.querySelector('.sp-p'), l = el.querySelector('.sp-l');
+  const packs = p ? Number(p.value || 0) : 0, loose = Number(l.value || 0);
+  if (!(packs > 0 || loose > 0)) { toast(L === 'uz' ? 'Son yozing' : 'Впишите число', true); return; }
+  btn.disabled = true;
+  const r = await api('spotset', { st: ST.st, id: el.dataset.id, packs: packs, loose: loose });
+  btn.disabled = false;
+  const out = el.querySelector('.sp-r');
+  if (!r.ok) { out.textContent = r.msg || 'Ошибка'; return; }
+  out.innerHTML = r.match ? '<b>' + t('spotOk') + '</b> · ' + fmt(r.mine, 3) + ' ' + t('mins') :
+    '<b>' + t('spotBad') + ' ' + (r.diff > 0 ? '+' : '') + fmt(r.diff, 3) + '</b> · ' + fmt(r.mine, 3) + ' / ' + esc(r.who) + ': ' + fmt(r.had, 3);
+  el.style.background = r.match ? '#d9ead3' : '#f4cccc';
+  el.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
 }
 async function missing() {
   const m = modal('<h3>📷 ' + t('missing') + '</h3><div id="ms" class="center">…</div>');
@@ -762,6 +791,8 @@ function demoApi(a, b) {
     if (a === 'run') return { ok: true, running: Q.get('run') !== '0', n: 3, at: '06.12.2026 09:00', by: 'Бобур', recs: 214, people: [{ name: 'Акмал', n: 71 }, { name: 'Сардор', n: 64 }, { name: 'Дилшод', n: 51 }, { name: 'Жасур', n: 28 }], wh: { 1: 120, 2: 70, 3: 24 } };
     if (a === 'ppl') return { ok: true, ppl: [{ tg: '1', name: 'Новый продавец', st: 'ждёт' }, { tg: '2', name: 'Акмал', st: 'допущен', cnt: true, cat: true }, { tg: '3', name: 'Сардор', st: 'допущен', cnt: true, fix: D.fix3 === undefined ? 2 : D.fix3 }, { tg: '4', name: 'Бобур', st: 'допущен', cnt: true, cat: true, resp: true }] };
     if (a === 'pplset' && /^wh:/.test(b.set)) { D.lastSet = b; if (b.tg === '3') D.fix3 = +b.set.slice(3); return { ok: true }; }
+    if (a === 'spot') return { ok: true, people: 2, list: [{ id: 's1', who: 'Акмал', wh: 1, whn: 'магазин подвал', code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2' }, { id: 's2', who: 'Сардор', wh: 3, whn: 'база', code: '10566', name: 'Ceresit CM 11', size: '', pack: 0, unit: 'шт' }] };
+    if (a === 'spotset') { D.lastSpot = b; const mine = (b.id === 's1' ? 8 : 1) * b.packs + b.loose, had = b.id === 's1' ? 72 : 12; return { ok: true, match: mine === had, diff: mine - had, mine: mine, had: had, who: b.id === 's1' ? 'Акмал' : 'Сардор' }; }
     if (a === 'newlist') return { ok: true, list: [{ code: 'НОВ-0082', name: 'Плитка без коробки', size: '60/120', who: 'Сардор', at: '06.12 11:02' }] };
     if (a === 'card') return { ok: true, code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2', cat: 'Плитка', price: 85000, cur: 'сум', punit: 'м²', aprice: 79000, ato: '15.12.2026', etq: 431.1, where: 'ванная, стена', style: 'мрамор', ph1: true, ph2: false, vid: false, canMain: Q.get('own') === '1',
       media: [{ id: 'm1', type: 'фото', main: 'Фото 1', who: 'Акмал', at: '06.12', thumb: '' }, { id: 'm2', type: 'фото', main: '', who: 'Сардор', at: '06.12', thumb: '' }, { id: 'm3', type: 'видео', main: '', who: 'Акмал', at: '06.12', thumb: '' }] };
