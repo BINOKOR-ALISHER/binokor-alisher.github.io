@@ -18,6 +18,7 @@ header .st small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .pill{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 10px;font-size:13px}
 .q{font-size:12px;color:var(--warn)} .q.ok{color:var(--ok)}
 main{padding:12px 14px}
+.banner.train{margin:8px 12px 0;background:#0c2f3a;border-color:#16606b;color:#7fe3ff;font-weight:700;text-align:center}
 .banner{background:#3a2c0c;border:1px solid #6b5216;color:#ffd27a;border-radius:var(--r);padding:10px 12px;margin-bottom:12px;font-size:14px}
 .banner.go{background:#0f3326;border-color:#1f6b4c;color:#9df0c9}
 .lbl{color:var(--mut);font-size:13px;margin:10px 2px 6px}
@@ -93,6 +94,7 @@ nav button.on{color:var(--acc);background:#1c2438}
   <span class="q ok" id="hQ"></span>
   <button class="pill" id="hLang" onclick="toggleLang()">RU / UZ</button>
 </header>
+<div id="trainBar" class="banner train hide"></div>
 <main id="main"><div class="center" id="boot">…</div></main>
 <nav id="nav" class="hide"></nav>
 <script>
@@ -120,7 +122,7 @@ const T = {
     nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
     shoot: 'Снять', recGo: '● Запись', recStop: '■ Стоп', retake: 'Переснять', useIt: 'Сохранить', flip: 'Сменить камеру', torch: 'Вспышка', camClose: 'Закрыть',
     camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с', camOff: 'Выключить камеру',
-    pickWh: 'Сначала выберите склад', spot: 'Выборочная проверка', spotHint: 'По 2–3 случайные записи каждого, кто считал сегодня. Посчитайте сами и впишите — сравню с записью. Человеку не сообщается.', spotNone: 'Сегодня проверять нечего (никто не считал или всё проверено).', spotGo: 'Сверить', spotOk: '✅ Совпало', spotBad: '❌ Расхождение', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
+    pickWh: 'Сначала выберите склад', train: '🎓 ОБУЧЕНИЕ — записи не сохраняются в учёт', savedTr: 'Записано (обучение)', spot: 'Выборочная проверка', spotHint: 'По 2–3 случайные записи каждого, кто считал сегодня. Посчитайте сами и впишите — сравню с записью. Человеку не сообщается.', spotNone: 'Сегодня проверять нечего (никто не считал или всё проверено).', spotGo: 'Сверить', spotOk: '✅ Совпало', spotBad: '❌ Расхождение', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
     camHint: 'Чтобы не спрашивало каждый раз, откройте приложение в Chrome: ⋮ → Открыть в браузере. Там разрешение запоминается навсегда.', camExt: '🌐 Открыть в Chrome', camLater: 'Понятно',
     photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
     start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
@@ -136,7 +138,7 @@ const T = {
     nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
     shoot: 'Suratga olish', recGo: '● Yozish', recStop: '■ To‘xtatish', retake: 'Qayta olish', useIt: 'Saqlash', flip: 'Kamerani almashtirish', torch: 'Chiroq', camClose: 'Yopish',
     camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha', camOff: 'Kamerani o‘chirish',
-    pickWh: 'Avval omborni tanlang', spot: 'Tanlab tekshirish', spotHint: 'Bugun sanaganlarning har biridan 2–3 tasodifiy yozuv. O‘zingiz sanab yozing — yozuv bilan solishtiraman. Xodimga aytilmaydi.', spotNone: 'Bugun tekshiradigan narsa yo‘q.', spotGo: 'Solishtirish', spotOk: '✅ Mos', spotBad: '❌ Farq', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
+    pickWh: 'Avval omborni tanlang', train: '🎓 O‘QUV REJIMI — yozuvlar hisobga tushmaydi', savedTr: 'Yozildi (o‘quv)', spot: 'Tanlab tekshirish', spotHint: 'Bugun sanaganlarning har biridan 2–3 tasodifiy yozuv. O‘zingiz sanab yozing — yozuv bilan solishtiraman. Xodimga aytilmaydi.', spotNone: 'Bugun tekshiradigan narsa yo‘q.', spotGo: 'Solishtirish', spotOk: '✅ Mos', spotBad: '❌ Farq', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
     camHint: 'Har safar so‘ramasligi uchun ilovani Chrome’da oching: ⋮ → Brauzerda ochish. U yerda ruxsat bir marta beriladi.', camExt: '🌐 Chrome’da ochish', camLater: 'Tushunarli',
     photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
     start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
@@ -214,8 +216,12 @@ async function boot() {
   if (s && !Q.get('pick')) useStore(s.st); else pickStore();
   qShow(); qFlush();
 }
+// 08.12: обучение = пока пересчёт не идёт — плашка над всеми вкладками
+function sv() { return ST && !ST.run ? t('savedTr') : t('saved'); }
+function trainBar() { const b = $('trainBar'); if (!b) return; const on = !!(ST && ST.st && !ST.run); b.classList.toggle('hide', !on); b.textContent = t('train'); }
 function pickStore() {
   if (!ME) return;
+  $('trainBar').classList.add('hide');
   $('nav').classList.add('hide');
   $('hSt').innerHTML = t('pick') + '<small></small>';
   $('main').innerHTML = '<div class="stores">' + ME.stores.map(s => '<button class="btn sec" onclick="useStore(\'' + s.st + '\')">' + esc(s.name) + '</button>').join('') + '</div>';
@@ -249,7 +255,7 @@ async function loadCat() {
   CAT = JSON.parse(r.rows || '[]'); LS.set(k, { v: r.v, rows: CAT });
   CAT_IX = null;
 }
-function tab(x) { TAB = x; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.id === 'tb_' + x)); SEL = null;
+function tab(x) { TAB = x; trainBar(); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.id === 'tb_' + x)); SEL = null;
   if (x === 'count') renderCount(); else if (x === 'cat') { renderCat(); camWarm(); } else renderMng(); }
 function toggleLang() { L = L === 'ru' ? 'uz' : 'ru'; LS.set('lang', L); if (ST) useStore(ST.st); }
 function toast(s, bad) { const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = s; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
@@ -277,7 +283,7 @@ const byCode = c => CAT.find(r => String(r[0]) === String(c));
 function curWh() { return ST.myWh || LS.get('wh_' + ST.st, ST.lastWh || 0); }   // склад закреплён за сотрудником — только он (07.12)
 function renderCount() {
   const wh = curWh(), warns = LS.get('warns', []).filter(w => w.op.st === ST.st);
-  let h = ST.run ? '<div class="banner go">✅ ' + t('run') + ST.run + '</div>' : '<div class="banner">' + t('proba') + '</div>';
+  let h = ST.run ? '<div class="banner go">✅ ' + t('run') + ST.run + '</div>' : '<div class="mut" style="margin-bottom:8px">' + t('proba') + '</div>';
   if (warns.length) h += '<div class="banner">⚠ ' + t('decide') + ' — ' + warns.length + ' <button class="btn sm" onclick="showWarns()">→</button></div>';
   const off = wh ? '' : ' disabled';                                  // склад не выбран — считать нельзя (07.12)
   if (ST.myWh) h += '<div class="lbl" id="myWh">' + t('myWh') + ': <b>' + esc((ST.wh.find(w => w.n === ST.myWh) || { name: '№ ' + ST.myWh }).name) + '</b></div>';
@@ -313,7 +319,7 @@ async function saveCount(force, op0) {
   // если на этом складе это уже считали — вопрос «Добавить или это то же самое?» придёт через пару секунд
   const r = byCode(op.code) || SEL || ['', op.code], c = calcOf(r, op.packs, op.loose);
   const q = qGet(); q.push(op); qSet(q);
-  toast('✓ ' + t('saved') + ': ' + (r[1] || op.code) + ' — ' + fmt(c.pcs, 3) + (c.m2 ? ' · ' + fmt(c.m2, 2) + ' м²' : '') + (navigator.onLine === false ? ' · ' + t('queued') : ''));
+  toast('✓ ' + sv() + ': ' + (r[1] || op.code) + ' — ' + fmt(c.pcs, 3) + (c.m2 ? ' · ' + fmt(c.m2, 2) + ' м²' : '') + (navigator.onLine === false ? ' · ' + t('queued') : ''));
   if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success');
   SEL = null; renderCount(); setTimeout(() => $('q') && $('q').focus(), 50);
   qFlush();
@@ -335,7 +341,7 @@ async function warnDo(i, add) {
   const all = LS.get('warns', []), mine = all.filter(x => x.op.st === ST.st), x = mine[i];
   LS.set('warns', all.filter(y => y !== all.find(z => z.op.id === x.op.id) ));
   closeModal(); qShow();
-  if (add) { const op = Object.assign({}, x.op, { force: true }); const q = qGet(); q.push(op); qSet(q); toast('✓ ' + t('saved')); qFlush(); }
+  if (add) { const op = Object.assign({}, x.op, { force: true }); const q = qGet(); q.push(op); qSet(q); toast('✓ ' + sv()); qFlush(); }
   renderCount();
 }
 async function mine(all) {
@@ -361,7 +367,7 @@ function fixRec(id, pk, ls) {
     '<button class="btn" id="fok">' + t('save') + '</button><button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>');
   m.querySelector('#fok').onclick = async () => {
     const r = await api('fix', { st: ST.st, id: id, nid: uid(), packs: num($('fpk').value), loose: num($('fls').value) });
-    closeModal(); toast(r.ok ? '✓ ' + t('saved') : (r.msg || 'Ошибка'), !r.ok); mine();
+    closeModal(); toast(r.ok ? '✓ ' + sv() : (r.msg || 'Ошибка'), !r.ok); mine();
   };
 }
 async function delRec(id) { if (!confirm(t('sure'))) return; const r = await api('del', { st: ST.st, id: id }); closeModal(); toast(r.ok ? '✓' : (r.msg || 'Ошибка'), !r.ok); mine(); }
@@ -385,7 +391,7 @@ function newModel() {
     const f = NF_BLOB;
     $('nok').disabled = true; $('nok').textContent = t('upload');
     try { if (f) op.photo = (await shrink(f, 1280, 300000)).b64; } catch (e) {}
-    try { const r = await api('new', op, 40000); closeModal(); toast(r.ok ? '✓ ' + t('saved') + ' (' + r.code + ')' : (r.msg || 'Ошибка'), !r.ok); if (r.ok) { ST.cv = ''; await loadCat(); renderCount(); } }
+    try { const r = await api('new', op, 40000); closeModal(); toast(r.ok ? '✓ ' + sv() + ' (' + r.code + ')' : (r.msg || 'Ошибка'), !r.ok); if (r.ok) { ST.cv = ''; await loadCat(); renderCount(); } }
     catch (e) { delete op.photo; const q = qGet(); q.push(op); qSet(q); closeModal(); toast('⏳ ' + t('queued')); }
   };
 }
@@ -464,7 +470,7 @@ async function upPhoto(inp, f0) {
   prog(t('upload'), 0.3);
   try { const s = await shrink(f, 1600, 300000); prog(t('upload'), 0.7);
     const r = await api('photo', { st: ST.st, code: CARD.code, b64: s.b64, thumb: s.thumb, interior: $('intr').checked }, 60000);
-    toast(r.ok ? '✓ ' + (r.main || t('saved')) : (r.msg || 'Ошибка'), !r.ok);
+    toast(r.ok ? '✓ ' + (r.main || sv()) : (r.msg || 'Ошибка'), !r.ok);
   } catch (e) { toast(String(e.message || e), true); }
   if (!f0) openCard(CARD.code);
 }
@@ -486,7 +492,7 @@ async function upVideo(inp, f0, pre) {
       let s = ''; for (let j = 0; j < part.length; j += 0x8000) s += String.fromCharCode.apply(null, part.subarray(j, j + 0x8000));
       const r = await api('vchunk', { st: ST.st, up: b.up, i: i, b64: btoa(s), thumb: i === n - 1 ? thumb : '' }, 120000);
       if (!r.ok) throw new Error(r.msg);
-      if (r.done) toast('✓ ' + (r.main || t('saved')));
+      if (r.done) toast('✓ ' + (r.main || sv()));
     }
   } catch (e) { toast(String(e.message || e), true); }
   if (!f0) openCard(CARD.code);
@@ -695,7 +701,7 @@ function camClose() { const C = CAM; CAM = null; if (C) { camKill(C); if (C.url)
 async function renderMng() {
   $('main').innerHTML = '<div class="center">…</div>';
   const [run, ppl, nm] = await Promise.all([api('run', { st: ST.st }), api('ppl', { st: ST.st }), api('newlist', { st: ST.st })]);
-  ST.run = run.running ? run.n : 0;
+  ST.run = run.running ? run.n : 0; trainBar();
   let h = '<div class="card"><h3>🧮 ' + (run.running ? t('run') + run.n : (L === 'uz' ? 'Sanash boshlanmagan' : 'Пересчёт не идёт')) + '</h3>';
   if (run.n) h += '<div class="mut">' + esc(run.at) + ' · ' + esc(run.by) + '</div><div class="kv"><span>' + t('recs') + '</span><b>' + run.recs + '</b></div>' +
     run.people.map(p => '<div class="kv"><span>' + esc(p.name) + '</span><b>' + p.n + '</b></div>').join('') +
