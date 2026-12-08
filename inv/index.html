@@ -774,7 +774,7 @@ function demoApi(a, b) {
   const p = new Promise(ok => setTimeout(() => ok(x()), 200));
   function x() {
     if (a === 'me') return { ok: true, owner: Q.get('own') === '1', stores: [
-      { st: 'kafel', name: 'B KAFEL', kind: 'tile', r: { cnt: true, cat: true, resp: Q.get('own') === '1' || Q.get('resp') === '1', owner: Q.get('own') === '1' }, run: Q.get('run') === '0' ? 0 : 3, wh: [{ n: 1, name: 'KAFEL' }, { n: 2, name: 'База' }, { n: 3, name: 'Декор склад' }, { n: 4, name: 'Склад 4' }, { n: 5, name: 'Склад 5' }, { n: 6, name: 'Склад 6' }], lastWh: 1, myWh: +(Q.get('mywh') || 0), cv: '1' },
+      { st: 'kafel', name: 'B KAFEL', kind: 'tile', r: { cnt: Q.get('catonly') !== '1', cat: true, resp: Q.get('own') === '1' || Q.get('resp') === '1', owner: Q.get('own') === '1' }, run: Q.get('run') === '0' ? 0 : 3, wh: [{ n: 1, name: 'KAFEL' }, { n: 2, name: 'База' }, { n: 3, name: 'Декор склад' }, { n: 4, name: 'Склад 4' }, { n: 5, name: 'Склад 5' }, { n: 6, name: 'Склад 6' }], lastWh: 1, myWh: +(Q.get('mywh') || 0), cv: '1' },
       { st: 'magazin', name: 'BINOKOR M', kind: 'tile', r: { cnt: true, cat: true, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' },
       { st: 'food', name: 'B FOOD', kind: 'food', r: { cnt: true, cat: false, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' }].filter(s => Q.get('one') !== '1' || s.st === 'kafel') };
     if (a === 'cat') return { ok: true, v: '1', rows: JSON.stringify(D.cat) };
