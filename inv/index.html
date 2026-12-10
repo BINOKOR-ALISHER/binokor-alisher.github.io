@@ -85,6 +85,9 @@ nav button.on{color:var(--acc);background:#1c2438}
 .camx .sl{font-size:13px;color:#ddd;text-align:center;margin-top:6px}
 .camx .pv{display:flex;gap:10px;width:100%} .camx .pv .btn{margin:0}
 .camx .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:6px;font-size:17px;line-height:1.4}
+.nmb{margin-top:8px;border:1px dashed var(--acc);color:var(--acc);background:#1c2438}
+.nmh{margin-top:8px;padding:10px 12px;border-radius:12px;background:#3a2c0c;color:#ffd27a;font-size:15px}
+.nmx{display:flex;gap:8px;align-items:center;margin-top:8px}.nmx input{flex:1;min-width:0;text-align:center}
 .hide{display:none!important}
 </style>
 </head>
@@ -122,14 +125,20 @@ const T = {
     nwTitle: 'Новая модель', name: 'Название', size: 'Размер (60/60)', perPack: 'Шт в пачке', unit: 'Ед.', photo: '📷 Фото коробки', exp: 'Срок годности',
     shoot: 'Снять', recGo: '● Запись', recStop: '■ Стоп', retake: 'Переснять', useIt: 'Сохранить', flip: 'Сменить камеру', torch: 'Вспышка', camClose: 'Закрыть',
     camErr: 'Нет доступа к камере. Разрешите камеру для Telegram в настройках телефона (Настройки → Приложения → Telegram → Разрешения → Камера).', camAlt: '📷 Открыть камеру телефона', camWait: 'Включаю камеру…', upto60: 'до 60 с', camOff: 'Выключить камеру',
-    pickWh: 'Сначала выберите склад', train: '🎓 ОБУЧЕНИЕ — записи не сохраняются в учёт', savedTr: 'Записано (обучение)', spot: 'Выборочная проверка', spotHint: 'По 2–3 случайные записи каждого, кто считал сегодня. Посчитайте сами и впишите — сравню с записью. Человеку не сообщается.', spotNone: 'Сегодня проверять нечего (никто не считал или всё проверено).', spotGo: 'Сверить', spotOk: '✅ Совпало', spotBad: '❌ Расхождение', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
+    pickWh: 'Сначала выберите склад', train: '🎓 ОБУЧЕНИЕ — подсчёт учебный, в учёт не идёт', savedTr: 'Записано (обучение)', spot: 'Выборочная проверка', spotHint: 'По 2–3 случайные записи каждого, кто считал сегодня. Посчитайте сами и впишите — сравню с записью. Человеку не сообщается.', spotNone: 'Сегодня проверять нечего (никто не считал или всё проверено).', spotGo: 'Сверить', spotOk: '✅ Совпало', spotBad: '❌ Расхождение', myWh: 'Склад', whNone: '— склад —', mineQ: 'Найти: номер или название', noPhHint: 'Это модели на складе без фото. Снимите их; что останется без фото — значит, на складе нет, потом уберём из каталога.', noPh: 'Без фото',
     camHint: 'Чтобы не спрашивало каждый раз, откройте приложение в Chrome: ⋮ → Открыть в браузере. Там разрешение запоминается навсегда.', camExt: '🌐 Открыть в Chrome', camLater: 'Понятно',
     photoB: '📷 Фото', video: '🎥 Видео', gallery: '🖼 Из галереи', interior: 'Это интерьер (плитка уже положена)', where: 'Где класть', style: 'Стиль',
     start: 'Начать пересчёт', finish: 'Закончить пересчёт', people: 'Люди и доступы', newm: 'Новые модели', missing: 'Чего не хватает', pend: 'ждёт',
     letCnt: 'Подсчёт', letCc: 'Подсчёт + каталог', letCat: 'Каталог', no: 'Нет', off: 'Убрать', resp: 'Ответственный', ok: 'Верно', isSame: 'Это уже есть (код)',
     reject: 'Отклонить', toSend: 'не отправлено', allSent: 'всё отправлено', decide: 'Решите: уже было записано на этом складе', main1: 'Фото 1', main2: 'Фото 2', mainV: 'Видео',
     mkMain: 'Сделать главным', sure: 'Точно?', compress: 'Сжимаю видео…', upload: 'Отправляю…', mins: 'шт', recs: 'записей', who: 'Кто считал', noWh: 'Сначала выберите склад',
-    noM: 'Сначала выберите модель', empty: 'Впишите пачки или штуки', change: 'сменить', price: 'Цена', promo: 'Акция до', stock: 'Остаток', all: 'Все записи' },
+    noM: 'Сначала выберите модель', empty: 'Впишите пачки или штуки', change: 'сменить', price: 'Цена', promo: 'Акция до', stock: 'Остаток', all: 'Все записи',
+    nmB: '➕ Новая модель', nmHint: 'Нет в каталоге? Нажмите ➕ Новая модель', nmCode: 'Код / номер модели (необязательно)', nmGrp: 'Группа', nmUnit: 'Единица продажи',
+    nmSize: 'Размер одной плитки', nmOwn: 'свой', nmCm: 'см', nmM1: 'м² одной плитки', nmPkT: 'Штук в коробке', nmMpT: 'м² в коробке',
+    nmMpHint: 'Считается само. Если на коробке написано иначе — поправьте.', nmMpL: 'м² в пачке', nmPkL: 'Штук в пачке', nmPkO: 'Штук в упаковке',
+    nmWt: 'Вес / объём (необязательно, например 25 кг)', nmSim: 'Может, это она?', nmYes: 'Да, это она', nmNo: 'Нет, новая', nmSaved: 'Новая модель добавлена',
+    nmNet: 'Нет связи — модель не сохранена. Нажмите «Сохранить» ещё раз.', nmCard: '📷 Фото / 🎥 Видео этой модели', nmNeedSize: 'Выберите размер плитки',
+    nmNeedLam: 'Впишите м² в пачке и штук в пачке', nmUnits: ['м²', 'шт', 'пог. м'] },
   uz: { count: 'Sanash', cat: 'Katalog', mng: 'Boshqaruv', wh: 'Ombor', find: 'Modelni topish (2–3 harf yoki kod)', packs: 'Pachka', loose: 'Dona (ochiq)',
     save: 'Yozish', notList: 'Ro‘yxatda yo‘q', mine: 'Mening yozuvlarim', proba: 'Sanash boshlanmagan — bu SINOV: yozuvlar «Проба» varag‘iga tushadi va hisoblanmaydi.',
     run: 'Sanash ketmoqda №', pick: 'Do‘konni tanlang', open: 'Ilovani @binokor_inv_bot botidan oching', noAccess: 'Ruxsat yo‘q. Botda «Start» bosing — egasi ruxsat beradi.',
@@ -138,14 +147,20 @@ const T = {
     nwTitle: 'Yangi model', name: 'Nomi', size: 'O‘lcham (60/60)', perPack: 'Pachkada dona', unit: 'O‘lchov', photo: '📷 Quti surati', exp: 'Yaroqlilik muddati',
     shoot: 'Suratga olish', recGo: '● Yozish', recStop: '■ To‘xtatish', retake: 'Qayta olish', useIt: 'Saqlash', flip: 'Kamerani almashtirish', torch: 'Chiroq', camClose: 'Yopish',
     camErr: 'Kameraga ruxsat yo‘q. Telefon sozlamalarida Telegram uchun kameraga ruxsat bering (Sozlamalar → Ilovalar → Telegram → Ruxsatlar → Kamera).', camAlt: '📷 Telefon kamerasini ochish', camWait: 'Kamera yoqilmoqda…', upto60: '60 soniyagacha', camOff: 'Kamerani o‘chirish',
-    pickWh: 'Avval omborni tanlang', train: '🎓 O‘QUV REJIMI — yozuvlar hisobga tushmaydi', savedTr: 'Yozildi (o‘quv)', spot: 'Tanlab tekshirish', spotHint: 'Bugun sanaganlarning har biridan 2–3 tasodifiy yozuv. O‘zingiz sanab yozing — yozuv bilan solishtiraman. Xodimga aytilmaydi.', spotNone: 'Bugun tekshiradigan narsa yo‘q.', spotGo: 'Solishtirish', spotOk: '✅ Mos', spotBad: '❌ Farq', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
+    pickWh: 'Avval omborni tanlang', train: '🎓 O‘QUV REJIMI — sanash o‘quv, hisobga tushmaydi', savedTr: 'Yozildi (o‘quv)', spot: 'Tanlab tekshirish', spotHint: 'Bugun sanaganlarning har biridan 2–3 tasodifiy yozuv. O‘zingiz sanab yozing — yozuv bilan solishtiraman. Xodimga aytilmaydi.', spotNone: 'Bugun tekshiradigan narsa yo‘q.', spotGo: 'Solishtirish', spotOk: '✅ Mos', spotBad: '❌ Farq', myWh: 'Ombor', whNone: '— ombor —', mineQ: 'Qidirish: raqam yoki nom', noPhHint: 'Bular omborda bor, lekin surati yo‘q modellar. Ularni suratga oling; surati yo‘q qolganlari — omborda yo‘q, keyin katalogdan olib tashlaymiz.', noPh: 'Suratsiz',
     camHint: 'Har safar so‘ramasligi uchun ilovani Chrome’da oching: ⋮ → Brauzerda ochish. U yerda ruxsat bir marta beriladi.', camExt: '🌐 Chrome’da ochish', camLater: 'Tushunarli',
     photoB: '📷 Surat', video: '🎥 Video', gallery: '🖼 Galereyadan', interior: 'Bu interyer (plitka yotqizilgan)', where: 'Qayerga', style: 'Uslub',
     start: 'Sanashni boshlash', finish: 'Sanashni tugatish', people: 'Odamlar va ruxsatlar', newm: 'Yangi modellar', missing: 'Nimalar yetishmaydi', pend: 'kutmoqda',
     letCnt: 'Sanash', letCc: 'Sanash + katalog', letCat: 'Katalog', no: 'Yo‘q', off: 'Olib tashlash', resp: 'Mas’ul', ok: 'To‘g‘ri', isSame: 'Bu bor (kod)',
     reject: 'Rad etish', toSend: 'yuborilmagan', allSent: 'hammasi yuborildi', decide: 'Hal qiling: bu omborda allaqachon yozilgan', main1: 'Surat 1', main2: 'Surat 2', mainV: 'Video',
     mkMain: 'Asosiy qilish', sure: 'Aniqmi?', compress: 'Video siqilmoqda…', upload: 'Yuborilmoqda…', mins: 'dona', recs: 'yozuv', who: 'Kim sanadi', noWh: 'Avval omborni tanlang',
-    noM: 'Avval modelni tanlang', empty: 'Pachka yoki dona yozing', change: 'almashtirish', price: 'Narx', promo: 'Aksiya', stock: 'Qoldiq', all: 'Barcha yozuvlar' }
+    noM: 'Avval modelni tanlang', empty: 'Pachka yoki dona yozing', change: 'almashtirish', price: 'Narx', promo: 'Aksiya', stock: 'Qoldiq', all: 'Barcha yozuvlar',
+    nmB: '➕ Yangi model', nmHint: 'Katalogda yo‘qmi? ➕ Yangi model tugmasini bosing', nmCode: 'Model kodi / raqami (shart emas)', nmGrp: 'Guruh', nmUnit: 'Sotuv birligi',
+    nmSize: 'Bitta plitka o‘lchami', nmOwn: 'boshqa', nmCm: 'sm', nmM1: 'Bitta plitka m²', nmPkT: 'Qutida dona', nmMpT: 'Qutida m²',
+    nmMpHint: 'O‘zi hisoblanadi. Qutida boshqacha yozilgan bo‘lsa — tuzating.', nmMpL: 'Pachkada m²', nmPkL: 'Pachkada dona', nmPkO: 'Qadoqda dona',
+    nmWt: 'Og‘irlik / hajm (shart emas, masalan 25 kg)', nmSim: 'Balki shu modeldir?', nmYes: 'Ha, shu', nmNo: 'Yo‘q, yangi', nmSaved: 'Yangi model qo‘shildi',
+    nmNet: 'Aloqa yo‘q — saqlanmadi. «Saqlash»ni yana bosing.', nmCard: '📷 Surat / 🎥 Video', nmNeedSize: 'Plitka o‘lchamini tanlang',
+    nmNeedLam: 'Pachkada m² va donani yozing', nmUnits: ['m²', 'dona', 'p. m'] }
 };
 const t = k => (T[L] && T[L][k]) || T.ru[k] || k;
 const WHERE = { ru: ['ванная', 'кухня', 'пол', 'стена', 'улица/фасад', 'коридор'], uz: ['hammom', 'oshxona', 'pol', 'devor', 'ko‘cha/fasad', 'koridor'] };
@@ -218,7 +233,8 @@ async function boot() {
 }
 // 08.12: обучение = пока пересчёт не идёт — плашка над всеми вкладками
 function sv() { return ST && !ST.run ? t('savedTr') : t('saved'); }
-function trainBar() { const b = $('trainBar'); if (!b) return; const on = !!(ST && ST.st && !ST.run); b.classList.toggle('hide', !on); b.textContent = t('train'); }
+// 10.12: обучение касается только подсчёта — плашка только на «Подсчёте»; каталог (фото, видео, новые модели) — всегда настоящий
+function trainBar() { const b = $('trainBar'); if (!b) return; const on = !!(ST && ST.st && !ST.run && TAB === 'count'); b.classList.toggle('hide', !on); b.textContent = t('train'); }
 function pickStore() {
   if (!ME) return;
   $('trainBar').classList.add('hide');
@@ -243,7 +259,7 @@ async function demoPose() {
   if (Q.get('dup')) askDup({}, DEMO_DB.recs);
   if (Q.get('card')) openCard(Q.get('card'));
   if (Q.get('mine')) mine();
-  if (Q.get('nw')) newModel();
+  if (Q.get('nw')) nmOpen('q');
   if (Q.get('offline')) { LS.set('queue', [{ a: 'add', st: 'kafel', id: 'x1', wh: 1, code: '10561', packs: 3, loose: 2 }]); qShow(); }
 }
 async function loadCat() {
@@ -289,13 +305,21 @@ function renderCount() {
   if (ST.myWh) h += '<div class="lbl" id="myWh">' + t('myWh') + ': <b>' + esc((ST.wh.find(w => w.n === ST.myWh) || { name: '№ ' + ST.myWh }).name) + '</b></div>';
   else h += '<div class="lbl">' + t('wh') + '</div><div class="chips">' + ST.wh.map(w => '<button class="chip' + (w.n === wh ? ' on' : '') + '" onclick="setWh(' + w.n + ')">' + esc(w.name) + '</button>').join('') + '</div>';
   if (!wh) h += '<div class="banner" id="pickWh" style="margin-top:10px">👆 ' + t('pickWh') + '</div>';
-  h += '<div class="lbl">' + t('find') + '</div><input id="q" autocomplete="off" placeholder="KCM 1840, 60/60, 10563…" oninput="onQ()"' + off + '><div id="sug"></div><div id="sel"></div>';
-  h += '<div class="row" style="margin-top:12px"><button class="btn sec" id="bNw" onclick="newModel()"' + off + '>➕ ' + t('notList') + '</button><button class="btn sec" id="bMine" onclick="mine()"' + off + '>📋 ' + t('mine') + '</button></div>';
+  h += '<div class="lbl">' + t('find') + '</div><input id="q" autocomplete="off" placeholder="KCM 1840, 60/60, 10563…" oninput="onQ()"' + off + '>' +
+    '<button class="btn nmb" id="bNm" onclick="nmOpen(\'q\')"' + off + '>' + t('nmB') + '</button><div id="sug"></div><div id="sel"></div>';   // 10.12: сразу под поиском
+  h += '<button class="btn sec" id="bMine" onclick="mine()"' + off + '>📋 ' + t('mine') + '</button>';
   $('main').innerHTML = h;
   if (SEL && wh) showSel();
 }
 function setWh(n) { LS.set('wh_' + ST.st, n); renderCount(); }
-function onQ() { const v = $('q').value; $('sug').innerHTML = sugHtml(search(v), 'selModel'); }
+function onQ() { qFind('q', 'sug', 'selModel'); }
+// поиск + «Нет в каталоге?»; ничего не нашлось — сначала свежий каталог с сервера (модель могли добавить только что)
+function qFind(inp, box, fn) {
+  const el = $(inp); if (!el) return;
+  const v = el.value, L0 = search(v);
+  $(box).innerHTML = sugHtml(L0, fn) + (!L0.length && norm(v).trim().length >= 2 ? '<div class="nmh" id="nmHint">' + esc(t('nmHint')) + '</div>' : '');
+  if (!L0.length && norm(v).trim().length >= 2) catRefresh().then(ch => { if (ch && $(inp) && $(inp).value === v) qFind(inp, box, fn); });
+}
 function selModel(code) { SEL = byCode(code); $('sug').innerHTML = ''; $('q').value = ''; showSel(); }
 function showSel() {
   const r = SEL, food = ST.kind === 'food';
@@ -303,7 +327,8 @@ function showSel() {
     '<div class="row" style="margin-top:12px"><div><div class="lbl">' + t('packs') + '</div><input id="pk" class="big" inputmode="decimal" oninput="calc()"></div>' +
     '<div><div class="lbl">' + t('loose') + '</div><input id="ls" class="big" inputmode="decimal" oninput="calc()"></div></div>' +
     (food ? '<div class="lbl">' + t('exp') + '</div><input id="ex" type="date">' : '') +
-    '<div class="res" id="res">= 0</div><button class="btn" id="sv" onclick="saveCount()">' + t('save') + '</button></div>';
+    '<div class="res" id="res">= 0</div><button class="btn" id="sv" onclick="saveCount()">' + t('save') + '</button>' +
+    (r.fresh && ST.r.cat ? '<button class="btn sec" id="nmToCard" onclick="nmToCard(\'' + esc(String(r[0])).replace(/'/g, '') + '\')">' + t('nmCard') + '</button>' : '') + '</div>';
   $('pk').focus(); calc();
 }
 function calcOf(r, pk, ls) { const pcs = Math.round((pk * (Number(r[3]) || 0) + ls) * 1000) / 1000; const m2 = Number(r[4]) ? Math.round(pcs * Number(r[4]) * 1000) / 1000 : 0; return { pcs, m2 }; }
@@ -396,13 +421,168 @@ function newModel() {
   };
 }
 
+/* ---------- НОВАЯ МОДЕЛЬ (10.12.2026): кнопка под поиском в «Подсчёте» и «Каталоге» ----------
+   Пересчёт идёт — строка в конец «Каталога»; обучение — «Проба — новые модели» (ПРОБА-…). После «Сохранить» модель выбрана:
+   в «Подсчёте» — для счёта (пачки × м² как у всех), в «Каталоге» — открыта карточка с «📷 Фото / 🎥 Видео». */
+const NM_SIZES = ['30×60', '60×60', '60×120', '20×120'];
+let NM = null;
+function nmKind(g) { g = String(g || '').toLowerCase(); return /плитк|керамогранит/.test(g) ? 'tile' : /ламинат/.test(g) && !/аксессуар/.test(g) ? 'lam' : 'other'; }
+function nmGroups() {
+  const n = {}; CAT.forEach(r => { const g = String(r[6] || '').trim(); if (g) n[g] = (n[g] || 0) + 1; });
+  const out = Object.keys(n).sort((a, b) => n[b] - n[a]);
+  (ST.kind === 'food' ? ['Прочие'] : ['Плитка', 'Ламинат', 'Панели', 'Сухие смеси', 'Инструменты', 'Прочие']).forEach(g => { if (out.indexOf(g) < 0) out.push(g); });
+  return out;
+}
+function nmUnits() { return ST.kind === 'food' ? [['шт', 'шт'], ['кг', 'кг'], ['л', 'л']] : [['М2', t('nmUnits')[0]], ['шт', t('nmUnits')[1]], ['м', t('nmUnits')[2]]]; }
+function nmOpen(src) {
+  const q = $(src) ? $(src).value.trim() : '';
+  const G = nmGroups(), g0 = ST.kind === 'food' ? G[0] : (G.indexOf('Плитка') >= 0 ? 'Плитка' : G[0]);
+  NM = { id: uid(), src: src, cat: g0, unit: nmKind(g0) === 'other' ? 'шт' : 'М2', size: '', own: false, mpHand: false, sure: false };
+  const m = modal('<h3>' + t('nmB') + '</h3>' +
+    '<div class="lbl">' + t('nmCode') + '</div><input id="nmC" autocomplete="off">' +
+    '<div class="lbl">' + t('name') + '</div><input id="nmN" autocomplete="off" value="' + esc(q) + '" oninput="nmSimOff()">' +
+    '<div class="lbl">' + t('nmGrp') + '</div><div class="chips" id="nmG">' + G.map(g => '<button class="chip' + (g === NM.cat ? ' on' : '') + '" data-v="' + esc(g) + '" onclick="nmGrp(this)">' + esc(g) + '</button>').join('') + '</div>' +
+    '<div class="lbl">' + t('nmUnit') + '</div><div class="chips" id="nmU"></div>' +
+    '<div id="nmP"></div><div id="nmSim"></div>' +
+    '<button class="btn" id="nmOk" onclick="nmSave()">' + t('useIt') + '</button><button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>');
+  m.id = 'nmM';
+  nmUnitDraw(); nmPack();
+  if (!q) setTimeout(() => $('nmN') && $('nmN').focus(), 50);
+}
+function nmGrp(b) { NM.cat = b.dataset.v; document.querySelectorAll('#nmG .chip').forEach(c => c.classList.toggle('on', c === b)); NM.unit = nmKind(NM.cat) === 'other' ? 'шт' : 'М2'; nmUnitDraw(); nmPack(); nmSimOff(); }
+function nmUnitDraw() { $('nmU').innerHTML = nmUnits().map(u => '<button class="chip' + (u[0] === NM.unit ? ' on' : '') + '" data-v="' + u[0] + '" onclick="NM.unit=this.dataset.v;nmUnitDraw()">' + esc(u[1]) + '</button>').join(''); }
+// поля упаковки — по группе (лишнее не показываем)
+function nmPack() {
+  const k = nmKind(NM.cat); let h = '';
+  if (k === 'tile') {
+    h = '<div class="lbl">' + t('nmSize') + '</div><div class="chips" id="nmS">' + NM_SIZES.map(s => '<button class="chip' + (!NM.own && NM.size === s ? ' on' : '') + '" onclick="nmSz(\'' + s + '\')">' + s + '</button>').join('') +
+      '<button class="chip' + (NM.own ? ' on' : '') + '" onclick="nmSz(\'\')">' + t('nmOwn') + '</button></div>' +
+      '<div class="nmx' + (NM.own ? '' : ' hide') + '" id="nmOwnB"><input id="nmA" class="big" inputmode="decimal" placeholder="' + t('nmCm') + '" oninput="nmCalc()"><b>×</b><input id="nmB2" class="big" inputmode="decimal" placeholder="' + t('nmCm') + '" oninput="nmCalc()"><span class="mut">' + t('nmCm') + '</span></div>' +
+      '<div class="kv"><span>' + t('nmM1') + '</span><b id="nmM1">—</b></div>' +
+      '<div class="row"><div><div class="lbl">' + t('nmPkT') + '</div><input id="nmPk" class="big" inputmode="decimal" oninput="nmCalc()"></div>' +
+      '<div><div class="lbl">' + t('nmMpT') + '</div><input id="nmMp" class="big" inputmode="decimal" oninput="NM.mpHand=this.value.trim()!==\'\';nmCalc(1)"></div></div>' +
+      '<div class="mut">' + t('nmMpHint') + '</div>';
+  } else if (k === 'lam') {
+    h = '<div class="row"><div><div class="lbl">' + t('nmMpL') + '</div><input id="nmMp" class="big" inputmode="decimal" oninput="nmCalc()"></div>' +
+      '<div><div class="lbl">' + t('nmPkL') + '</div><input id="nmPk" class="big" inputmode="decimal" oninput="nmCalc()"></div></div>' +
+      '<div class="kv"><span>' + t('nmM1') + '</span><b id="nmM1">—</b></div>';
+  } else {
+    h = '<div class="lbl">' + t('nmPkO') + '</div><input id="nmPk" class="big" inputmode="decimal" value="1">' +
+      '<div class="lbl">' + t('nmWt') + '</div><input id="nmW" autocomplete="off" placeholder="25 кг">';
+  }
+  $('nmP').innerHTML = h; nmCalc();
+}
+function nmSz(s) {                                                    // без перерисовки — штуки и м² в коробке остаются
+  NM.own = !s; NM.size = s;
+  document.querySelectorAll('#nmS .chip').forEach(c => c.classList.toggle('on', NM.own ? c.textContent === t('nmOwn') : c.textContent === s));
+  $('nmOwnB').classList.toggle('hide', !NM.own); nmCalc();
+  if (NM.own) setTimeout(() => $('nmA') && $('nmA').focus(), 30);
+}
+function nmSizeVal() { if (!NM.own) return NM.size.replace('×', '/'); const a = num($('nmA') && $('nmA').value), b = num($('nmB2') && $('nmB2').value); return a && b ? fmtc(a) + '/' + fmtc(b) : ''; }
+const fmtc = x => String(Math.round(x * 100) / 100);
+function nmM2One(size) { const m = String(size || '').match(/([\d.]+)\/([\d.]+)/); if (!m) return 0; const a = +m[1], b = +m[2], k = (a >= 200 || b >= 200) ? 1e6 : 1e4; return Math.round(a * b / k * 10000) / 10000; }
+// м² одной из размера, м² в коробке = м² одной × штук (если не поправили руками)
+function nmCalc() {
+  const k = nmKind(NM.cat), o = $('nmM1'); if (!o) return;
+  const pk = num($('nmPk') && $('nmPk').value);
+  if (k === 'tile') {
+    const one = nmM2One(nmSizeVal());
+    if (!NM.mpHand) $('nmMp').value = one && pk ? fmtc(Math.round(one * pk * 10000) / 10000).replace('.', ',') : '';
+    const mp = num($('nmMp').value), eff = pk && mp ? mp / pk : one;
+    o.textContent = eff ? fmt(eff, 4) + ' м²' : '—';
+  } else if (k === 'lam') { const mp = num($('nmMp').value); o.textContent = pk && mp ? fmt(mp / pk, 4) + ' м²' : '—'; }
+}
+function nmData() {
+  const k = nmKind(NM.cat);
+  return { code: $('nmC').value.trim(), name: $('nmN').value.trim(), cat: NM.cat, unit: NM.unit, size: k === 'tile' ? nmSizeVal() : '',
+    pack: num($('nmPk') && $('nmPk').value), m2pack: k !== 'other' ? num($('nmMp') && $('nmMp').value) : 0, wt: $('nmW') ? $('nmW').value.trim() : '' };
+}
+// похожие названия (и тот же код) — «Может, это она?»
+function nmSimilar(name, code) {
+  if (!CAT_IX) CAT_IX = CAT.map(r => norm(r[1] + ' ' + r[2] + ' ' + r[0]));
+  const p = norm(name).split(/[^0-9a-zа-яўқғҳ\/.]+/).filter(x => x.length >= 2), out = [];
+  const nc = norm(code).trim();
+  CAT.forEach((r, i) => {
+    let s = 0;
+    if (nc && norm(r[0]).trim() === nc) s = 3;
+    else if (p.length) { const hit = p.filter(x => CAT_IX[i].indexOf(x) >= 0); s = hit.length / p.length; if (!hit.some(x => x.length >= 3 || /\d/.test(x))) s = 0; }
+    if (s >= 0.66) out.push([s, i]);
+  });
+  return out.sort((a, b) => b[0] - a[0] || CAT[a[1]][1].length - CAT[b[1]][1].length).slice(0, 3).map(x => CAT[x[1]]);
+}
+function nmSimOff() { if (NM) NM.sure = false; const b = $('nmSim'); if (b) b.innerHTML = ''; }
+function nmSimShow(list, msg) {
+  NM.sure = true;
+  $('nmSim').innerHTML = '<div class="card" style="border-color:var(--warn)"><h3>🤔 ' + esc(msg || t('nmSim')) + '</h3>' + list.map(r => '<div class="rec"><div class="x"><b>' + esc(r[1]) + '</b><span class="mut">' +
+    esc([r[2], r[3] ? r[3] + ' ' + t('mins') + '/пач' : '', r[6], '№ ' + r[0]].filter(Boolean).join(' · ')) + '</span></div><button class="btn sm" onclick="nmIsIt(\'' + esc(String(r[0])).replace(/'/g, '') + '\')">' + t('nmYes') + '</button></div>').join('') +
+    '<button class="btn sec" id="nmNoB" onclick="nmSave(1)">' + t('nmNo') + '</button></div>';
+  $('nmSim').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function nmIsIt(code) { closeModal(); nmPick(code); }
+// выбрать модель: «Подсчёт» — для счёта, «Каталог» — карточка
+function nmPick(code, fresh) {
+  if (TAB === 'cat') { openCard(code); return; }
+  const r = byCode(code); if (!r) return;
+  SEL = fresh ? Object.assign(r.slice(), { fresh: 1 }) : r;
+  if ($('sug')) $('sug').innerHTML = ''; if ($('q')) $('q').value = '';
+  showSel();
+}
+function nmToCard(code) { tab('cat'); openCard(code); }
+async function nmSave(force) {
+  if (BUSY) return;
+  const d = nmData(), k = nmKind(d.cat);
+  if (d.name.length < 2) { toast(t('name') + '?', true); $('nmN').focus(); return; }
+  if (k === 'tile' && d.unit === 'М2' && !nmM2One(d.size) && !(d.pack && d.m2pack)) return toast(t('nmNeedSize'), true);
+  if (k === 'lam' && d.unit === 'М2' && !(d.pack && d.m2pack)) return toast(t('nmNeedLam'), true);
+  if (!force && !NM.sure) { const sim = nmSimilar(d.name, d.code); if (sim.length) return nmSimShow(sim); }
+  const b = $('nmOk'); BUSY = true; b.disabled = true; b.textContent = t('upload');
+  let r = null;
+  try { r = await api('nm', { st: ST.st, id: NM.id, nw: d }, 40000); }
+  catch (e) { toast(t('nmNet'), true); }
+  BUSY = false; if ($('nmOk')) { $('nmOk').disabled = false; $('nmOk').textContent = t('useIt'); }
+  if (!r) return;
+  if (r.exists) { if (!byCode(r.exists[0])) { CAT.push(r.exists); CAT_IX = null; } return nmSimShow([r.exists], r.msg); }
+  if (!r.ok) return toast(r.msg || 'Ошибка', true);
+  if (!byCode(r.code)) { CAT.push(r.row); CAT_IX = null; }
+  closeModal();
+  toast('✓ ' + t('nmSaved') + (r.train ? ' (' + (L === 'uz' ? 'o‘quv' : 'обучение') + ')' : '') + ': ' + r.row[1] + ' · № ' + r.code);
+  if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success');
+  nmPick(r.code, true);
+  catRefresh(true);
+}
+// свежий каталог с сервера (новые модели других людей — без перезапуска): нет изменений — сервер отвечает коротко
+let CR_AT = 0, CR_BUSY = null;
+function catRefresh(force) {
+  if (!ST || DEMO) return Promise.resolve(false);
+  if (CR_BUSY) return CR_BUSY;
+  if (!force && Date.now() - CR_AT < 15000) return Promise.resolve(false);
+  CR_AT = Date.now();
+  CR_BUSY = (async () => {
+    try {
+      const st = ST.st, k = 'cat_' + st, c = LS.get(k, null);
+      const r = await api('cat', { st: st, v: c ? c.v : '' });
+      if (!r || !r.ok || !ST || ST.st !== st) return false;
+      ST.cv = r.v;
+      if (r.same) return false;
+      const rows = JSON.parse(r.rows || '[]');
+      CAT = rows; CAT_IX = null; LS.set(k, { v: r.v, rows: rows });
+      return true;
+    } catch (e) { return false; } finally { CR_BUSY = null; }
+  })();
+  return CR_BUSY;
+}
+setInterval(() => { if (document.visibilityState !== 'hidden') catRefresh(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') catRefresh(); });
+
 /* ---------- КАТАЛОГ ---------- */
 let CARD = null;
 function renderCat() {
-  $('main').innerHTML = '<div class="lbl">' + t('find') + '</div><input id="cq" autocomplete="off" placeholder="KCM 1840, 60/60…" oninput="$(\'csug\').innerHTML=sugHtml(search(this.value),\'openCard\')"><div id="csug"></div><div id="card"></div>';
+  $('main').innerHTML = '<div class="lbl">' + t('find') + '</div><input id="cq" autocomplete="off" placeholder="KCM 1840, 60/60…" oninput="qFind(\'cq\',\'csug\',\'openCard\')">' +
+    '<button class="btn nmb" id="bNmC" onclick="nmOpen(\'cq\')">' + t('nmB') + '</button><div id="csug"></div><div id="card"></div>';   // 10.12: сразу под поиском
   if (CARD) drawCard();
 }
 async function openCard(code) {
+  if (!$('card')) renderCat();
   $('csug').innerHTML = ''; $('cq').value = ''; $('card').innerHTML = '<div class="center">…</div>';
   const r = await api('card', { st: ST.st, code: code });
   if (r.err) { $('card').innerHTML = '<div class="banner">' + esc(r.msg) + '</div>'; return; }
@@ -441,7 +621,7 @@ function mediaMenu(id) {
   let h = '<h3>' + (vid ? '🎥' : '🖼') + ' ' + esc(m.who) + ' · ' + esc(m.at) + '</h3>' + (m.thumb ? '<img src="data:image/jpeg;base64,' + m.thumb + '" style="width:100%;border-radius:12px">' : '');
   if (own) h += vid ? '<button class="btn" onclick="mAct(\'' + id + '\',\'vid\')">' + t('mkMain') + ' — ' + t('mainV') + '</button>'
     : '<button class="btn" onclick="mAct(\'' + id + '\',\'ph1\')">' + t('mkMain') + ' — ' + t('main1') + '</button><button class="btn sec" onclick="mAct(\'' + id + '\',\'ph2\')">' + t('mkMain') + ' — ' + t('main2') + '</button>';
-  if (own || (!m.main && m.mine)) h += '<button class="btn red" onclick="mAct(\'' + id + '\',\'del\')">' + t('del') + '</button>';
+  // 10.12 (решение владельца): удалять фото и видео из каталога нельзя — кнопки «Удалить» нет
   h += '<button class="btn sec" onclick="closeModal()">' + t('cancel') + '</button>';
   modal(h);
 }
@@ -470,7 +650,7 @@ async function upPhoto(inp, f0) {
   prog(t('upload'), 0.3);
   try { const s = await shrink(f, 1600, 300000); prog(t('upload'), 0.7);
     const r = await api('photo', { st: ST.st, code: CARD.code, b64: s.b64, thumb: s.thumb, interior: $('intr').checked }, 60000);
-    toast(r.ok ? '✓ ' + (r.main || sv()) : (r.msg || 'Ошибка'), !r.ok);
+    toast(r.ok ? '✓ ' + (r.main || t('saved')) : (r.msg || 'Ошибка'), !r.ok);
   } catch (e) { toast(String(e.message || e), true); }
   if (!f0) openCard(CARD.code);
 }
@@ -492,7 +672,7 @@ async function upVideo(inp, f0, pre) {
       let s = ''; for (let j = 0; j < part.length; j += 0x8000) s += String.fromCharCode.apply(null, part.subarray(j, j + 0x8000));
       const r = await api('vchunk', { st: ST.st, up: b.up, i: i, b64: btoa(s), thumb: i === n - 1 ? thumb : '' }, 120000);
       if (!r.ok) throw new Error(r.msg);
-      if (r.done) toast('✓ ' + (r.main || sv()));
+      if (r.done) toast('✓ ' + (r.main || t('saved')));
     }
   } catch (e) { toast(String(e.message || e), true); }
   if (!f0) openCard(CARD.code);
@@ -784,6 +964,15 @@ function demoApi(a, b) {
       { st: 'magazin', name: 'BINOKOR M', kind: 'tile', r: { cnt: true, cat: true, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' },
       { st: 'food', name: 'B FOOD', kind: 'food', r: { cnt: true, cat: false, resp: false }, run: 0, wh: [{ n: 1, name: 'Склад 1' }], cv: '1' }].filter(s => Q.get('one') !== '1' || s.st === 'kafel') };
     if (a === 'cat') return { ok: true, v: '1', rows: JSON.stringify(D.cat) };
+    if (a === 'nm') {                                                   // 10.12: как сервер — код занят → exists, иначе НОВ/ПРОБА
+      D.lastNm = b;
+      const n = b.nw, had = n.code && D.cat.find(r => r[0] === n.code);
+      if (had) return { ok: false, exists: had, msg: 'Код ' + n.code + ' уже есть в каталоге: «' + had[1] + '»' };
+      const tr = false, one = nmM2One(n.size), m2one = n.pack && n.m2pack ? Math.round(n.m2pack / n.pack * 1e6) / 1e6 : one;
+      const code = (tr ? 'ПРОБА-' : 'НОВ-') + String(++D.nmN || (D.nmN = 1)).padStart(4, '0');
+      const row = [code, n.name, n.size, n.pack || '', m2one || '', n.unit, n.cat, 0, 0, '', ''];
+      D.cat.push(row); return { ok: true, code: code, row: row, train: tr };
+    }
     if (a === 'add') {
       D.lastAdd = b;
       const same = D.recs.filter(r => r.code === String(b.code) && r.wh === b.wh);
@@ -800,6 +989,7 @@ function demoApi(a, b) {
     if (a === 'spot') return { ok: true, people: 2, list: [{ id: 's1', who: 'Акмал', wh: 1, whn: 'магазин подвал', code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2' }, { id: 's2', who: 'Сардор', wh: 3, whn: 'база', code: '10566', name: 'Ceresit CM 11', size: '', pack: 0, unit: 'шт' }] };
     if (a === 'spotset') { D.lastSpot = b; const mine = (b.id === 's1' ? 8 : 1) * b.packs + b.loose, had = b.id === 's1' ? 72 : 12; return { ok: true, match: mine === had, diff: mine - had, mine: mine, had: had, who: b.id === 's1' ? 'Акмал' : 'Сардор' }; }
     if (a === 'newlist') return { ok: true, list: [{ code: 'НОВ-0082', name: 'Плитка без коробки', size: '60/120', who: 'Сардор', at: '06.12 11:02' }] };
+    if (a === 'card' && /^(НОВ|ПРОБА)-/.test(b.code)) { const r = D.cat.find(x => x[0] === b.code); return { ok: true, code: r[0], name: r[1], size: r[2], pack: r[3], unit: r[5], cat: r[6], price: '', aprice: '', etq: '', media: [], canMain: false }; }
     if (a === 'card') return { ok: true, code: '10560', name: 'KCM 1840 A', size: '30/60', pack: 8, unit: 'М2', cat: 'Плитка', price: 85000, cur: 'сум', punit: 'м²', aprice: 79000, ato: '15.12.2026', etq: 431.1, where: 'ванная, стена', style: 'мрамор', ph1: true, ph2: false, vid: false, canMain: Q.get('own') === '1',
       media: [{ id: 'm1', type: 'фото', main: 'Фото 1', who: 'Акмал', at: '06.12', thumb: '' }, { id: 'm2', type: 'фото', main: '', who: 'Сардор', at: '06.12', thumb: '' }, { id: 'm3', type: 'видео', main: '', who: 'Акмал', at: '06.12', thumb: '' }] };
     if (a === 'missing') return { ok: true, photo: { n: 3, top: ['RSC LUNARIS IV 30/60 — 431,1 М2', 'KCM 1840 A 30/60 — 201,4 М2'], list: [{ code: '10563', name: 'RSC LUNARIS IV', size: '30/60', stock: 431.1, unit: 'М2' }, { code: '10560', name: 'KCM 1840 A', size: '30/60', stock: 201.4, unit: 'М2' }, { code: '10566', name: 'Ceresit CM 11', size: '', stock: 12, unit: 'шт' }] }, video: { n: 2010, top: [] }, price: { n: 12, top: [] } };
