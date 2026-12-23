@@ -218,7 +218,7 @@ function setDest(v) {
   var konv = S && S.mode === 'konv';
   // 09.12.2026: у магазина — свой список поставщиков («Учёт» магазина), поиск как у кафеля
   if (was !== v && st.sup) { st.sup = ''; $('q').value = ''; $('q').classList.remove('chosen'); $('debt').textContent = ''; }
-  show($('supBox'), true); show($('rateBox'), !mag || konv);
+  show($('supBox'), true); show($('rateBox'), true);                  // 23.12.2026: у магазина курс и очерёдность — как у кафеля
   show($('firmBox'), !cash);
   show($('inn').parentNode, !cash);
   $('supLbl').textContent = konv ? (mag ? 'Кому (поставщик магазина)' : 'Кому (поставщик)') : mag ? 'Поставщик магазина' : 'Поставщик';
@@ -332,8 +332,7 @@ function why() {
     var kr = num($('rate').value);
     return kr >= 8000 && kr <= 20000 ? '' : 'курс от 8 000 до 20 000';
   }
-  if (st.dest === 'magazin') return st.sup ? '' : 'выберите поставщика магазина';
-  if (!st.sup) return 'выберите поставщика';
+  if (!st.sup) return st.dest === 'magazin' ? 'выберите поставщика магазина' : 'выберите поставщика';
   var r = num($('rate').value);
   if (!(r >= 8000 && r <= 20000)) return 'курс от 8 000 до 20 000';
   return '';
@@ -374,7 +373,7 @@ function save(force) {
   var f = st.f || {};
   var mag = st.dest === 'magazin';
   var kv = S.mode === 'konv';
-  var d = { dest: st.dest, partner: st.partner || '', pfirm: $('pfrom').value || (st.f && st.f.pfirm) || '', sum: num($('sum').value), cur: st.cur, date: $('date').value, sup: st.sup, msup: mag ? st.sup : '', rate: mag && !kv ? '' : num($('rate').value), order: st.order, cmt: $('cmt').value,
+  var d = { dest: st.dest, partner: st.partner || '', pfirm: $('pfrom').value || (st.f && st.f.pfirm) || '', sum: num($('sum').value), cur: st.cur, date: $('date').value, sup: st.sup, msup: mag ? st.sup : '', rate: num($('rate').value), order: st.order, cmt: $('cmt').value,
     firm: mag && S.mode === 'cash' ? st.sup : $('firm').value, inn: $('inn').value, no: f.no || '', purp: f.purp || '', file: st.file, pre: st.file ? '' : st.pre, cashPre: st.cashPre || '' };
   if (S.mode === 'cash' && st.two) { d.sum2 = num($('sum2').value); d.cur2 = cur2(); }
   var t0 = Date.now();
@@ -394,7 +393,7 @@ function save(force) {
     $('doneTxt').innerHTML = r.wait ? '⚠ <b>Похоже на дубль</b> — отправлено в группу, решает Алишер.<br><small>' + esc(r.dup) + '</small>'
       : '✅ <b>Записано</b> · ' + (kv ? 'Конвертация · ' + esc(d.partner) + ' → ' + (mag ? 'Binokor magazin · ' + esc(st.sup) : esc(st.sup)) : mag ? 'Binokor magazin: ' + esc(st.sup) : 'Binokor kafel: ' + esc(st.sup)) + '<br>' + money(d.sum, d.cur === 'USD' ? 2 : 0) + ' ' + (d.cur === 'USD' ? '$' : 'сум') +
         (d.sum2 > 0 ? ' + ' + money(d.sum2, d.cur2 === 'USD' ? 2 : 0) + ' ' + (d.cur2 === 'USD' ? '$' : 'сум') : '') +
-        (mag ? '' : ' · курс ' + money(d.rate)) + '<br><small>Итог — в группе. Записано за ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с</small>';
+        ' · курс ' + money(d.rate) + '<br><small>Итог — в группе. Записано за ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с</small>';
     show($('form'), false); show($('bar'), false); show($('done'), true);
     if (S.pre) show($('again'), false);
     show($('close'), !!TG);
