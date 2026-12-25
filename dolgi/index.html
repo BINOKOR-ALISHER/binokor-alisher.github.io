@@ -103,7 +103,7 @@ var KEY = (function () {
 
 <script>
 var EXEC = B ? 'https://script.google.com/macros/s/AKfycbxhf8sVYqU5_T5ustgyhp7tGu8ZxAf9rLdZGVBpt0JsnABqhZwLMgX6iJ-wvVZIdcE/exec'
-               : 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+               : 'https://185-196-219-211.sslip.io/guldan/exec' /* 25.12.2026: Гулдан на сервере — напрямую (было: Google /exec, он пересылает G_SRV_FWD) */;
 var TG = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 var INIT = TG && TG.initData ? TG.initData : KEY ? 'k:' + KEY : '';
 var MODE = (/[?&]v=(sup|cli|my)\b/.exec(location.search) || [])[1] || 'sup';

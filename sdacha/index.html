@@ -14,7 +14,7 @@ var KEY = (function () {
   if (m) { try { sessionStorage.setItem('gk', m[1]); } catch (e) {} return m[1]; }
   try { return sessionStorage.getItem('gk') || ''; } catch (e) { return ''; }
 })();
-var EXEC = 'https://script.google.com/macros/s/AKfycbzVh7PGSxVKrbxamH1kk_lg66Q6FnokE-KlYgLQrAl65FcHmWvJRS6LSCULxvh0XhM/exec';
+var EXEC = 'https://185-196-219-211.sslip.io/guldan/exec' /* 25.12.2026: Гулдан на сервере — напрямую (было: Google /exec, он пересылает G_SRV_FWD) */;
 var RAW = (/[#&]tgWebAppData=([^&]*)/.exec(location.hash || '') || [])[1];
 var EARLY = null;
 try {   // запрос уходит сразу, вместе с загрузкой библиотеки Телеграма
