@@ -110,7 +110,7 @@ try { if (!NK_GO && location.hash.indexOf('tgWebAppData=') >= 0 && !(window.goog
     <div id="rateBox">
       <label id="rateLbl">Курс</label><input id="rate" inputmode="numeric" autocomplete="off">
       <div id="orderBox"><label>Очерёдность погашения</label>
-      <div class="seg" id="order"><button data-v="Сначала USD" class="on">Сначала USD</button><button data-v="Сначала сум">Сначала сум</button></div></div>
+      <div class="seg" id="order"><button data-v="Сначала USD">Сначала USD</button><button data-v="Сначала сум">Сначала сум</button></div></div>
     </div>
     <label>Комментарий</label><input id="cmt" autocomplete="off" maxlength="200" placeholder="необязательно">
     <div id="dupBox" class="note warn hid"></div>
@@ -126,7 +126,7 @@ try { if (!NK_GO && location.hash.indexOf('tgWebAppData=') >= 0 && !(window.goog
 <div class="bar hid" id="bar"><button id="save" disabled>Записать</button><button id="force" class="btn2 hid">Всё равно записать</button></div>
 
 <script>
-var INIT = '', S = null, T0 = window.T00 || Date.now(), st = { dest: 'kafel', cur: 'Сум', order: 'Сначала USD', sup: '', file: '', pre: '', busy: false, cands: [], pick: '' };
+var INIT = '', S = null, T0 = window.T00 || Date.now(), st = { dest: 'kafel', cur: 'Сум', order: '', sup: '', file: '', pre: '', busy: false, cands: [], pick: '' };
 function $(id) { return document.getElementById(id); }
 function show(el, on) { el.classList.toggle('hid', !on); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -335,6 +335,7 @@ function why() {
   if (!st.sup) return st.dest === 'magazin' ? 'выберите поставщика магазина' : 'выберите поставщика';
   var r = num($('rate').value);
   if (!(r >= 8000 && r <= 20000)) return 'курс от 8 000 до 20 000';
+  if (!st.order) return 'выберите очерёдность погашения';   // 25.12.2026: раньше «Сначала USD» стояло заранее — вопрос не замечали
   return '';
 }
 function check() { var w = why(); $('save').disabled = !!w || st.busy; $('save').textContent = st.busy ? 'Записываю…' : (w ? 'Записать — ' + w : 'Записать'); }
@@ -393,7 +394,7 @@ function save(force) {
     $('doneTxt').innerHTML = r.wait ? '⚠ <b>Похоже на дубль</b> — отправлено в группу, решает Алишер.<br><small>' + esc(r.dup) + '</small>'
       : '✅ <b>Записано</b> · ' + (kv ? 'Конвертация · ' + esc(d.partner) + ' → ' + (mag ? 'Binokor magazin · ' + esc(st.sup) : esc(st.sup)) : mag ? 'Binokor magazin: ' + esc(st.sup) : 'Binokor kafel: ' + esc(st.sup)) + '<br>' + money(d.sum, d.cur === 'USD' ? 2 : 0) + ' ' + (d.cur === 'USD' ? '$' : 'сум') +
         (d.sum2 > 0 ? ' + ' + money(d.sum2, d.cur2 === 'USD' ? 2 : 0) + ' ' + (d.cur2 === 'USD' ? '$' : 'сум') : '') +
-        ' · курс ' + money(d.rate) + '<br><small>Итог — в группе. Записано за ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с</small>';
+        ' · курс ' + money(d.rate) + (kv ? '' : ' · ' + esc(st.order)) + '<br><small>Итог — в группе. Записано за ' + ((Date.now() - t0) / 1000).toFixed(1).replace('.', ',') + ' с</small>';
     show($('form'), false); show($('bar'), false); show($('done'), true);
     if (S.pre) show($('again'), false);
     show($('close'), !!TG);
