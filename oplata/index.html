@@ -135,12 +135,24 @@ function num(s) { s = String(s || '').replace(/[\s ]/g, '').replace(',', '.'); 
 function fail(t) { $('err').textContent = t; show($('err'), true); }
 var EXEC = 'https://script.google.com/macros/s/AKfycbyMtHjZHFDbkupFK86boPDHr2rYWFhfXo0TmsE-SDCRVj-6ro_g-12qNaznsusIUQ/exec';
 var GAS = !!(window.google && google.script && google.script.run);
+var SRV = 'https://oplata.185-196-219-211.sslip.io/api';
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
 function run(fn) { var args = Array.prototype.slice.call(arguments, 1), cb = args.pop();
   if (GAS) { google.script.run.withSuccessHandler(cb).withFailureHandler(function (e) { cb({ ok: false, error: String(e && e.message || e) }); })[fn].apply(null, args); return; }
-  fetch(EXEC + '?api=1', { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
-    .then(function (r) { return r.json(); }).then(cb)
-    .catch(function (e) { cb({ ok: false, error: 'нет связи с сервером: ' + (e && e.message || e) }); });
+  var body = JSON.stringify({ fn: fn, args: args });
+  function viaGoogle() {
+    fetch(EXEC + '?api=1', { method: 'POST', body: body })
+      .then(function (r) { return r.json(); }).then(cb)
+      .catch(function (e) { cb({ ok: false, error: 'нет связи с сервером: ' + (e && e.message || e) }); });
+  }
+  // 30.12.2026: бот оплат живёт на сервере (с 27.12) — фото из группы, чтение и запись спрашиваем у него; Google — только если сервер сам сказал fallback
+  fetch(SRV, { method: 'POST', body: body })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.fallback === 'google') return viaGoogle(); cb(j); })
+    .catch(function (e) {
+      if (fn === 'bankAppSave') return cb({ ok: false, error: 'нет связи с сервером: ' + (e && e.message || e) + '. Посмотрите в группе, записалось ли, и только потом повторяйте.' });
+      viaGoogle();
+    });
 }
 
 // ── поиск: без регистра, ё=е, латиница = кириллица
